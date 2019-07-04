@@ -3,4 +3,6 @@ See [general description and installation instructions](https://github.com/Adama
 
 Direct API is not the preferred way to interact with ADAMANT blockchain as [ADAMANT Console](https://github.com/Adamant-im/adamant-console/wiki) and [JS API](https://github.com/Adamant-im/adamant-api-jsclient) available. See other [documentation for developers](https://adamant.im/devs/).
 
+To use ADAMANT node direct API, you should have [node with API enabled](https://medium.com/adamant-im/how-to-run-your-adamant-node-on-ubuntu-990e391e8fcc#fe7e).
+
 * [[API Specification]]
