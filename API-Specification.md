@@ -179,7 +179,7 @@ GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
 # Blocks
 ## Get Blocks
 ### Description
-To get all bloks of ADAMANT chein.
+To get all bloks of ADAMANT chain.
 Block consists of: id, version, timestamp, height, previousBlock, numberOfTransactions, totalAmount, totalFee, reward, payloadLength, payloadHash, generatorPublicKey, generatorId, blockSignature, confirmations, totalForged.
 ### Endpoint Format
 GET /api/blocks
@@ -225,5 +225,177 @@ GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
         "confirmations": 2,
         "totalForged": "45000000"
     }, ...]
+}
+```
+## Get Block by Id
+### Description
+To get *by id* block's information 
+### Endpoint Format
+GET /api/blocks/get?id={id}
+{id} - block's id
+### Example
+GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58046660,
+    "block": {
+        "id": "17949007041508534651",
+        "version": 0,
+        "timestamp": 57207140,
+        "height": 9978144,
+        "previousBlock": "14447531306664390379",
+        "numberOfTransactions": 0,
+        "totalAmount": 0,
+        "totalFee": 0,
+        "reward": 45000000,
+        "payloadLength": 0,
+        "payloadHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "generatorPublicKey": "464f7e220592c144a317345d31db10c51affb144a921f2f24b2525360203f44f",
+        "generatorId": "U13474064063586865273",
+        "blockSignature": "b6be713a5e619204c68d7a1ae69219d0f81a025c866fb5e0e6a2b3d4cab54bfc3397204ff628f0d5a03e278533f16bf9eda90fe6d49d6d229cfadad693185d06",
+        "confirmations": 167038,
+        "totalForged": "45000000"
+    }
+}
+```
+## Get Blockchain Fee
+### Description
+To get block's fee 
+### Endpoint Format
+GET /api/blocks/getFee
+### Example
+GET http://endless.adamant.im/api/blocks/getFee
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58046803,
+    "fee": 50000000
+}
+```
+## Get Blockchain Fees Schedule	
+### Description
+To get fees of ADAMANT chain 
+### Endpoint Format
+GET /api/blocks/getFees
+### Example
+GET http://endless.adamant.im/api/blocks/getFees
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58046908,
+    "fees": {
+        "send": 50000000,
+        "vote": 5000000000,
+        "secondsignature": 500000000,
+        "delegate": 300000000000,
+        "multisignature": 500000000,
+        "dapp": 2500000000,
+        "old_chat_message": 500000,
+        "chat_message": 100000,
+        "state_store": 100000,
+        "profile_update": 5000000,
+        "avatar_upload": 10000000
+    }
+}
+```
+## Get Blockchain Reward Schedule	
+### Description
+To get ADAMANT's chain reward 
+### Endpoint Format
+GET /api/blocks/getReward
+### Example
+GET http://endless.adamant.im/api/blocks/getReward
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58047028,
+    "reward": 45000000
+}
+```
+## Get Total Supply of ADAMANT Tokens	
+### Description
+To get ADAMANT's chain supply 
+### Endpoint Format
+GET /api/blocks/getSupply
+### Example
+GET http://endless.adamant.im/api/blocks/getSupply
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58047218,
+    "supply": 10198038140000000
+}
+```
+## Get Blockchain Height	
+### Description
+To get ADAMANT's chain height
+### Endpoint Format
+GET /api/blocks/getHeight
+### Example
+GET http://endless.adamant.im/api/blocks/getHeight
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58047354,
+    "height": 10145318
+}
+```
+## Get Blockchain Nethash	
+### Description
+To get ADAMANT's blockchain nethash
+### Endpoint Format
+GET /api/blocks/getNethash
+### Example
+GET http://endless.adamant.im/api/blocks/getNethash
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58047702,
+    "nethash": "bd330166898377fb28743ceef5e43a5d9d0a3efd9b3451fb7bc53530bb0a6d64"
+}
+```
+## Get Blockchain Milestone
+### Description
+To get ADAMANT's blockchain milestone
+### Endpoint Format
+GET /api/blocks/getMilestone
+### Example
+GET http://endless.adamant.im/api/blocks/getMilestone
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58047777,
+    "milestone": 1
+}
+```
+## Get Block's status	
+### Description
+To get such ADAMANT's blockchain information as broadhash, epoch, height, fee, milestone, nethash, reward, supply
+### Endpoint Format
+GET /api/blocks/getStatus
+### Example
+GET http://endless.adamant.im/api/blocks/getStatus
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58047435,
+    "broadhash": "4a28272c915f74d118120bb47db547a18a7512e1d48092c48be86939a6d45b89",
+    "epoch": "2017-09-02T17:00:00.000Z",
+    "height": 10145334,
+    "fee": 50000000,
+    "milestone": 1,
+    "nethash": "bd330166898377fb28743ceef5e43a5d9d0a3efd9b3451fb7bc53530bb0a6d64",
+    "reward": 45000000,
+    "supply": 10198040075000000
 }
 ```
