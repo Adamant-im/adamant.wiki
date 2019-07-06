@@ -6,9 +6,7 @@ Interacting with ADAMANT accounts.
 ### Description
 To get *by ADAMANT address* such information as address, unconfirmedBalance, balance, publicKey, unconfirmedSignature, secondSignature, secondPublicKey, multisignatures, u_multisignatures.
 ### Endpoint Format
-GET /api/accounts?address={address}
-
-{address} - ADAMANT address
+GET /api/accounts?address={ADAMANT address}
 ### Example
 GET http://endless.adamant.im/api/accounts?address=U777355171330060015
 
@@ -67,8 +65,7 @@ body
 ### Description
 To get *by ADAMANT address* such information as balance and unconfirmedBalance  
 ### Endpoint Format
-GET /api/accounts/getBalance?address={address}
-{address} - ADAMANT address
+GET /api/accounts/getBalance?address={ADAMANT address}
 ### Example
 GET http://endless.adamant.im/api/accounts/getBalance?address=U777355171330060015
 ### Answer example
@@ -84,8 +81,7 @@ GET http://endless.adamant.im/api/accounts/getBalance?address=U77735517133006001
 ### Description
 To get *by ADAMANT address* such information as publicKey  
 ### Endpoint Format
-GET /api/accounts/getPublicKey?address={address}
-{address} - ADAMANT address
+GET /api/accounts/getPublicKey?address={ADAMANT address}
 ### Example
 GET http://endless.adamant.im/api/accounts/getPublicKey?address=U777355171330060015
 ### Answer example
@@ -101,6 +97,7 @@ GET http://endless.adamant.im/api/accounts/getPublicKey?address=U777355171330060
 To generate and get *by private key* such information as publicKey  
 ### Endpoint Format
 POST /api/accounts/generatePublicKey	
+
 body:
 { 
 "secret": "secret key of account" 
@@ -124,8 +121,7 @@ body
 ### Description
 To get *by ADAMANT address* list of delegates ADAMANT wallet votes for. 
 ### Endpoint Format
-GET /api/accounts/delegates?address={address}
-{address} - ADAMANT address
+GET /api/accounts/delegates?address={ADAMANT address}
 ### Example
 GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
 ### Answer example
@@ -152,8 +148,7 @@ GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
 ### Description
 To get *by ADAMANT address* list of delegates ADAMANT wallet votes for. 
 ### Endpoint Format
-GET /api/accounts/delegates?address={address}
-{address} - ADAMANT address
+GET /api/accounts/delegates?address={ADAMANT address}
 ### Example
 GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
 ### Answer example
@@ -248,8 +243,7 @@ GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
 ### Description
 To get *by id* block's information 
 ### Endpoint Format
-GET /api/blocks/get?id={id}
-{id} - block's id
+GET /api/blocks/get?id={block's id}
 ### Example
 GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
 ### Answer example
@@ -551,4 +545,316 @@ GET /api/delegates/voters?publicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a
 .....
 }
 ```
+## Get Forged Amount by Account	
+### Description
+To get *by generatorPublicKey* shuch information as fees, address, rewards, forged
+### Endpoint Format
+GET /api/delegates/forging/getForgedByAccount?generatorPublicKey={generatorPublicKey}
+### Example
+GET /api/delegates/forging/getForgedByAccount?generatorPublicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58051994,
+    "fees": "586039475511",
+    "rewards": "3943485000000",
+    "forged": "4529524475511"
+}
+```
+## Get Next Forgers
+### Description
+To get information about next forgers
+### Endpoint Format
+GET /api/delegates/getNextForgers
+### Example
+GET /api/delegates/getNextForgers
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58052115,
+    "currentBlock": 10146268,
+    "currentBlockSlot": 11610422,
+    "currentSlot": 11610423,
+    "delegates": ["677c6db63548c99674fed0571da522a6a9569d0c1da9669734a3625645519641", "150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6", "134a5de88c7da1ec71e75b5250d24168c6c6e3965ff16bd71497bd015d40ea6a", "15855ee1244a12560af0159ccd3ee1461b13819030724fe80566466f3ea5f467", "464f7e220592c144a317345d31db10c51affb144a921f2f24b2525360203f44f", "54428cfd871bb75a37a9f81614039008bc4d0811b38f721a38c37fb535af407b", "6bd642386a561027e52d5339f78d5985539ab069ada280b96d81ed9591581439", "6db519ac5ff7c62f91616bb742228450dd2d570be350b106c9b420f11df0894b", "c0c580c3fb89409f32181fef58935f286f0c1bbf61bd727084ed915b3a4bc95b", "331d76a735ae7a2a671774fae4bf19a095d366a2a51da25020edd4007f99541c"]
+}
+```
+## Get Next Forgers
+### Description
+To get information about next forgers
+### Endpoint Format
+GET /api/delegates/getNextForgers
+### Example
+GET /api/delegates/getNextForgers
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58052115,
+    "currentBlock": 10146268,
+    "currentBlockSlot": 11610422,
+    "currentSlot": 11610423,
+    "delegates": ["677c6db63548c99674fed0571da522a6a9569d0c1da9669734a3625645519641", "150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6", "134a5de88c7da1ec71e75b5250d24168c6c6e3965ff16bd71497bd015d40ea6a", "15855ee1244a12560af0159ccd3ee1461b13819030724fe80566466f3ea5f467", "464f7e220592c144a317345d31db10c51affb144a921f2f24b2525360203f44f", "54428cfd871bb75a37a9f81614039008bc4d0811b38f721a38c37fb535af407b", "6bd642386a561027e52d5339f78d5985539ab069ada280b96d81ed9591581439", "6db519ac5ff7c62f91616bb742228450dd2d570be350b106c9b420f11df0894b", "c0c580c3fb89409f32181fef58935f286f0c1bbf61bd727084ed915b3a4bc95b", "331d76a735ae7a2a671774fae4bf19a095d366a2a51da25020edd4007f99541c"]
+}
+```
+# Loader
+## Get Loading Status
+### Description
+To get loading status
+### Endpoint Format
+GET /api/loader/status
+### Example
+GET http://endless.adamant.im/api/loader/status
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58052355,
+    "loaded": true,
+    "now": 10144343,
+    "blocksCount": 0
+}
+```
+## Get Synchronization Status
+### Description
+To get synchronization status
+### Endpoint Format
+GET /api/loader/status/sync
+### Example
+GET http://endless.adamant.im/api/loader/status/sync
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58052432,
+    "syncing": false,
+    "blocks": 0,
+    "height": 10146332,
+    "broadhash": "09f2f5614cf7209979dc1df2dd92d16aade904dae6c9b68bccaeb234647b3c18",
+    "consensus": 94.32
+}
+```
+## Get Block Receipt Status
+### Description
+Ping
+### Endpoint Format
+GET /api/loader/status/ping
+### Example
+GET http://endless.adamant.im/api/loader/status/ping
+### Answer example
+```
+{
+    "success": true
+}
+```
+# Peers
+## Get Peers List
+### Description
+To get list of peers with such information as:
+* ip
+* port
+* state
+* os
+* version
+* dappid
+* broadhash
+* height
+* clock
+* updated
+* nonce
+### Endpoint Format
+GET /api/peers
+### Example
+GET http://endless.adamant.im/api/peers
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58052600,
+    "peers": [{
+        "ip": "194.32.79.175",
+        "port": 36666,
+        "state": 2,
+        "os": "linux4.15.0-36-generic",
+        "version": "0.4.0",
+        "dappid": null,
+        "broadhash": "3dfdf6c7bbaf7537eac9c70432f7ba1cae835b9b15e4ecd97e147616dde67e62",
+        "height": 10146365,
+        "clock": null,
+        "updated": 1562424199553,
+        "nonce": "jxXV6g0sHJhmDubq"
+    }, {
+        "ip": "144.217.93.8",
+        "port": 36666,
+        "state": 2,
+        "os": "linux4.4.0-141-generic",
+        "version": "0.4.0",
+        "dappid": null,
+        "broadhash": "febfb2ac6fbf0a456fdb6a22d08e37dbe514e547ec7772a1f46c2d2595c89baa",
+        "height": 10146364,
+        "clock": null,
+        "updated": 1562424195742,
+        "nonce": "YngSDjA5MeUNk2iZ"
+    },
+...]
+}
+```
+## Get Peer Version/Build Time
+### Description
+To get such peer's information as vercion, build and commit
+### Endpoint Format
+GET /api/peers/version
+### Example
+GET http://endless.adamant.im/api/peers/version
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58052984,
+    "build": "",
+    "commit": "b07aaf9580dffb5cc95cc65f303f6f1e5fca7d9c",
+    "version": "0.5.2"
+}
+```
+# Signatures
+## Get Signature Fees	
+### Description
+To get signature fees
+### Endpoint Format
+GET /api/signatures/fee
+### Example
+GET http://endless.adamant.im/api/signatures/fee
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58053095,
+    "fee": 500000000
+}
+```
+# Transactions
+## Get List of Transactions	
+### Description
+To get list of transacion.
 
+Transacion presented by:
+*id
+* height
+* blockId
+* type
+* timestamp
+* senderPublicKey
+* senderId
+* recipientId
+* recipientPublicKey
+* amount
+* fee
+* signature
+### Endpoint Format
+GET /api/transactions
+### Example
+GET http://endless.adamant.im/api/transactions
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58053292,
+    "transactions": [{
+        "id": "11264366001074550121",
+        "height": 561543,
+        "blockId": "3429158289885484258",
+        "type": 8,
+        "timestamp": 9637477,
+        "senderPublicKey": "e7ae4e65030e6c8a2ab0202cef44505e745d6a94188dddacce90cdf856ffe793",
+        "senderId": "U739223418543140447",
+        "recipientId": "U3940220104803358724",
+        "recipientPublicKey": "6553dcbf93e49c3c9c884a2ad4a7c05ded457d7ea6849778e36d41bd8fd8692e",
+        "amount": 0,
+        "fee": 500000,
+        "signature": "17e464997cb06b4f85003d3be56b8075ed1cc7dd2f1896a6ce5212d58f8f038cd83ef556609ed1cd35af8c9f3e96f958c89cce5f7b3ad9d2f16dd7132cf2320f",
+        "signatures": [],
+        "confirmations": 9584962,
+        "asset": {}
+    }, {
+        "id": "12326120508964052977",
+        "height": 561543,
+        "blockId": "3429158289885484258",
+        "type": 8,
+        "timestamp": 9637485,
+        "senderPublicKey": "e7ae4e65030e6c8a2ab0202cef44505e745d6a94188dddacce90cdf856ffe793",
+        "senderId": "U739223418543140447",
+        "recipientId": "U3940220104803358724",
+        "recipientPublicKey": "6553dcbf93e49c3c9c884a2ad4a7c05ded457d7ea6849778e36d41bd8fd8692e",
+        "amount": 0,
+        "fee": 500000,
+        "signature": "19c18c35323a3c479008ecd019bd7f6d73b2aefb654a5be1c23e81b60c7e285e84b808254296826a0a57758c09354b08fc09bf996c2316372e314d7363b2c90a",
+        "signatures": [],
+        "confirmations": 9584962,
+        "asset": {}
+    },...]
+}
+```
+## Get Transaction	
+### Description
+To get transacion's *by id*.
+### Endpoint Format
+GET api/transactions/get?id={id}
+### Example
+GET http://endless.adamant.im/api/transactions/get?id=12154642911137703318
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58053524,
+    "transaction": {
+        "id": "12154642911137703318",
+        "height": 3245671,
+        "blockId": "13885000778367150465",
+        "type": 8,
+        "timestamp": 23284514,
+        "senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
+        "senderId": "U15423595369615486571",
+        "recipientId": "U12777528161244463452",
+        "recipientPublicKey": "738a15db24bd055d65a449dee27508708a2c6b8457c3033fb5f389ac0e3b4c9e",
+        "amount": 0,
+        "fee": 100000,
+        "signature": "8c846fbd41b84635283096bb5833745886760776a433bb050505aaf045efb0f97ce69cd9f108dc4e58392bb507848e1e75d6ea203e7c7904881c44d0f61e2901",
+        "signatures": [],
+        "confirmations": 6900880,
+        "asset": {}
+    }
+}
+```
+## Get Specific Unprocessed Transaction	
+### Description
+To get unprocessed transaction *by id*.
+### Endpoint Format
+GET /api/transactions/queued/get?id={id}
+### Example
+GET http://endless.adamant.im/api/transactions/get?id=12154642911137703318
+### Answer example
+```
+{
+    "success": false,
+    "nodeTimestamp": 58053631,
+    "error": "Transaction not found"
+}
+```
+## Get Specific Unconfirmed Transactions	
+### Description
+To get all unconfirmed transactions.
+### Endpoint Format
+GET /api/transactions/unconfirmed
+### Example
+GET http://endless.adamant.im/api/transactions/unconfirmed
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58053713,
+    "transactions": [],
+    "count": 0
+}
+```
+# States
