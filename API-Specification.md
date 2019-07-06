@@ -180,7 +180,24 @@ GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
 ## Get Blocks
 ### Description
 To get all bloks of ADAMANT chain.
-Block consists of: id, version, timestamp, height, previousBlock, numberOfTransactions, totalAmount, totalFee, reward, payloadLength, payloadHash, generatorPublicKey, generatorId, blockSignature, confirmations, totalForged.
+
+Block consists of: 
+     * id 
+* version 
+* timestamp 
+* height 
+* previousBlock
+*numberOfTransactions 
+*totalAmount 
+*totalFee
+*reward
+*payloadLength
+*payloadHash
+*generatorPublicKey
+*generatorId
+*blockSignature
+*confirmations
+*totalForged
 ### Endpoint Format
 GET /api/blocks
 ### Example
@@ -384,6 +401,29 @@ To get such ADAMANT's blockchain information as broadhash, epoch, height, fee, m
 GET /api/blocks/getStatus
 ### Example
 GET http://endless.adamant.im/api/blocks/getStatus
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58047435,
+    "broadhash": "4a28272c915f74d118120bb47db547a18a7512e1d48092c48be86939a6d45b89",
+    "epoch": "2017-09-02T17:00:00.000Z",
+    "height": 10145334,
+    "fee": 50000000,
+    "milestone": 1,
+    "nethash": "bd330166898377fb28743ceef5e43a5d9d0a3efd9b3451fb7bc53530bb0a6d64",
+    "reward": 45000000,
+    "supply": 10198040075000000
+}
+```
+# Delegates
+## Get Delegates	
+### Description
+To get ADAMANT's blockchain delegates
+### Endpoint Format
+GET /api/delegates 
+### Example
+GET http://endless.adamant.im/api/delegates 
 ### Answer example
 ```
 {
