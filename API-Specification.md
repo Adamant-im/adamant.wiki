@@ -13,7 +13,8 @@ GET /api/accounts?address={address}
 http://endless.adamant.im/api/accounts?address=U777355171330060015
 
 ### Answer example
-'{
+```
+{
     "success": true,
     "nodeTimestamp": 58030181,
     "account": {
@@ -27,4 +28,5 @@ http://endless.adamant.im/api/accounts?address=U777355171330060015
         "multisignatures": [],
         "u_multisignatures": []
     }
-}'
+}
+```
