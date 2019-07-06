@@ -4,13 +4,13 @@ Interacting with ADAMANT accounts.
 
 ## Get Account Information from Address
 ### Description
-Give such information by address in JSON-format as address, unconfirmedBalance, balance, publicKey, unconfirmedSignature, secondSignature, secondPublicKey, multisignatures, u_multisignatures.
+To get *by ADAMANT address* such information as address, unconfirmedBalance, balance, publicKey, unconfirmedSignature, secondSignature, secondPublicKey, multisignatures, u_multisignatures.
 ### Endpoint Format
 GET /api/accounts?address={address}
 
 {address} - ADAMANT address
 ### Example
-http://endless.adamant.im/api/accounts?address=U777355171330060015
+GET http://endless.adamant.im/api/accounts?address=U777355171330060015
 
 ### Answer example
 ```
@@ -32,13 +32,12 @@ http://endless.adamant.im/api/accounts?address=U777355171330060015
 ```
 ## Get Account Information
 ### Description
-Give such account information by private key as address, unconfirmedBalance, balance, publicKey, unconfirmedSignature, secondSignature, secondPublicKey, multisignatures, u_multisignatures.
+To get *by private key* such account information  as address, unconfirmedBalance, balance, publicKey, unconfirmedSignature, secondSignature, secondPublicKey, multisignatures, u_multisignatures.
 ### Endpoint Format
 POST /api/accounts/open 
 
 body:
 { "secret": "secret key of account" }
-
 ### Example
 POST http://endless.adamant.im/api/accounts/open
 
@@ -46,7 +45,6 @@ body
 {
 "secret" : "shift credit run sea order flower tribe invest march govern blanket absorb"
 }
-
 ### Answer example
 ```
 {
@@ -63,5 +61,22 @@ body
         "multisignatures": null,
         "u_multisignatures": null
     }
+}
+```
+## Get Account Balance
+### Description
+To get *by ADAMANT address* such information as balance and unconfirmedBalance  
+### Endpoint Format
+GET /api/accounts/getBalance?address={address}
+{address} - ADAMANT address
+### Example
+GET http://endless.adamant.im/api/accounts/getBalance?address=U777355171330060015
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58043462,
+    "balance": "4453802755711",
+    "unconfirmedBalance": "4453802755711"
 }
 ```
