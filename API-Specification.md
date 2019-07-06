@@ -182,22 +182,22 @@ GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
 To get all bloks of ADAMANT chain.
 
 Block consists of: 
-     * id 
+* id 
 * version 
 * timestamp 
 * height 
 * previousBlock
-*numberOfTransactions 
-*totalAmount 
-*totalFee
-*reward
-*payloadLength
-*payloadHash
-*generatorPublicKey
-*generatorId
-*blockSignature
-*confirmations
-*totalForged
+* numberOfTransactions 
+* totalAmount 
+* totalFee
+* reward
+* payloadLength
+* payloadHash
+* generatorPublicKey
+* generatorId
+* blockSignature
+* confirmations
+* totalForged
 ### Endpoint Format
 GET /api/blocks
 ### Example
@@ -419,7 +419,20 @@ GET http://endless.adamant.im/api/blocks/getStatus
 # Delegates
 ## Get Delegates	
 ### Description
-To get ADAMANT's blockchain delegates
+To get list of delegates of ADAMANT's blockchain
+
+Deleget's information presented by:
+* username
+* address
+* publicKey
+* vote
+* votesWeight
+* producedblocks
+* missedblocks
+* rate
+* rank
+* approval
+* productivity 
 ### Endpoint Format
 GET /api/delegates 
 ### Example
@@ -428,14 +441,114 @@ GET http://endless.adamant.im/api/delegates
 ```
 {
     "success": true,
-    "nodeTimestamp": 58047435,
-    "broadhash": "4a28272c915f74d118120bb47db547a18a7512e1d48092c48be86939a6d45b89",
-    "epoch": "2017-09-02T17:00:00.000Z",
-    "height": 10145334,
-    "fee": 50000000,
-    "milestone": 1,
-    "nethash": "bd330166898377fb28743ceef5e43a5d9d0a3efd9b3451fb7bc53530bb0a6d64",
-    "reward": 45000000,
-    "supply": 10198040075000000
+    "nodeTimestamp": 58048205,
+    "delegates": [{
+        "username": "windows",
+        "address": "U1467838112172792705",
+        "publicKey": "cc1ca549413b942029c4742a6e6ed69767c325f8d989f7e4b71ad82a164c2ada",
+        "vote": "244391227927171",
+        "votesWeight": "96003076762460",
+        "producedblocks": 41627,
+        "missedblocks": 459,
+        "rate": 1,
+        "rank": 1,
+        "approval": 0.94,
+        "productivity": 98.91
+    }, {
+        "username": "safe",
+        "address": "U11788972648641670458",
+        "publicKey": "7f4697859d3ff3a0196d1092b525a6565f427361406182d6a1f7500f16371a60",
+        "vote": "120080526776018",
+        "votesWeight": "78389592984272",
+        "producedblocks": 53516,
+        "missedblocks": 40,
+        "rate": 2,
+        "rank": 2,
+        "approval": 0.77,
+        "productivity": 99.93
+    },....
 }
 ```
+## Search for Delegates	
+### Description
+Search for ADAMANT's chain delegate by its full or part of username
+### Endpoint Format
+GET /api/delegates/search?q={searchCriteria}
+### Example
+GET http://endless.adamant.im/api/delegates/search?q=ly
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58048977,
+    "delegates": [{
+        "rank": 90,
+        "username": "lynx",
+        "address": "U11651572364276578835",
+        "publicKey": "ef5e78a3d02e6d82f4ac0c5b8923c1b86185bd17c27c9ac027c20ec62db79a84",
+        "vote": "165822120828934",
+        "votesWeight": "37010830605858",
+        "producedblocks": 24269,
+        "missedblocks": 81,
+        "approval": 1.63,
+        "productivity": 99.67,
+        "voters_cnt": 12,
+        "register_timestamp": 45523238
+    }, {
+        "rank": 138,
+        "username": "truly",
+        "address": "U5341484442225629606",
+        "publicKey": "8aad15185bd8a9bc6e690d11f9ca876bc9aa8223b21f198065124438e164e10d",
+        "vote": "8712456793412",
+        "votesWeight": "99328729204",
+        "producedblocks": 61107,
+        "missedblocks": 270,
+        "approval": 0.09,
+        "productivity": 99.56,
+        "voters_cnt": 81,
+        "register_timestamp": 0
+    }]
+}
+```
+## Get Delegates Count
+### Description
+To get delegates count of ADAMANT's chain 
+### Endpoint Format
+GET /api/delegates/count
+### Example
+GET http://endless.adamant.im/api/delegates/count
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58049193,
+    "count": 254
+}
+```
+## Get Voters
+### Description
+To get *by publicKey* shuch information about voters as username, address, publicKey, balance
+### Endpoint Format
+GET /api/delegates/voters?publicKey={publicKey}
+### Example
+GET /api/delegates/voters?publicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58049363,
+    "accounts": [{
+        "username": "leg",
+        "address": "U12609717384103730908",
+        "publicKey": "559418798f67a81b7f893aa8eab1218b9838a6b0bcd2bc8968c6d490ae0d5d77",
+        "balance": "506697"
+    }, {
+        "username": "thunder",
+        "address": "U3247657843720097949",
+        "publicKey": "fc7151dcc08bda712c075fbfc524e10828bbbaad56ac4001cd3f5a9b93b2ea27",
+        "balance": "507872"
+    },
+.....
+}
+```
+
