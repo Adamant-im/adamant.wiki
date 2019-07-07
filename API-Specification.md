@@ -1,3 +1,54 @@
+[Account](#Account)
+* [Get Account Information from Address](#Get-Account-Information-from-Address)
+* [Get Account Information by Private Key](#Get-Account-Information-by-Private-Key)
+* [Get Account Balance](#Get-Account-Balance)
+* [Get Account Public Key](#Get-Account-Public-Key)
+* [Generate Public Key](#Generate-Public-Key)
+* [Get Vote Data Of An Account](#Get-Vote-Data-Of-An-Account)
+
+[Blocks](#Blocks)
+* [Get Blocks](#Get-Blocks)
+* [Get Block by Id](#Get-Block-by-Id)
+* [Get Blockchain Fee](#Get-Blockchain-Fee)
+* [Get Blockchain Fees Schedule](#Get-Blockchain-Fees-Schedule)
+* [Get Blockchain Reward Schedule](#Get-Blockchain-Reward-Schedule)
+* [Get Total Supply of ADAMANT Tokens](#Get-Total-Supply-of-ADAMANT-Tokens)
+* [Get Blockchain Height](#Get-Blockchain-Height)
+* [Get Blockchain Nethash](#Get-Blockchain-Nethash)
+* [Get Blockchain Milestone](#Get-Blockchain-Milestone)
+* [Get Block's status](#Get-Block's-status)
+
+[Delegates](#Delegates)
+* [Get Delegates](#Get-Delegates)
+* [Search for Delegate](#Search-for-Delegates)
+* [Get Delegates Count](#Get-Delegates-Count)
+* [Get Voters](#Get-Voters)
+* [Get Forged Amount by Account](#Get-Forged-Amount-by-Account)
+* [Get Next Forgers](#Get-Next-Forgers)
+
+[Loader](#Loader)
+* [Get Loading Status](#Get-Loading-Status)
+* [Get Synchronization Status](#Get-Synchronization-Status)
+* [Get Block Receipt Status](#Get-Block-Receipt-Status)
+
+[Peers](#Peers)
+* [Get Peers List](#Get-Peers-List)
+* [Get Peer Version/Build Time](#Get-Peer-Version/Build-Time)
+
+[Signatures](#Signatures)
+* [Get Signature Fees](#Get-Signature-Fees)
+
+[Transactions](#Transactions)
+* [Get List of Transactions](#Get-List-of-Transactions)
+* [Get Transaction by Id](#Get-Transaction-by-Id)
+* [Get Specific Unprocessed Transaction](#Get-Specific-Unprocessed-Transaction)
+* [Get Specific Unconfirmed Transactions](#Get-Specific-Unconfirmed-Transactions)
+
+[States](#States)
+
+
+
+
 # Account
 
 Interacting with ADAMANT accounts.
@@ -9,7 +60,6 @@ To get *by ADAMANT address* such information as address, unconfirmedBalance, bal
 GET /api/accounts?address={ADAMANT address}
 ### Example
 GET http://endless.adamant.im/api/accounts?address=U777355171330060015
-
 ### Answer example
 ```
 {
@@ -28,7 +78,7 @@ GET http://endless.adamant.im/api/accounts?address=U777355171330060015
     }
 }
 ```
-## Get Account Information
+## Get Account Information by Private Key
 ### Description
 To get *by private key* such account information  as address, unconfirmedBalance, balance, publicKey, unconfirmedSignature, secondSignature, secondPublicKey, multisignatures, u_multisignatures.
 ### Endpoint Format
@@ -115,33 +165,6 @@ body
     "success": true,
     "nodeTimestamp": 58044015,
     "publicKey": "d4934ceb46d7325c29df3723d3d7191387d417f43ecd3d235e7cda002161e98b"
-}
-```
-## Get Vote Data Of An Account
-### Description
-To get *by ADAMANT address* list of delegates ADAMANT wallet votes for. 
-### Endpoint Format
-GET /api/accounts/delegates?address={ADAMANT address}
-### Example
-GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
-### Answer example
-```
-{
-    "success": true,
-    "nodeTimestamp": 58044952,
-    "delegates": [{
-        "username": "million",
-        "address": "U777355171330060015",
-        "publicKey": "a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34",
-        "vote": "164286404703970",
-        "votesWeight": "37611676759702",
-        "producedblocks": 100493,
-        "missedblocks": 297,
-        "rate": 85,
-        "rank": 85,
-        "approval": 0.37,
-        "productivity": 99.71
-    }]
 }
 ```
 ## Get Vote Data Of An Account
@@ -560,24 +583,6 @@ GET /api/delegates/forging/getForgedByAccount?generatorPublicKey=a9407418dafb3c8
     "fees": "586039475511",
     "rewards": "3943485000000",
     "forged": "4529524475511"
-}
-```
-## Get Next Forgers
-### Description
-To get information about next forgers
-### Endpoint Format
-GET /api/delegates/getNextForgers
-### Example
-GET /api/delegates/getNextForgers
-### Answer example
-```
-{
-    "success": true,
-    "nodeTimestamp": 58052115,
-    "currentBlock": 10146268,
-    "currentBlockSlot": 11610422,
-    "currentSlot": 11610423,
-    "delegates": ["677c6db63548c99674fed0571da522a6a9569d0c1da9669734a3625645519641", "150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6", "134a5de88c7da1ec71e75b5250d24168c6c6e3965ff16bd71497bd015d40ea6a", "15855ee1244a12560af0159ccd3ee1461b13819030724fe80566466f3ea5f467", "464f7e220592c144a317345d31db10c51affb144a921f2f24b2525360203f44f", "54428cfd871bb75a37a9f81614039008bc4d0811b38f721a38c37fb535af407b", "6bd642386a561027e52d5339f78d5985539ab069ada280b96d81ed9591581439", "6db519ac5ff7c62f91616bb742228450dd2d570be350b106c9b420f11df0894b", "c0c580c3fb89409f32181fef58935f286f0c1bbf61bd727084ed915b3a4bc95b", "331d76a735ae7a2a671774fae4bf19a095d366a2a51da25020edd4007f99541c"]
 }
 ```
 ## Get Next Forgers
