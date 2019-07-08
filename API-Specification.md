@@ -55,7 +55,18 @@ Interacting with ADAMANT accounts.
 
 ## Get Account Information from Address
 ### Description
-To get *by ADAMANT address* such information as address, unconfirmedBalance, balance, publicKey, unconfirmedSignature, secondSignature, secondPublicKey, multisignatures, u_multisignatures.
+To get *by ADAMANT address* ADAMANT account information.
+
+Account presented by:
+* address
+* unconfirmedBalance
+* balance
+* publicKey
+* unconfirmedSignature
+* secondSignature
+* secondPublicKey
+* multisignatures
+* u_multisignatures
 ### Endpoint Format
 GET /api/accounts?address={ADAMANT address}
 ### Example
@@ -80,7 +91,7 @@ GET http://endless.adamant.im/api/accounts?address=U777355171330060015
 ```
 ## Get Account Information by Private Key
 ### Description
-To get *by private key* such account information  as address, unconfirmedBalance, balance, publicKey, unconfirmedSignature, secondSignature, secondPublicKey, multisignatures, u_multisignatures.
+To get *by private key* [ADAMANT account](#Account) information
 ### Endpoint Format
 POST /api/accounts/open 
 
@@ -264,7 +275,7 @@ GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
 ```
 ## Get Block by Id
 ### Description
-To get *by id* block's information 
+To get *by id* [block's information](#blocks) 
 ### Endpoint Format
 GET /api/blocks/get?id={block's id}
 ### Example
