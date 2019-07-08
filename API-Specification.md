@@ -439,7 +439,7 @@ To get such ADAMANT's blockchain information as:
 * broadhash
 * epoch
 * [height](#Get-Blockchain-Height)
-* [fee](#Get-Blockchain-Fees)
+* [fee](#Get-Blockchain-Fee)
 * [milestone](#Get-Blockchain-Milestone)
 * [nethash](#Get-Blockchain-Nethash)
 * [reward](#Get-Blockchain-Reward-Schedule)
@@ -785,7 +785,7 @@ GET http://endless.adamant.im/api/signatures/fee
 To get list of transacion.
 
 Transacion presented by:
-*id
+* id
 * height
 * blockId
 * type
