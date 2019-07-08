@@ -230,7 +230,7 @@ Block consists of:
 ### Endpoint Format
 GET /api/blocks
 ### Example
-GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
+GET http://endless.adamant.im/api/blocks
 ### Answer example
 ```
 {
@@ -279,7 +279,7 @@ To get *by id* [block's information](#blocks)
 ### Endpoint Format
 GET /api/blocks/get?id={block's id}
 ### Example
-GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
+GET http://endless.adamant.im/api/blocks/get?id=17949007041508534651
 ### Answer example
 ```
 {
@@ -322,7 +322,18 @@ GET http://endless.adamant.im/api/blocks/getFee
 ```
 ## Get Blockchain Fees Schedule	
 ### Description
-To get fees of ADAMANT chain 
+To get *all* fees of ADAMANT chain such as:
+* send
+* vote
+* secondsignature
+* delegate
+* multisignature
+* dapp
+* old_chat_message
+* chat_message
+* state_store
+* profile_update
+* avatar_upload
 ### Endpoint Format
 GET /api/blocks/getFees
 ### Example
@@ -424,7 +435,15 @@ GET http://endless.adamant.im/api/blocks/getMilestone
 ```
 ## Get Block's status	
 ### Description
-To get such ADAMANT's blockchain information as broadhash, epoch, height, fee, milestone, nethash, reward, supply
+To get such ADAMANT's blockchain information as:
+* broadhash
+* epoch
+* [height](#Get-Blockchain-Height)
+* [fee](#Get-Blockchain-Fees)
+* [milestone](#Get-Blockchain-Milestone)
+* [nethash](#Get-Blockchain-Nethash)
+* [reward](#Get-Blockchain-Reward-Schedule)
+* [supply](#Get-Total-Supply-of-ADAMANT-Tokens)
 ### Endpoint Format
 GET /api/blocks/getStatus
 ### Example
@@ -555,11 +574,15 @@ GET http://endless.adamant.im/api/delegates/count
 ```
 ## Get Voters
 ### Description
-To get *by publicKey* shuch information about voters as username, address, publicKey, balance
+To get *by publicKey* shuch information about voters as:
+* username
+* address
+* publicKey
+* balance
 ### Endpoint Format
 GET /api/delegates/voters?publicKey={publicKey}
 ### Example
-GET /api/delegates/voters?publicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
+GET http://endless.adamant.im/api/delegates/voters?publicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
 ### Answer example
 ```
 {
@@ -581,11 +604,15 @@ GET /api/delegates/voters?publicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a
 ```
 ## Get Forged Amount by Account	
 ### Description
-To get *by generatorPublicKey* shuch information as fees, address, rewards, forged
+To get *by generatorPublicKey* shuch information as: 
+* fees
+* address
+* rewards
+* forged
 ### Endpoint Format
 GET /api/delegates/forging/getForgedByAccount?generatorPublicKey={generatorPublicKey}
 ### Example
-GET /api/delegates/forging/getForgedByAccount?generatorPublicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
+GET http://endless.adamant.im/api/delegates/forging/getForgedByAccount?generatorPublicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
 ### Answer example
 ```
 {
@@ -602,7 +629,7 @@ To get information about next forgers
 ### Endpoint Format
 GET /api/delegates/getNextForgers
 ### Example
-GET /api/delegates/getNextForgers
+GET http://endless.adamant.im/api/delegates/getNextForgers
 ### Answer example
 ```
 {
@@ -718,7 +745,10 @@ GET http://endless.adamant.im/api/peers
 ```
 ## Get Peer Version/Build Time
 ### Description
-To get such peer's information as vercion, build and commit
+To get such peer's information as: 
+* version
+* build
+* commit
 ### Endpoint Format
 GET /api/peers/version
 ### Example
