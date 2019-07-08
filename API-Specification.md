@@ -34,7 +34,7 @@
 
 [Nodes](#Nodes)
 * [Get Nodes List](#Get-Nodes-List)
-* [Get Node Version/Build Time](#Get-Node-Version/Build-Time)
+* [Get Node Information](#Get-Node-Information)
 
 [Signatures](#Signatures)
 * [Get Signature Fees](#Get-Signature-Fees)
@@ -771,7 +771,7 @@ GET http://endless.adamant.im/api/peers
 ...]
 }
 ```
-## Get Node Version/Build Time
+## Get Node Information
 ### Description
 To get such node's information as: 
 * version
