@@ -1,5 +1,6 @@
 [Account](#Account)
 * [Get Account Information from Address](#Get-Account-Information-from-Address)
+* [Get Account Information by Public Key](#Get-Account-Information-by-Public-Key)
 * [Get Account Information by Private Key](#Get-Account-Information-by-Private-Key)
 * [Get Account Balance](#Get-Account-Balance)
 * [Get Account Public Key](#Get-Account-Public-Key)
@@ -47,9 +48,6 @@
 [States](#States)
 * [Get States by id](#Get-States-by-id) 
 
-
-
-
 # Account
 
 Interacting with ADAMANT accounts.
@@ -81,6 +79,31 @@ GET http://endless.adamant.im/api/accounts?address=U777355171330060015
         "address": "U777355171330060015",
         "unconfirmedBalance": "4452583259677",
         "balance": "4452583259677",
+        "publicKey": "a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34",
+        "unconfirmedSignature": 0,
+        "secondSignature": 0,
+        "secondPublicKey": null,
+        "multisignatures": [],
+        "u_multisignatures": []
+    }
+}
+```
+## Get Account Information by Public Key
+### Description
+To get *by public key* [ADAMANT account](#Account) information
+### Endpoint Format
+GET /api/accounts?publicKey={publicKey} 
+### Example
+GET http://endless.adamant.im/api/accounts?publicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58236062,
+    "account": {
+        "address": "U777355171330060015",
+        "unconfirmedBalance": "4471121834927",
+        "balance": "4471121834927",
         "publicKey": "a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34",
         "unconfirmedSignature": 0,
         "secondSignature": 0,
@@ -207,6 +230,8 @@ GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
 }
 ```
 # Blocks
+Get information from blocks
+
 ## Get Blocks
 ### Description
 To get all bloks of ADAMANT chain.
@@ -465,6 +490,8 @@ GET http://endless.adamant.im/api/blocks/getStatus
 }
 ```
 # Delegates
+Get information about delegates
+
 ## Get Delegates	
 ### Description
 To get list of delegates of ADAMANT's blockchain
