@@ -32,9 +32,9 @@
 * [Get Synchronization Status](#Get-Synchronization-Status)
 * [Get Block Receipt Status](#Get-Block-Receipt-Status)
 
-[Peers](#Peers)
-* [Get Peers List](#Get-Peers-List)
-* [Get Peer Version/Build Time](#Get-Peer-Version/Build-Time)
+[Nodes](#Nodes)
+* [Get Nodes List](#Get-Nodes-List)
+* [Get Node Version/Build Time](#Get-Node-Version/Build-Time)
 
 [Signatures](#Signatures)
 * [Get Signature Fees](#Get-Signature-Fees)
@@ -719,10 +719,10 @@ GET http://endless.adamant.im/api/loader/status/ping
     "success": true
 }
 ```
-# Peers
-## Get Peers List
+# Nodes
+## Get Nodes List
 ### Description
-To get list of peers with such information as:
+To get list of nodes with such information as:
 * ip
 * port
 * state
@@ -771,9 +771,9 @@ GET http://endless.adamant.im/api/peers
 ...]
 }
 ```
-## Get Peer Version/Build Time
+## Get Node Version/Build Time
 ### Description
-To get such peer's information as: 
+To get such node's information as: 
 * version
 * build
 * commit
