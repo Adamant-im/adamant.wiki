@@ -934,7 +934,7 @@ GET http://endless.adamant.im/api/transactions/unconfirmed
 # States
 ## Get States by id 	
 ### Description
-To get transactions.
+To get [states](#https://aips.adamant.im/AIPS/aip-3) of transactions.
 ### Endpoint Format
 GET /api/states/get?id={}
 ### Example
