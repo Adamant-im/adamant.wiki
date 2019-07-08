@@ -45,6 +45,7 @@
 * [Get Specific Unconfirmed Transactions](#Get-Specific-Unconfirmed-Transactions)
 
 [States](#States)
+* [Get States by id](#Get-States-by-id) 
 
 
 
@@ -904,3 +905,66 @@ GET http://endless.adamant.im/api/transactions/unconfirmed
 }
 ```
 # States
+## Get States by id 	
+### Description
+To get transactions.
+### Endpoint Format
+GET /api/states/get?id={}
+### Example
+GET http://endless.adamant.im/api/states/get?id=1
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58235046,
+    "transactions": [{
+        "id": "10000732883313796652",
+        "height": 8996592,
+        "blockId": "15189131937583810572",
+        "type": 9,
+        "timestamp": 52282069,
+        "senderPublicKey": "d1235b2a443801af4ee8b95d8b02d3fc706020250903ac69b973de7ec7c628c5",
+        "requesterPublicKey": null,
+        "senderId": "U2276335094778207396",
+        "recipientId": null,
+        "recipientPublicKey": null,
+        "amount": 0,
+        "fee": 100000,
+        "signature": "8db4b6379ea0b1de3ac19642d84c896b95c1c7cb1aa40b8fecfbbb7f007546d542b23cbdee7d30c5bd2c359711eda2b8c8d0c1db9c7ceb641aa1954e64859503",
+        "signSignature": null,
+        "signatures": [],
+        "confirmations": null,
+        "asset": {
+            "state": {
+                "value": "0x711e9d3aa5c8d7a157914be15e86ce4287bb19d3",
+                "key": "eth:address",
+                "type": 0
+            }
+        }
+    }, {
+        "id": "1000124719560163042",
+        "height": 7036589,
+        "blockId": "3011209184552940503",
+        "type": 9,
+        "timestamp": 42414373,
+        "senderPublicKey": "633a63c3a34578a41a30b3074950121cd3befc5f3a13bc4beb7d9e950e30061c",
+        "requesterPublicKey": null,
+        "senderId": "U3461022864428928223",
+        "recipientId": null,
+        "recipientPublicKey": null,
+        "amount": 0,
+        "fee": 100000,
+        "signature": "28c8533a600d091cb612e5f90ddd8ef559ee551a6f59e347fa7ac35be976d8e8db5cc0e93961963e357f3b945e1c0bf72579a0de8eaf851f4aca260d6ec8aa01",
+        "signSignature": null,
+        "signatures": [],
+        "confirmations": null,
+        "asset": {
+            "state": {
+                "value": "0x07d24792657f2C8dA34274b784a677abaCb939aB",
+                "key": "eth:address",
+                "type": 0
+            }
+        }
+    },...]
+}
+```
