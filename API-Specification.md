@@ -42,6 +42,7 @@
 [Transactions](#Transactions)
 * [Get List of Transactions](#Get-List-of-Transactions)
 * [Get Transaction by Id](#Get-Transaction-by-Id)
+* [Register Transaction](#Register-Transaction)
 * [Get Specific Unprocessed Transaction](#Get-Specific-Unprocessed-Transaction)
 * [Get Specific Unconfirmed Transactions](#Get-Specific-Unconfirmed-Transactions)
 
@@ -869,7 +870,7 @@ GET http://endless.adamant.im/api/transactions
     },...]
 }
 ```
-## Get Transaction	
+## Get Transaction
 ### Description
 To get transacion's *by id*.
 ### Endpoint Format
@@ -898,6 +899,46 @@ GET http://endless.adamant.im/api/transactions/get?id=12154642911137703318
         "confirmations": 6900880,
         "asset": {}
     }
+}
+```
+## Register Transaction
+### Description
+To register created transacionin ADAMANT blockchaine.
+### Endpoint Format
+POST /api/transactions/process
+
+body {"transaction":"created transaction"}
+### Example
+POST http://endless.adamant.im/api/transactions/get?id=12154642911137703318
+
+body
+```
+{
+"transaction": {
+        "id": "5738662183517760803",
+        "height": 6318219,
+        "blockId": "8129239473038365848",
+        "type": 0,
+        "timestamp": 38796752,
+        "senderPublicKey": "d5c917f41b6ed556c24f4395ddf553596b48cc8f6ef87e0a71ab787473011ea0",
+        "senderId": "U10666556853857590034",
+        "recipientId": "U1712900685758064077",
+        "recipientPublicKey": "18d20f84222efd56fadf6293a30a7f83ed1645d8e7a8bdc0ae14cffe02b222f3",
+        "amount": 100000000,
+        "fee": 50000000,
+        "signature": "476dde1fd809e25459ecb91aace505bcc6d6a9c0f0b0a33e45f71b074bbb23df01ed774c8e012894c2ac42293f8136548c4ec8f732aed7e5c576cb9050338103",
+        "signatures": [],
+        "confirmations": 3864990,
+        "asset": {}
+    }
+}
+```
+### Answer example
+```
+{
+ success: true,
+ nodeTimestamp: 38796752,
+ transactionId: '5738662183517760803'
 }
 ```
 ## Get Specific Unprocessed Transaction	
