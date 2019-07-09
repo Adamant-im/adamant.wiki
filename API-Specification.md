@@ -26,6 +26,8 @@
 * [Get Voters](#Get-Voters)
 * [Get Forged Amount by Account](#Get-Forged-Amount-by-Account)
 * [Get Next Forgers](#Get-Next-Forgers)
+* [Enable Forging on Delegate](#Enable-Forging-on-Delegate)
+* [Disable Forging on Delegate](#Disable-Forging-on-Delegate)
 
 [Loader](#Loader)
 * [Get Loading Status](#Get-Loading-Status)
@@ -669,6 +671,34 @@ GET http://endless.adamant.im/api/delegates/getNextForgers
     "currentSlot": 11610423,
     "delegates": ["677c6db63548c99674fed0571da522a6a9569d0c1da9669734a3625645519641", "150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6", "134a5de88c7da1ec71e75b5250d24168c6c6e3965ff16bd71497bd015d40ea6a", "15855ee1244a12560af0159ccd3ee1461b13819030724fe80566466f3ea5f467", "464f7e220592c144a317345d31db10c51affb144a921f2f24b2525360203f44f", "54428cfd871bb75a37a9f81614039008bc4d0811b38f721a38c37fb535af407b", "6bd642386a561027e52d5339f78d5985539ab069ada280b96d81ed9591581439", "6db519ac5ff7c62f91616bb742228450dd2d570be350b106c9b420f11df0894b", "c0c580c3fb89409f32181fef58935f286f0c1bbf61bd727084ed915b3a4bc95b", "331d76a735ae7a2a671774fae4bf19a095d366a2a51da25020edd4007f99541c"]
 }
+```
+## Enable Forging on Delegate
+### Description
+To enable forging on delegate
+### Endpoint Format
+POST /api/delegates/forging/enable
+
+body:
+{ "secret": "secret key of Delegate" }
+### Example
+POST http://endless.adamant.im/api/delegates/forging/enable
+### Answer example
+```
+
+```
+## Disable Forging on Delegate
+### Description
+To disable forging on delegate
+### Endpoint Format
+POST /api/delegates/forging/disable
+
+body:
+{ "secret": "secret key of Delegate" }
+### Example
+POST http://endless.adamant.im/api/delegates/forging/disable
+### Answer example
+```
+
 ```
 # Loader
 ## Get Loading Status
