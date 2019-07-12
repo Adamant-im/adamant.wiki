@@ -60,7 +60,7 @@ Interacting with ADAMANT accounts.
 To get *by ADAMANT address* ADAMANT account information.
 
 Account presented by:
-* address
+* `address` — ADAMANT address starting with `U`, string
 * unconfirmedBalance
 * balance
 * publicKey
@@ -69,10 +69,17 @@ Account presented by:
 * secondPublicKey
 * multisignatures
 * u_multisignatures
+
 ### Endpoint Format
+```
 GET /api/accounts?address={ADAMANT address}
+```
+
 ### Example
+```
 GET http://endless.adamant.im/api/accounts?address=U777355171330060015
+```
+
 ### Answer example
 ```
 {
