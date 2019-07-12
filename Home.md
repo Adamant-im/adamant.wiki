@@ -6,3 +6,4 @@ Direct API is not the preferred way to interact with ADAMANT blockchain as [ADAM
 To use ADAMANT node direct API, you should have [node with API enabled](https://medium.com/adamant-im/how-to-run-your-adamant-node-on-ubuntu-990e391e8fcc#fe7e).
 
 * [[API Specification]]
+* [[Transactions Query Language]]
