@@ -8,7 +8,7 @@
 [Blocks](#Blocks)
 * [Get Blocks](#Get-Blocks)
 * [Get Block by Id](#Get-Block-by-Id)
-* [Get Block's status](#Get-Block's-status)
+* [Get status of Block](#Get-status-of-Block)
 
 [Delegates](#Delegates)
 * [Get Delegates](#Get-Delegates)
@@ -17,15 +17,13 @@
 * [Get Voters](#Get-Voters)
 * [Get Forged Amount by Account](#Get-Forged-Amount-by-Account)
 * [Get Next Forgers](#Get-Next-Forgers)
-* [Enable Forging on Delegate](#Enable-Forging-on-Delegate)
-* [Disable Forging on Delegate](#Disable-Forging-on-Delegate)
 
 [Loader](#Loader)
 * [Get Loading Status](#Get-Loading-Status)
 * [Get Synchronization Status](#Get-Synchronization-Status)
 * [Get Block Receipt Status](#Get-Block-Receipt-Status)
 
-[Nodes and Blockchain](#Nodes and Blockchain)
+[Nodes and Blockchain](#Nodes-and-Blockchain)
 * [Get Nodes List](#Get-Nodes-List)
 * [Get Node Information](#Get-Node-Information)
 * [Get Blockchain Fee](#Get-Blockchain-Fee)
@@ -46,6 +44,9 @@
 [States](#States)
 * [Get States by id](#Get-States-by-id) 
 
+[Chats](#Chats)
+* [Chat list](#Chat-list) 
+
 # Account
 
 Interacting with ADAMANT accounts.
@@ -57,14 +58,9 @@ To get *by ADAMANT address* ADAMANT account information.
 
 Account presented by:
 * `address` — ADAMANT address starting with `U`, string
-* 'unconfirmedBalance'
-* 'balance'
-* 'publicKey'
-* 'unconfirmedSignature'
-* 'secondSignature'
-* 'secondPublicKey'
-* 'multisignatures'
-* 'u_multisignatures'
+* `unconfirmedBalance`
+* `balance`
+* `publicKey`
 
 ### Endpoint Format
 ```
@@ -86,11 +82,6 @@ GET http://endless.adamant.im/api/accounts?address=U777355171330060015
         "unconfirmedBalance": "4452583259677",
         "balance": "4452583259677",
         "publicKey": "a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34",
-        "unconfirmedSignature": 0,
-        "secondSignature": 0,
-        "secondPublicKey": null,
-        "multisignatures": [],
-        "u_multisignatures": []
     }
 }
 ```
@@ -120,11 +111,6 @@ GET http://endless.adamant.im/api/accounts?publicKey=a9407418dafb3c8aeee28f3263f
         "unconfirmedBalance": "4471121834927",
         "balance": "4471121834927",
         "publicKey": "a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34",
-        "unconfirmedSignature": 0,
-        "secondSignature": 0,
-        "secondPublicKey": null,
-        "multisignatures": [],
-        "u_multisignatures": []
     }
 }
 ```
@@ -221,22 +207,22 @@ Get information from blocks
 To get all bloks of ADAMANT chain.
 
 Block consists of: 
-* 'id'
-* 'version'
-* 'timestamp'
-* 'height'
-* 'previousBlock'
-* 'numberOfTransactions'
-* 'totalAmount'
-* 'totalFee'
-* 'reward'
-* 'payloadLength'
-* 'payloadHash'
-* 'generatorPublicKey'
-* 'generatorId'
-* 'blockSignature'
-* 'confirmations'
-* 'totalForged'
+* `id`
+* `version`
+* `timestamp`
+* `height`
+* `previousBlock`
+* `numberOfTransactions`
+* `totalAmount`
+* `totalFee`
+* `reward`
+* `payloadLength`
+* `payloadHash`
+* `generatorPublicKey`
+* `generatorId`
+* `blockSignature`
+* `confirmations`
+* `totalForged`
 
 ### Endpoint Format
 ```
@@ -294,11 +280,11 @@ GET http://endless.adamant.im/api/blocks
 ## Get Block by Id
 
 ### Description
-To get *by id* [block's information](#blocks) 
+To get *by id* [block`s information](#blocks) 
 
 ### Endpoint Format
 ```
-GET /api/blocks/get?id={block's id}
+GET /api/blocks/get?id={block`s id}
 ```
 
 ### Example
@@ -332,18 +318,18 @@ GET http://endless.adamant.im/api/blocks/get?id=17949007041508534651
 }
 ```
 
-## Get Block's status	
+## Get status of Block
 
 ### Description
-To get such ADAMANT's blockchain information as:
-* 'broadhash'
-* 'epoch'
-* '[height](#Get-Blockchain-Height)'
-* '[fee](#Get-Blockchain-Fee)'
-* '[milestone](#Get-Blockchain-Milestone)'
-* '[nethash](#Get-Blockchain-Nethash)'
-* '[reward](#Get-Blockchain-Reward-Schedule)'
-* '[supply](#Get-Total-Supply-of-ADAMANT-Tokens)'
+To get such ADAMANT`s blockchain information as:
+* `broadhash`
+* `epoch`
+* [`height`](#Get-Blockchain-Height)
+* [`fee`](#Get-Blockchain-Fee)
+* [`milestone`](#Get-Blockchain-Milestone)
+* [`nethash`](#Get-Blockchain-Nethash)
+* [`reward`](#Get-Blockchain-Reward-Schedule)
+* [`supply`](#Get-Total-Supply-of-ADAMANT-Tokens)
 
 ### Endpoint Format
 ```
@@ -377,20 +363,20 @@ Get information about delegates
 ## Get Delegates	
 
 ### Description
-To get list of delegates of ADAMANT's blockchain
+To get list of delegates of ADAMANT`s blockchain
 
-Deleget's information presented by:
-* 'username'
-* 'address'
-* 'publicKey'
-* 'vote'
-* 'votesWeight'
-* 'producedblocks'
-* 'missedblocks'
-* 'rate'
-* 'rank'
-* 'approval'
-* 'productivity'
+Deleget`s information presented by:
+* `username`
+* `address`
+* `publicKey`
+* `vote`
+* `votesWeight`
+* `producedblocks`
+* `missedblocks`
+* `rate`
+* `rank`
+* `approval`
+* `productivity`
  
 ### Endpoint Format
 ```
@@ -438,7 +424,7 @@ GET http://endless.adamant.im/api/delegates
 ## Search for Delegates	
 
 ### Description
-Search for ADAMANT's chain delegate by its full or part of username
+Search for ADAMANT`s chain delegate by its full or part of username
 
 ### Endpoint Format
 ```
@@ -488,7 +474,7 @@ GET http://endless.adamant.im/api/delegates/search?q=ly
 ## Get Delegates Count
 
 ### Description
-To get delegates count of ADAMANT's chain 
+To get delegates count of ADAMANT`s chain 
 
 ### Endpoint Format
 ```
@@ -513,10 +499,10 @@ GET http://endless.adamant.im/api/delegates/count
 
 ### Description
 To get *by publicKey* shuch information about voters as:
-* 'username'
-* 'address'
-* 'publicKey'
-* 'balance'
+* `username`
+* `address`
+* `publicKey`
+* `balance`
 
 ### Endpoint Format
 ```
@@ -552,10 +538,10 @@ GET http://endless.adamant.im/api/delegates/voters?publicKey=a9407418dafb3c8aeee
 
 ### Description
 To get *by generatorPublicKey* shuch information as: 
-* 'fees'
-* 'address'
-* 'rewards'
-* 'forged'
+* `fees`
+* `address`
+* `rewards`
+* `forged`
 
 ### Endpoint Format
 ```
@@ -582,6 +568,7 @@ GET http://endless.adamant.im/api/delegates/forging/getForgedByAccount?generator
 
 ### Description
 To get information about next forgers
+
 ### Endpoint Format
 ```
 GET /api/delegates/getNextForgers
@@ -687,16 +674,16 @@ GET http://endless.adamant.im/api/loader/status/ping
 
 ### Description
 To get list of nodes with such information as:
-* 'ip'
-* 'port'
-* 'state'
-* 'os'
-* 'version'
-* 'broadhash'
-* 'height'
-* 'clock'
-* 'updated'
-* 'nonce'
+* `ip`
+* `port`
+* `state`
+* `os`
+* `version`
+* `broadhash`
+* `height`
+* `clock`
+* `updated`
+* `nonce`
 
 ### Endpoint Format
 ```
@@ -719,7 +706,6 @@ GET http://endless.adamant.im/api/peers
         "state": 2,
         "os": "linux4.15.0-36-generic",
         "version": "0.4.0",
-        "dappid": null,
         "broadhash": "3dfdf6c7bbaf7537eac9c70432f7ba1cae835b9b15e4ecd97e147616dde67e62",
         "height": 10146365,
         "clock": null,
@@ -731,7 +717,6 @@ GET http://endless.adamant.im/api/peers
         "state": 2,
         "os": "linux4.4.0-141-generic",
         "version": "0.4.0",
-        "dappid": null,
         "broadhash": "febfb2ac6fbf0a456fdb6a22d08e37dbe514e547ec7772a1f46c2d2595c89baa",
         "height": 10146364,
         "clock": null,
@@ -745,10 +730,10 @@ GET http://endless.adamant.im/api/peers
 ## Get Node Information
 
 ### Description
-To get such node's information as: 
-* 'version'
-* 'build'
-* 'commit'
+To get such node`s information as: 
+* `version`
+* `build`
+* `commit`
 
 ### Endpoint Format
 ```
@@ -773,7 +758,7 @@ GET http://endless.adamant.im/api/peers/version
 ## Get Blockchain Fee
 
 ### Description
-To get block's fee 
+To get block`s fee 
 
 ### Endpoint Format
 ```
@@ -798,15 +783,15 @@ GET http://endless.adamant.im/api/blocks/getFee
 
 ### Description
 To get *all* fees of ADAMANT chain such as:
-* 'send'
-* 'vote'
-* 'secondsignature'
-* 'delegate'
-* 'old_chat_message'
-* 'chat_message'
-* 'state_store'
-* 'profile_update'
-* 'avatar_upload'
+* `send`
+* `vote`
+* `secondsignature`
+* `delegate`
+* `old_chat_message`
+* `chat_message`
+* `state_store`
+* `profile_update`
+* `avatar_upload`
 
 ### Endpoint Format
 ```
@@ -840,7 +825,7 @@ GET http://endless.adamant.im/api/blocks/getFees
 ## Get Blockchain Reward Schedule	
 
 ### Description
-To get ADAMANT's chain reward 
+To get ADAMANT`s chain reward 
 
 ### Endpoint Format
 ```
@@ -864,7 +849,7 @@ GET http://endless.adamant.im/api/blocks/getReward
 ## Get Total Supply of ADAMANT Tokens	
 
 ### Description
-To get ADAMANT's chain supply 
+To get ADAMANT`s chain supply 
 
 ### Endpoint Format
 ```
@@ -888,7 +873,7 @@ GET http://endless.adamant.im/api/blocks/getSupply
 ## Get Blockchain Height	
 
 ### Description
-To get ADAMANT's chain height
+To get ADAMANT`s chain height
 
 ### Endpoint Format
 ```
@@ -912,7 +897,7 @@ GET http://endless.adamant.im/api/blocks/getHeight
 ## Get Blockchain Nethash	
 
 ### Description
-To get ADAMANT's blockchain nethash
+To get ADAMANT`s blockchain nethash
 
 ### Endpoint Format
 ```
@@ -935,7 +920,7 @@ GET http://endless.adamant.im/api/blocks/getNethash
 ## Get Blockchain Milestone
 
 ### Description
-To get ADAMANT's blockchain milestone
+To get ADAMANT`s blockchain milestone
 
 ### Endpoint Format
 ```
@@ -964,18 +949,18 @@ GET http://endless.adamant.im/api/blocks/getMilestone
 To get list of transacion.
 
 Transacion presented by:
-* 'id'
-* 'height'
-* 'blockId'
-* 'type'
-* 'timestamp'
-* 'senderPublicKey'
-* 'senderId'
-* 'recipientId'
-* 'recipientPublicKey'
-* 'amount'
-* 'fee'
-* 'signature'
+* `id`
+* `height`
+* `blockId`
+* `type`
+* `timestamp`
+* `senderPublicKey`
+* `senderId`
+* `recipientId`
+* `recipientPublicKey`
+* `amount`
+* `fee`
+* `signature`
 
 ### Endpoint Format
 ```
@@ -1031,7 +1016,7 @@ GET http://endless.adamant.im/api/transactions
 ## Get Transaction
 
 ### Description
-To get transacion's *by id*.
+To get transacion`s *by id*.
 
 ### Endpoint Format
 ```
@@ -1113,16 +1098,24 @@ body
 {
  success: true,
  nodeTimestamp: 38796752,
- transactionId: '5738662183517760803'
+ transactionId: `5738662183517760803`
 }
 ```
-## Get Specific Unprocessed Transaction	
+## Get Specific Unconfirmed Transaction
+
 ### Description
-To get unprocessed transaction *by id*.
+To get unconfirmed transaction *by id*.
+
 ### Endpoint Format
+```
 GET /api/transactions/queued/get?id={id}
+```
+
 ### Example
+```
 GET http://endless.adamant.im/api/transactions/get?id=12154642911137703318
+```
+
 ### Answer example
 ```
 {
@@ -1131,13 +1124,22 @@ GET http://endless.adamant.im/api/transactions/get?id=12154642911137703318
     "error": "Transaction not found"
 }
 ```
+
 ## Get Specific Unconfirmed Transactions	
+
 ### Description
 To get all unconfirmed transactions.
+
 ### Endpoint Format
+```
 GET /api/transactions/unconfirmed
+```
+
 ### Example
+```
 GET http://endless.adamant.im/api/transactions/unconfirmed
+```
+
 ### Answer example
 ```
 {
@@ -1219,5 +1221,30 @@ GET http://endless.adamant.im/api/states/get?id=1
             }
         }
     },...]
+}
+```
+
+# Chats
+
+## Chat list 	
+
+### Description
+....
+
+### Endpoint Format
+```
+GET /api/chatrooms...
+```
+
+### Example
+```
+GET http://endless.adamant.im/api/chatrooms ??????????????/
+POST
+```
+
+### Answer example
+```
+{
+   
 }
 ```
