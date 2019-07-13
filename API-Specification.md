@@ -1,4 +1,5 @@
-[Account](#Account)
+1[Account](#Account)
+
 * [Get Account Information from Address](#Get-Account-Information-from-Address)
 * [Get Account Information by Public Key](#Get-Account-Information-by-Public-Key)
 * [Get Account Balance](#Get-Account-Balance)
