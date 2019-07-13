@@ -1,4 +1,5 @@
 [Account](#Account)
+
 Endponts intended to interact with ADAMANT accounts.
 
 * [Get Account Information from Address](#Get-Account-Information-from-Address)
@@ -8,6 +9,7 @@ Endponts intended to interact with ADAMANT accounts.
 * [Get Vote Data Of An Account](#Get-Vote-Data-Of-An-Account)
 
 [Blocks](#Blocks)
+
 Endponts intended to interact with ADAMANT accounts.
 * [Get Blocks](#Get-Blocks)
 * [Get Block by Id](#Get-Block-by-Id)
