@@ -52,18 +52,18 @@
 
 # Account
 
-Interacting with ADAMANT accounts.
+Endponts intended to interact with ADAMANT accounts.
 
 ## Get Account Information from Address
 
 ### Description
-To get *by ADAMANT address* ADAMANT account information.
+One of the ways to get actual account's information in ADAMANT blockchain. In this way you need to send *GET* request on *accounts* endpoint with ADAMANT address as parameter.
+As a response you'll get such data as:
 
-Account presented by:
 * `address` — ADAMANT address starting with `U`, string
-* `unconfirmedBalance`
-* `balance`
-* `publicKey`
+* `unconfirmedBalance` - balance of ADAMANT account, which includes unconfirmed transactions
+* `balance` - actual confirmed balance of ADAMANT account
+* `publicKey` - 256 bit public key of ADAMANT address in hex format, string
 
 ### Endpoint Format
 ```
@@ -92,7 +92,7 @@ GET http://endless.adamant.im/api/accounts?address=U777355171330060015
 ## Get Account Information by Public Key
 
 ### Description
-To get *by public key* [ADAMANT account](#Account) information
+One of the ways to get actual account's information in ADAMANT blockchain. In this way you need to send *GET* request on *accounts* endpoint with public key of [ADAMANT account](#Account) as parameter.
 
 ### Endpoint Format
 ```
@@ -120,7 +120,7 @@ GET http://endless.adamant.im/api/accounts?publicKey=a9407418dafb3c8aeee28f3263f
 ## Get Account Balance
 
 ### Description
-To get *by ADAMANT address* such information as balance and unconfirmedBalance  
+If you need to know only such specific information about [ADAMANT account](#Account) as balances, you can request endpoint *accounts/getBalances* with known ADAMANT address by using method *GET*. In this way you'll get balance and unconfirmedBalance of account.
 
 ### Endpoint Format
 ```
@@ -145,6 +145,7 @@ GET http://endless.adamant.im/api/accounts/getBalance?address=U77735517133006001
 ## Get Account Public Key
 
 ### Description
+
 To get *by ADAMANT address* such information as publicKey  
 
 ### Endpoint Format
@@ -953,7 +954,7 @@ GET http://endless.adamant.im/api/blocks/getSupply
 
 ### Description
 To get such node`s information as: 
-* `network`: 
+* `network:` 
  
    {
      * [`broadhash`](#Get-Broadhash-Height)
