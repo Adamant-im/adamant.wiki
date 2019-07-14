@@ -15,8 +15,8 @@ List of endpoints giving information of blocks in ADAMANT chain.
 
 * [Get Blocks](#Get-Blocks)
 * [Get Block by Id](#Get-Block-by-Id)
-
 ***
+
 ### [Delegates](#Delegates)
 
 Endopoints usefull in working with delegate system of ADAMANT blockchain.
@@ -27,8 +27,8 @@ Endopoints usefull in working with delegate system of ADAMANT blockchain.
 * [Get Voters](#Get-Voters)
 * [Get Forged Amount by Account](#Get-Forged-Amount-by-Account)
 * [Get Next Forgers](#Get-Next-Forgers)
-
 ***
+
 ### [Loader](#Loader)
 
 /////////////////////////////////////////////////////
@@ -36,8 +36,8 @@ Endopoints usefull in working with delegate system of ADAMANT blockchain.
 * [Get Loading Status](#Get-Loading-Status)
 * [Get Synchronization Status](#Get-Synchronization-Status)
 * [Get Block Receipt Status](#Get-Block-Receipt-Status)
-
 ***
+
 ### [Nodes and Blockchain](#Nodes-and-Blockchain)
 
 List of endpoints needfull in work with ADAMANT chain in general.
@@ -55,8 +55,8 @@ List of endpoints needfull in work with ADAMANT chain in general.
 * [Get network status of ADAMANT Blockchain](#Get-network-status-of-ADAMANT-Blockchain)
 * [Get Node Information](#Get-Node-Information)
 * [Get Blockchain Fees Schedule](#Get-Blockchain-Fees-Schedule)
-
 ***
+
 ### [Transactions](#Transactions)
 
 Contains endpoints usefull to interact with transactions of ADAMANT blockchain.
@@ -66,22 +66,22 @@ Contains endpoints usefull to interact with transactions of ADAMANT blockchain.
 * [Register Transaction](#Register-Transaction)
 * [Get Specific Unconfirmed Transaction](#Get-Specific-Unconfirmed-Transaction)
 * [Get Specific Unconfirmed Transactions](#Get-Specific-Unconfirmed-Transactions)
-
 ***
+
 ### [States](#States)
 
 /////////////////////////////////////////
 
 * [Get States by id](#Get-States-by-id) 
-
 ***
+
 ### [Chats](#Chats)
 
 List of endpoints intended to work with chats and chatrooms in ADAMANT chain. 
 
 * [Chat list](#Chat-list) 
-
 ***
+
 # Account
 
 Endpoints intended to interact with ADAMANT accounts.
@@ -251,29 +251,70 @@ GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
 
 List of endpoints giving information of blocks in ADAMANT chain. 
 
+## Get Block by Id
+
+### Description
+In case you need to know full information about special block of ADAMANT chain you may refer to endpoint *blocks/get?id* by using method GET. In this way you have to set point block's id as parameter of request. In the event of success response you'll get such information of block as:
+
+* `id` —  reversed first 8 bytes of SHA256 hash of signed block header
+* `version` — 
+* `timestamp` — 32 bit integer epoch timestamp (in seconds starting from Sep 02 2017 17:00:00 GMT+0000). Epoch of adding block in chain 
+* `height` — block's position in ADAMANT blockchain
+* `previousBlock` — id of previous block in ADAMANT blockchain relative to current
+* `numberOfTransactions` — 
+* `totalAmount` — 
+* `totalFee` — 
+* `reward` — reward for forging of block
+* `payloadLength` — 
+* `payloadHash` — 
+* `generatorPublicKey` — public key of [ADAMANT address](#Account) whom generated the block
+* `generatorId` — [ADAMANT address](#Account) whom generated the block
+* `blockSignature` — 
+* `confirmations` — count of confirmations
+* `totalForged` — 
+
+
+### Endpoint Format
+```
+GET /api/blocks/get?id={block's id}
+```
+
+### Example
+```
+GET http://endless.adamant.im/api/blocks/get?id=17949007041508534651
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58046660,
+    "block": {
+        "id": "17949007041508534651",
+        "version": 0,
+        "timestamp": 57207140,
+        "height": 9978144,
+        "previousBlock": "14447531306664390379",
+        "numberOfTransactions": 0,
+        "totalAmount": 0,
+        "totalFee": 0,
+        "reward": 45000000,
+        "payloadLength": 0,
+        "payloadHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "generatorPublicKey": "464f7e220592c144a317345d31db10c51affb144a921f2f24b2525360203f44f",
+        "generatorId": "U13474064063586865273",
+        "blockSignature": "b6be713a5e619204c68d7a1ae69219d0f81a025c866fb5e0e6a2b3d4cab54bfc3397204ff628f0d5a03e278533f16bf9eda90fe6d49d6d229cfadad693185d06",
+        "confirmations": 167038,
+        "totalForged": "45000000"
+    }
+}
+```
+
 ## Get Blocks
 
 ### Description
 
-To get all bloks of ADAMANT chain.
-
-Block consists of: 
-* `id`
-* `version`
-* `timestamp`
-* `height`
-* `previousBlock`
-* `numberOfTransactions`
-* `totalAmount`
-* `totalFee`
-* `reward`
-* `payloadLength`
-* `payloadHash`
-* `generatorPublicKey`
-* `generatorId`
-* `blockSignature`
-* `confirmations`
-* `totalForged`
+If you need to get full list of [blocks](#blocks) of ADAMANT chain you can send requst *GET* to endpoint *blocks* without any detalization. In case of success request you'll receive actual list of first 100 blocks of chain in JSON format.
 
 ### Endpoint Format
 ```
@@ -328,47 +369,6 @@ GET http://endless.adamant.im/api/blocks
 }
 ```
 
-## Get Block by Id
-
-### Description
-To get *by id* [block's information](#blocks) 
-
-### Endpoint Format
-```
-GET /api/blocks/get?id={block`s id}
-```
-
-### Example
-```
-GET http://endless.adamant.im/api/blocks/get?id=17949007041508534651
-```
-
-### Answer example
-```
-{
-    "success": true,
-    "nodeTimestamp": 58046660,
-    "block": {
-        "id": "17949007041508534651",
-        "version": 0,
-        "timestamp": 57207140,
-        "height": 9978144,
-        "previousBlock": "14447531306664390379",
-        "numberOfTransactions": 0,
-        "totalAmount": 0,
-        "totalFee": 0,
-        "reward": 45000000,
-        "payloadLength": 0,
-        "payloadHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "generatorPublicKey": "464f7e220592c144a317345d31db10c51affb144a921f2f24b2525360203f44f",
-        "generatorId": "U13474064063586865273",
-        "blockSignature": "b6be713a5e619204c68d7a1ae69219d0f81a025c866fb5e0e6a2b3d4cab54bfc3397204ff628f0d5a03e278533f16bf9eda90fe6d49d6d229cfadad693185d06",
-        "confirmations": 167038,
-        "totalForged": "45000000"
-    }
-}
-```
-
 ***
 # Delegates
 
@@ -377,20 +377,19 @@ Endopoints usefull in working with delegate system of ADAMANT blockchain.
 ## Get Delegates	
 
 ### Description
-To get list of delegates of ADAMANT's blockchain
+You can get list of [ADAMANT addresses](#Account) registered at ADAMANT's delegate system as delegate by sending *GET* request to endpoint *delegates* without any detalization. As a success result returns list of 101 JSON-formated blocks of information:
 
-Delegete's information presented by:
-* `username`
-* `address`
-* `publicKey`
-* `vote`
-* `votesWeight`
-* `producedblocks`
-* `missedblocks`
-* `rate`
-* `rank`
-* `approval`
-* `productivity`
+* `username` — specific delegate's nickname, string  
+* `address` — [ADAMANT addresses](#Account) registered at ADAMANT's delegate system as delegate
+* `publicKey` — publick key of delegate's [ADAMANT addresses](#Account)
+* `vote` — 
+* `votesWeight` — vote weight by number of votes ([Read more](#https://medium.com/adamant-im/dpos-explained-simply-15a407ec7ebe) info about delegate system)
+* `producedblocks` — count of produced blocks
+* `missedblocks` — count of missed blocks
+* `rate` — current position at list of delegates
+* `rank` — current position at list of delegates
+* `approval` — share of votes of all votes at system 
+* `productivity` — productivity of delegate 
  
 ### Endpoint Format
 ```
@@ -970,7 +969,9 @@ GET http://endless.adamant.im/api/blocks/getSupply
 
 ## Get network status of ADAMANT Blockchain
 
-### Description's blockchain information as:
+### Description
+
+Network 's blockchain information as:
 * [`broadhash`](#Get-Blockchain-Broadhash)
 * [`epoch`](#Get-Blockchain-Epoch)
 * [`height`](#Get-Blockchain-Height)
