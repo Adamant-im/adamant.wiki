@@ -8,6 +8,7 @@ Endpoints intended to interact with ADAMANT accounts.
 * [Get Account Public Key](#Get-Account-Public-Key)
 * [Get Vote Data Of An Account](#Get-Vote-Data-Of-An-Account)
 ***
+
 [Blocks](#Blocks)
 
 List of endpoint giving information of blocks in ADAMANT chain. 
@@ -15,6 +16,7 @@ List of endpoint giving information of blocks in ADAMANT chain.
 * [Get Blocks](#Get-Blocks)
 * [Get Block by Id](#Get-Block-by-Id)
 * [Get status of Block](#Get-status-of-Block)
+
 ***
 [Delegates](#Delegates)
 
@@ -399,6 +401,7 @@ GET http://endless.adamant.im/api/blocks/getStatus
 }
 ```
 
+***
 # Delegates
 Get information about delegates
 
@@ -633,6 +636,7 @@ GET http://endless.adamant.im/api/delegates/getNextForgers
 }
 ```
 
+***
 # Loader
 
 ## Get Loading Status
@@ -710,6 +714,8 @@ GET http://endless.adamant.im/api/loader/status/ping
     "success": true
 }
 ```
+
+***
 # Nodes and Blockchain
 
 ## Get Nodes List
@@ -1100,6 +1106,7 @@ GET http://endless.adamant.im/api/blocks/getFees
 }
 ```
 
+***
 # Transactions
 
 ## Get List of Transactions	
@@ -1309,6 +1316,7 @@ GET http://endless.adamant.im/api/transactions/unconfirmed
 }
 ```
 
+***
 # States
 
 ## Get States by id 	
@@ -1383,6 +1391,7 @@ GET http://endless.adamant.im/api/states/get?id=1
 }
 ```
 
+***
 # Chats
 
 ## Chat list 	
