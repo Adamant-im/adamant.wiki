@@ -11,11 +11,10 @@ Endpoints intended to interact with ADAMANT accounts.
 
 [Blocks](#Blocks)
 
-List of endpoint giving information of blocks in ADAMANT chain. 
+List of endpoints giving information of blocks in ADAMANT chain. 
 
 * [Get Blocks](#Get-Blocks)
 * [Get Block by Id](#Get-Block-by-Id)
-* [Get status of Block](#Get-status-of-Block)
 
 ***
 [Delegates](#Delegates)
@@ -28,6 +27,7 @@ Endopoints usefull in working with delegate system of ADAMANT blockchain.
 * [Get Voters](#Get-Voters)
 * [Get Forged Amount by Account](#Get-Forged-Amount-by-Account)
 * [Get Next Forgers](#Get-Next-Forgers)
+
 ***
 [Loader](#Loader)
 
@@ -36,6 +36,7 @@ Endopoints usefull in working with delegate system of ADAMANT blockchain.
 * [Get Loading Status](#Get-Loading-Status)
 * [Get Synchronization Status](#Get-Synchronization-Status)
 * [Get Block Receipt Status](#Get-Block-Receipt-Status)
+
 ***
 [Nodes and Blockchain](#Nodes-and-Blockchain)
 
@@ -51,33 +52,36 @@ List of endpoints needfull in work with ADAMANT chain in general.
 * [Get Blockchain Nethash](#Get-Blockchain-Nethash)
 * [Get Blockchain Reward Schedule](#Get-Blockchain-Reward-Schedule)
 * [Get Total Supply of ADAMANT Tokens](#Get-Total-Supply-of-ADAMANT-Tokens)
+* [Get network status of ADAMANT Blockchain](#Get-network-status-of-ADAMANT-Blockchain)
 * [Get Node Information](#Get-Node-Information)
 * [Get Blockchain Fees Schedule](#Get-Blockchain-Fees-Schedule)
+
 ***
 [Transactions](#Transactions)
 
-Contains endpoins usefull to interact with transactions of ADAMANT blockchain.
+Contains endpoints usefull to interact with transactions of ADAMANT blockchain.
 
 * [Get List of Transactions](#Get-List-of-Transactions)
 * [Get Transaction by Id](#Get-Transaction-by-Id)
 * [Register Transaction](#Register-Transaction)
 * [Get Specific Unconfirmed Transaction](#Get-Specific-Unconfirmed-Transaction)
 * [Get Specific Unconfirmed Transactions](#Get-Specific-Unconfirmed-Transactions)
+
 ***
 [States](#States)
 
 /////////////////////////////////////////
 
 * [Get States by id](#Get-States-by-id) 
+
 ***
 [Chats](#Chats)
 
 List of endpoints intended to work with chats and chatrooms in ADAMANT chain. 
 
 * [Chat list](#Chat-list) 
+
 ***
-
-
 # Account
 
 Endpoints intended to interact with ADAMANT accounts.
@@ -245,10 +249,12 @@ GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
 ***
 # Blocks
 
+List of endpoints giving information of blocks in ADAMANT chain. 
 
 ## Get Blocks
 
 ### Description
+
 To get all bloks of ADAMANT chain.
 
 Block consists of: 
@@ -363,47 +369,10 @@ GET http://endless.adamant.im/api/blocks/get?id=17949007041508534651
 }
 ```
 
-## Get status of Block
-
-### Description's blockchain information as:
-* `broadhash`
-* `epoch`
-* [`height`](#Get-Blockchain-Height)
-* [`fee`](#Get-Blockchain-Fee)
-* [`milestone`](#Get-Blockchain-Milestone)
-* [`nethash`](#Get-Blockchain-Nethash)
-* [`reward`](#Get-Blockchain-Reward-Schedule)
-* [`supply`](#Get-Total-Supply-of-ADAMANT-Tokens)
-
-### Endpoint Format
-```
-GET /api/blocks/getStatus
-```
-
-### Example
-```
-GET http://endless.adamant.im/api/blocks/getStatus
-```
-
-### Answer example
-```
-{
-    "success": true,
-    "nodeTimestamp": 58047435,
-    "broadhash": "4a28272c915f74d118120bb47db547a18a7512e1d48092c48be86939a6d45b89",
-    "epoch": "2017-09-02T17:00:00.000Z",
-    "height": 10145334,
-    "fee": 50000000,
-    "milestone": 1,
-    "nethash": "bd330166898377fb28743ceef5e43a5d9d0a3efd9b3451fb7bc53530bb0a6d64",
-    "reward": 45000000,
-    "supply": 10198040075000000
-}
-```
-
 ***
 # Delegates
-Get information about delegates
+
+Endopoints usefull in working with delegate system of ADAMANT blockchain.
 
 ## Get Delegates	
 
@@ -639,6 +608,8 @@ GET http://endless.adamant.im/api/delegates/getNextForgers
 ***
 # Loader
 
+/////////////////////////////////////////////////////
+
 ## Get Loading Status
 
 ### Description
@@ -717,6 +688,8 @@ GET http://endless.adamant.im/api/loader/status/ping
 
 ***
 # Nodes and Blockchain
+
+List of endpoints needfull in work with ADAMANT chain in general.
 
 ## Get Nodes List
 
@@ -995,21 +968,59 @@ GET http://endless.adamant.im/api/blocks/getSupply
 }
 ```
 
+## Get network status of ADAMANT Blockchain
+
+### Description's blockchain information as:
+* [`broadhash`](#Get-Blockchain-Broadhash)
+* [`epoch`](#Get-Blockchain-Epoch)
+* [`height`](#Get-Blockchain-Height)
+* [`fee`](#Get-Blockchain-Fee)
+* [`milestone`](#Get-Blockchain-Milestone)
+* [`nethash`](#Get-Blockchain-Nethash)
+* [`reward`](#Get-Blockchain-Reward-Schedule)
+* [`supply`](#Get-Total-Supply-of-ADAMANT-Tokens)
+
+### Endpoint Format
+```
+GET /api/blocks/getStatus
+```
+
+### Example
+```
+GET http://endless.adamant.im/api/blocks/getStatus
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58047435,
+    "broadhash": "4a28272c915f74d118120bb47db547a18a7512e1d48092c48be86939a6d45b89",
+    "epoch": "2017-09-02T17:00:00.000Z",
+    "height": 10145334,
+    "fee": 50000000,
+    "milestone": 1,
+    "nethash": "bd330166898377fb28743ceef5e43a5d9d0a3efd9b3451fb7bc53530bb0a6d64",
+    "reward": 45000000,
+    "supply": 10198040075000000
+}
+```
+
 ## Get Node information
 
 ### Description
 To get such node's information as: 
-* `network:` 
+* [`network:`](#Get-network-status-of-ADAMANT-Blockchain) 
  
    {
-     * [`broadhash`](#Get-Broadhash-Height)
-     * [`epoch`](#Get-Epoch-Height)
-     * [`height`](#Get-Blockchain-Height)
-     * [`fee`](#Get-Blockchain-Fee)
-     * [`milestone`](#Get-Blockchain-Milestone) 
-     * [`nethash`](#Get-Blockchain-Nethash) 
-     * [`reward`](#Get-Blockchain-Reward-Schedule)
-     * [`supply`](#Get-Total-Supply-of-ADAMANT-Tokens)
+     * `broadhash`
+     * `epoch`
+     * `height`
+     * `fee`
+     * `milestone`
+     * `nethash`
+     * `reward`
+     * `supply`
    
    }
 
@@ -1108,6 +1119,8 @@ GET http://endless.adamant.im/api/blocks/getFees
 
 ***
 # Transactions
+
+Contains endpoints usefull to interact with transactions of ADAMANT blockchain.
 
 ## Get List of Transactions	
 
@@ -1319,6 +1332,8 @@ GET http://endless.adamant.im/api/transactions/unconfirmed
 ***
 # States
 
+/////////////////////////////////////////////////////
+
 ## Get States by id 	
 
 ### Description
@@ -1393,6 +1408,8 @@ GET http://endless.adamant.im/api/states/get?id=1
 
 ***
 # Chats
+
+List of endpoints intended to work with chats and chatrooms in ADAMANT chain. 
 
 ## Chat list 	
 
