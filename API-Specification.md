@@ -555,7 +555,7 @@ GET http://endless.adamant.im/api/delegates/voters?publicKey=a9407418dafb3c8aeee
 ## Get Forged Amount by Account	
 
 ### Description
-Forging activity of delegete you can get from endpoint *delegates/forging/getForgedByAccount?generatorPublicKey by using *GET* as a request method and seting as detalisation parameter *generatorPublicKey* known delegete's [publicKey](#Get-Account-Public-Key). On event success response you'll get information about:
+Forging activity of delegete you can get from endpoint *delegates/forging/getForgedByAccount?generatorPublicKey* by using *GET* as a request method and seting as detalisation parameter *generatorPublicKey* known delegete's [publicKey](#Get-Account-Public-Key). On event success response you'll get information about:
 
 * `fees` — 
 * `rewards` — total sum of rewads made by delegate
@@ -698,23 +698,23 @@ GET http://endless.adamant.im/api/loader/status/ping
 ***
 # Nodes and Blockchain
 
-List of endpoints needfull in work with ADAMANT chain in general.
+List of endpoints usefull in work with ADAMANT blockchain in general.
 
 ## Get Nodes List
 
 ### Description
+If you needes in list of all nodes connected to ADAMANT blockchain you can get it with help of *GET* request to endpoint *peers*. As a resulte you'll have suchinformation about each available node:
 
-To get list of nodes with such information as:
-* `ip`
-* `port`
-* `state`
-* `os`
-* `version`
-* `broadhash`
-* `height`
-* `clock`
-* `updated`
-* `nonce`
+* `ip` — ip address of remote machine were node running
+* `port` — 
+* `state` — 
+* `os` — operation system of remote machine were node running
+* `version` — actual version of node configuration 
+* `broadhash` — 
+* `height` — 
+* `clock` — 
+* `updated` — 
+* `nonce` — 
 
 ### Endpoint Format
 ```
@@ -761,10 +761,11 @@ GET http://endless.adamant.im/api/peers
 ## Get Node Version
 
 ### Description
-To get such node's information as: 
-* `version`
-* `build`
-* `commit`
+You can get actual version of node configuration by using *GET* request to endpoint *peers/version*. As a success response you'll get information:
+
+* `version` — actual version of node configuration 
+* `build` — 
+* `commit` — 
 
 
 ### Endpoint Format
@@ -791,6 +792,7 @@ GET http://endless.adamant.im/api/peers/version
 ## Get Blockchain Broadhash
 
 ### Description
+///////////////
 
 ### Endpoint Format
 ```
@@ -814,6 +816,7 @@ GET http://endless.adamant.im/api/blocks/getBroadhash
 ## Get Blockchain Epoch
 
 ### Description
+/////////////////
 
 ### Endpoint Format
 ```
@@ -837,7 +840,7 @@ GET http://endless.adamant.im/api/blocks/getEpoch
 ## Get Blockchain Height	
 
 ### Description
-To get ADAMANT's chain height
+To get position of last generated block in ADAMANT blockchain you get send *GET* request to endpoint *blocks/getHeight* with any other detalisation.
 
 ### Endpoint Format
 ```
@@ -861,7 +864,7 @@ GET http://endless.adamant.im/api/blocks/getHeight
 ## Get Blockchain Fee
 
 ### Description
-To get block's fee 
+//////////////////////////////
 
 ### Endpoint Format
 ```
@@ -885,7 +888,7 @@ GET http://endless.adamant.im/api/blocks/getFee
 ## Get Blockchain Milestone
 
 ### Description
-To get ADAMANT's blockchain milestone
+///////////////////
 
 ### Endpoint Format
 ```
@@ -909,7 +912,7 @@ GET http://endless.adamant.im/api/blocks/getMilestone
 ## Get Blockchain Nethash	
 
 ### Description
-To get ADAMANT's blockchain nethash
+///////////////////////
 
 ### Endpoint Format
 ```
@@ -933,7 +936,7 @@ GET http://endless.adamant.im/api/blocks/getNethash
 ## Get Blockchain Reward Schedule	
 
 ### Description
-To get ADAMANT's chain reward 
+////////////////
 
 ### Endpoint Format
 ```
@@ -957,7 +960,7 @@ GET http://endless.adamant.im/api/blocks/getReward
 ## Get Total Supply of ADAMANT Tokens	
 
 ### Description
-To get ADAMANT's chain supply 
+/////////////////////
 
 ### Endpoint Format
 ```
@@ -981,8 +984,8 @@ GET http://endless.adamant.im/api/blocks/getSupply
 ## Get network status of ADAMANT Blockchain
 
 ### Description
+To get nessesary network information of ADAMANT blockchain at moment you neet to send *GET* request to endpoint *blocks/getStatus*. As a success resulte you'll get such information as: 
 
-Network 's blockchain information as:
 * [`broadhash`](#Get-Blockchain-Broadhash)
 * [`epoch`](#Get-Blockchain-Epoch)
 * [`height`](#Get-Blockchain-Height)
@@ -1021,7 +1024,8 @@ GET http://endless.adamant.im/api/blocks/getStatus
 ## Get Node information
 
 ### Description
-To get such node's information as: 
+Full available informastion of ADAMANT node can be obtained with help of *GET* request to endpoint *node/status*. The successs response will be presented in such way:
+
 * [`network:`](#Get-network-status-of-ADAMANT-Blockchain) 
  
    {
@@ -1091,15 +1095,16 @@ GET https://endless.adamant.im/api/node/status
 ## Get Blockchain Fees Schedule	
 
 ### Description
-To get *all* fees of ADAMANT chain such as:
-* `send`
-* `vote`
-* `delegate`
-* `old_chat_message`
-* `chat_message`
-* `state_store`
-* `profile_update`
-* `avatar_upload`
+In case you need to know all determined fees in ADAMANT blockchain you may request to endpoint *blocks/getFees* with *GET* method. In success response you'll get:
+
+* `send` — 
+* `vote` — fee for voting for delegate
+* `delegate` — fee for registration ADAMANT account as a delegate at ADAMANT's delegete system
+* `old_chat_message` — 
+* `chat_message` — 
+* `state_store` — 
+* `profile_update` — 
+* `avatar_upload` — 
 
 ### Endpoint Format
 ```
