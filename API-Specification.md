@@ -1,4 +1,4 @@
-# [Account](#Account)
+#[Account](#Account)
 
 Endpoints intended to interact with ADAMANT accounts.
 
