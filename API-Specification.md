@@ -73,7 +73,8 @@ Contains endpoins usefull to interact with transactions of ADAMANT blockchain.
 List of endpoints intended to work with chats and chatrooms in ADAMANT chain. 
 
 * [Chat list](#Chat-list) 
-
+***
+***
 # Account
 
 Endpoints intended to interact with ADAMANT accounts.
