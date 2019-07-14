@@ -1,4 +1,4 @@
-[### Account](#Account)
+# [Account](#Account)
 
 Endpoints intended to interact with ADAMANT accounts.
 
@@ -9,7 +9,7 @@ Endpoints intended to interact with ADAMANT accounts.
 * [Get Vote Data Of An Account](#Get-Vote-Data-Of-An-Account)
 ***
 
-[## Blocks](#Blocks)
+## [Blocks](#Blocks)
 
 List of endpoints giving information of blocks in ADAMANT chain. 
 
@@ -17,7 +17,7 @@ List of endpoints giving information of blocks in ADAMANT chain.
 * [Get Block by Id](#Get-Block-by-Id)
 
 ***
-[Delegates](#Delegates)
+### [Delegates](#Delegates)
 
 Endopoints usefull in working with delegate system of ADAMANT blockchain.
 
