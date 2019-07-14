@@ -1,6 +1,6 @@
 [Account](#Account)
 
-Endponts intended to interact with ADAMANT accounts.
+Endpoints intended to interact with ADAMANT accounts.
 
 * [Get Account Information from Address](#Get-Account-Information-from-Address)
 * [Get Account Information by Public Key](#Get-Account-Information-by-Public-Key)
@@ -8,14 +8,20 @@ Endponts intended to interact with ADAMANT accounts.
 * [Get Account Public Key](#Get-Account-Public-Key)
 * [Get Vote Data Of An Account](#Get-Vote-Data-Of-An-Account)
 
+***
 [Blocks](#Blocks)
 
-Endponts intended to interact with ADAMANT accounts.
+List of endpoint giving information of blocks in ADAMANT chain. 
+
 * [Get Blocks](#Get-Blocks)
 * [Get Block by Id](#Get-Block-by-Id)
 * [Get status of Block](#Get-status-of-Block)
+***
 
 [Delegates](#Delegates)
+
+Endopoints usefull in working with delegate system of ADAMANT blockchain.
+
 * [Get Delegates](#Get-Delegates)
 * [Search for Delegate](#Search-for-Delegates)
 * [Get Delegates Count](#Get-Delegates-Count)
@@ -23,12 +29,19 @@ Endponts intended to interact with ADAMANT accounts.
 * [Get Forged Amount by Account](#Get-Forged-Amount-by-Account)
 * [Get Next Forgers](#Get-Next-Forgers)
 
+***
 [Loader](#Loader)
+
+/////////////////////////////////////////////////////
+
 * [Get Loading Status](#Get-Loading-Status)
 * [Get Synchronization Status](#Get-Synchronization-Status)
 * [Get Block Receipt Status](#Get-Block-Receipt-Status)
 
 [Nodes and Blockchain](#Nodes-and-Blockchain)
+
+List of endpoints needfull in work with ADAMANT chain in general.
+
 * [Get Nodes List](#Get-Nodes-List)
 * [Get Node Version](#Get-Node-Version)
 * [Get Blockchain Broadhash](#Get-Blockchain-Broadhash) 
@@ -42,22 +55,32 @@ Endponts intended to interact with ADAMANT accounts.
 * [Get Node Information](#Get-Node-Information)
 * [Get Blockchain Fees Schedule](#Get-Blockchain-Fees-Schedule)
 
+***
 [Transactions](#Transactions)
+
+Contains endpoins usefull to interact with transactions of ADAMANT blockchain.
+
 * [Get List of Transactions](#Get-List-of-Transactions)
 * [Get Transaction by Id](#Get-Transaction-by-Id)
 * [Register Transaction](#Register-Transaction)
-* [Get Specific Unprocessed Transaction](#Get-Specific-Unprocessed-Transaction)
+* [Get Specific Unconfirmed Transaction](#Get-Specific-Unconfirmed-Transaction)
 * [Get Specific Unconfirmed Transactions](#Get-Specific-Unconfirmed-Transactions)
 
 [States](#States)
+
+/////////////////////////////////////////
+
 * [Get States by id](#Get-States-by-id) 
 
 [Chats](#Chats)
+
+List of endpoints intended to work with chats and chatrooms in ADAMANT chain. 
+
 * [Chat list](#Chat-list) 
 
 # Account
 
-Endponts intended to interact with ADAMANT accounts.
+Endpoints intended to interact with ADAMANT accounts.
 
 ## Get Account Information from Address
 
