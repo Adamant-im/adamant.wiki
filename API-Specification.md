@@ -1,4 +1,4 @@
-#[Account](#Account)
+### [Account](#Account)
 
 Endpoints intended to interact with ADAMANT accounts.
 
@@ -9,7 +9,7 @@ Endpoints intended to interact with ADAMANT accounts.
 * [Get Vote Data Of An Account](#Get-Vote-Data-Of-An-Account)
 ***
 
-## [Blocks](#Blocks)
+### [Blocks](#Blocks)
 
 List of endpoints giving information of blocks in ADAMANT chain. 
 
@@ -29,7 +29,7 @@ Endopoints usefull in working with delegate system of ADAMANT blockchain.
 * [Get Next Forgers](#Get-Next-Forgers)
 
 ***
-[Loader](#Loader)
+### [Loader](#Loader)
 
 /////////////////////////////////////////////////////
 
@@ -38,7 +38,7 @@ Endopoints usefull in working with delegate system of ADAMANT blockchain.
 * [Get Block Receipt Status](#Get-Block-Receipt-Status)
 
 ***
-[Nodes and Blockchain](#Nodes-and-Blockchain)
+### [Nodes and Blockchain](#Nodes-and-Blockchain)
 
 List of endpoints needfull in work with ADAMANT chain in general.
 
@@ -57,7 +57,7 @@ List of endpoints needfull in work with ADAMANT chain in general.
 * [Get Blockchain Fees Schedule](#Get-Blockchain-Fees-Schedule)
 
 ***
-[Transactions](#Transactions)
+### [Transactions](#Transactions)
 
 Contains endpoints usefull to interact with transactions of ADAMANT blockchain.
 
@@ -68,14 +68,14 @@ Contains endpoints usefull to interact with transactions of ADAMANT blockchain.
 * [Get Specific Unconfirmed Transactions](#Get-Specific-Unconfirmed-Transactions)
 
 ***
-[States](#States)
+### [States](#States)
 
 /////////////////////////////////////////
 
 * [Get States by id](#Get-States-by-id) 
 
 ***
-[Chats](#Chats)
+### [Chats](#Chats)
 
 List of endpoints intended to work with chats and chatrooms in ADAMANT chain. 
 
