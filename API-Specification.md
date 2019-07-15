@@ -79,7 +79,9 @@ Contains endpoints usefull to interact with transactions of ADAMANT blockchain.
 
 List of endpoints intended to work with chats and chatrooms in ADAMANT blockchain. 
 
-* [Chat list](#Chat-list) 
+* [Get list of chats](#Get-list-of-chats) 
+* [Get list of chats of Account](#Get-list-of-chats-of-Account)
+* [Get chat messages](#Get-chat=messages) 
 ***
 
 # Account
@@ -1143,9 +1145,8 @@ Contains endpoints usefull to interact with transactions of ADAMANT blockchain.
 ## Get List of Transactions	
 
 ### Description
-To get list of transacion.
+To get list of all transactions registered at ADAMANT blockchain you need to send *GET* request to endpoint *transactions* without any parameters. As a success result you'll get list of transactions in in such structure:
 
-Transacion presented by:
 * `id` — id of transacion
 * `height` — block height where transaction forged
 * `blockId` — block id where transaction forged
@@ -1153,14 +1154,16 @@ Transacion presented by:
 * `timestamp` —  transaction timestamp. Nodes do not accept transactions stamped in future
 * `senderPublicKey` — public key of sender
 * `senderId` —  ADAMANT address of sender
-* `recipientId` — ADAMANT address of recepient. Default is null. Mandatory for chats and transfers (0,8).
+* `recipientId` — ADAMANT address of recepient. Default is null. Mandatory for chats and transfers (0,8)
 * `recipientPublicKey` — public key of recepient
-* `amount` — amount to transfer. For non-transfer transactions must be 0.
+* `amount` — amount to transfer. For non-transfer transactions must be 0
 * `fee` — fee for operation. Depends on type of transaction
 * `signature` — transaction signature
+* `confirmations` — count of confirmitions of transaction
+* `asset` —  transaction data specific for different transaction types. Used also in signature calculation. If omitted, it is set to empty object {}
 
 ***
-**NOTE** Read more about transacion structure on [AIP 10: General transaction structure for API calls](#https://aips.adamant.im/AIPS/aip-10)
+**NOTE**  Read more about transacion structure on [AIP 10: General transaction structure for API calls](#https://aips.adamant.im/AIPS/aip-10)
 
 ***
 
@@ -1218,7 +1221,7 @@ GET http://endless.adamant.im/api/transactions
 ## Get Transaction
 
 ### Description
-To get transacion's *by id*.
+If you need to get information from some specific [transaction](#Get-List-of-Transactions) you can refer to endoint *transactions/get* with *GET* request and indication id of transaction as a parameter.
 
 ### Endpoint Format
 ```
@@ -1258,7 +1261,7 @@ GET http://endless.adamant.im/api/transactions/get?id=12154642911137703318
 ## Register Transaction
 
 ### Description
-To register created transacionin ADAMANT blockchaine.
+With help of endpoint *transactions/process* you may also register new created transacionin at ADAMANT blockchaine. To make it you have to send *POST* request to endpoint with indicating object type *transaction* at body of request. As a success result you'll get id of transaction registered ad ADAMANT blockchain.
 
 ### Endpoint Format
 ```
@@ -1269,27 +1272,23 @@ body {"transaction":"created transaction"}
 
 ### Example
 ```
-POST http://endless.adamant.im/api/transactions/get?id=12154642911137703318
+POST http://endless.adamant.im/api/transactions/process
 ```
 
 body
 ```
 {
 "transaction": {
-        "id": "5738662183517760803",
-        "height": 6318219,
+
         "blockId": "8129239473038365848",
         "type": 0,
-        "timestamp": 38796752,
         "senderPublicKey": "d5c917f41b6ed556c24f4395ddf553596b48cc8f6ef87e0a71ab787473011ea0",
         "senderId": "U10666556853857590034",
         "recipientId": "U1712900685758064077",
         "recipientPublicKey": "18d20f84222efd56fadf6293a30a7f83ed1645d8e7a8bdc0ae14cffe02b222f3",
         "amount": 100000000,
-        "fee": 50000000,
         "signature": "476dde1fd809e25459ecb91aace505bcc6d6a9c0f0b0a33e45f71b074bbb23df01ed774c8e012894c2ac42293f8136548c4ec8f732aed7e5c576cb9050338103",
         "signatures": [],
-        "confirmations": 3864990,
         "asset": {}
     }
 }
@@ -1306,16 +1305,16 @@ body
 ## Get Specific Unconfirmed Transaction
 
 ### Description
-To get unconfirmed transaction *by id*.
+///////////////
 
 ### Endpoint Format
 ```
-GET /api/transactions/queued/get?id={id}
+GET /api/transactions/unconfirmed/get?id={id}
 ```
 
 ### Example
 ```
-GET http://endless.adamant.im/api/transactions/get?id=12154642911137703318
+GET http://endless.adamant.im/api/transactions/unconfirmed/get?id=12154642911137703318
 ```
 
 ### Answer example
@@ -1330,7 +1329,7 @@ GET http://endless.adamant.im/api/transactions/get?id=12154642911137703318
 ## Get Specific Unconfirmed Transactions	
 
 ### Description
-To get all unconfirmed transactions.
+To get a list of all unconfirmed transactions you can send *GET* request to endpoint *transactions/unconfirmed*. As a result you'll get a list of transacions of ADAMANT blockchain and total count of unconfirmed transaction at moment.
 
 ### Endpoint Format
 ```
@@ -1362,6 +1361,11 @@ GET http://endless.adamant.im/api/transactions/unconfirmed
 ### Description
 To get [states](#https://aips.adamant.im/AIPS/aip-3) of transactions.
 
+
+***
+**NOTE**  Read more about states on [AIP 3: Storing data in chain (KVS)](#https://aips.adamant.im/AIPS/aip-3)
+
+***
 ### Endpoint Format
 ```
 GET /api/states/get?id={}
@@ -1434,25 +1438,258 @@ GET http://endless.adamant.im/api/states/get?id=1
 
 List of endpoints intended to work with chats and chatrooms in ADAMANT blockchain. 
 
-## Chat list 	
+## Get list of chats 	
 
 ### Description
-....
+You may interact with ADAMANT's chats (transactions type = 8) by using *GET* request to endpoint *chats/get*. As a success result you'll get a list of transactions with asset type *chat* which consists of:
+
+* `message` — encrypted by using curve25519xsalsa20poly1305 (NaCl box) algorithm message
+* `own_message` — 
+* `type` — 1 for basic encrypted message
+
+***
+**NOTE**  Read more about messages on [AIP 4: Basic Encrypted Messages](#https://aips.adamant.im/AIPS/aip-4)
+
+***
 
 ### Endpoint Format
 ```
-GET /api/chatrooms...
+GET /api/chats/get
 ```
 
 ### Example
 ```
-GET http://endless.adamant.im/api/chatrooms ??????????????/
-POST
+GET https://endless.adamant.im/api/chats/get
 ```
 
 ### Answer example
 ```
 {
-   
+  {
+        "id": "10000963110345268704",
+        "height": 6397787,
+        "blockId": "4301336796363649627",
+        "type": 8,
+        "timestamp": 39195570,
+        "senderPublicKey": "27e94247ba22aaf30c5e57ebbfdebac97b4309434942cc216378497a3889fe86",
+        "requesterPublicKey": null,
+        "senderId": "U16634908687170714645",
+        "recipientId": "U13401873580111394934",
+        "recipientPublicKey": null,
+        "amount": 0,
+        "fee": 100000,
+        "signature": "aef71553b39d1cb2691a25684223e49428d290e42dee8a5eeaa5e6f3011aea6d326fb506506af9d1d5f7a648e54e5908e5f168c30f85e8d3c1c197882a4b6607",
+        "signSignature": null,
+        "signatures": [],
+        "confirmations": null,
+        "asset": {
+            "chat": {
+                "message": "33e2b4498998197a3b12679b77ccbbfaee080d6fa12ad40bfee1bfea756c8fd4",
+                "own_message": "8bf2b25314eb9d3396dd658caa666da0385804fbdfb7da79",
+                "type": 1
+            }
+        }
+    }, {
+        "id": "10012763654839603620",
+        "height": 3216304,
+        "blockId": "17796715953720027038",
+        "type": 8,
+        "timestamp": 23137647,
+        "senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
+        "requesterPublicKey": null,
+        "senderId": "U15423595369615486571",
+        "recipientId": "U16520465097478885435",
+        "recipientPublicKey": null,
+        "amount": 0,
+        "fee": 100000,
+        "signature": "97287682ac95e4ab7e044ed7689e282b43a11310148b02649f29b226898b4e797bd0530c00d9bd40e1437bb285c2ba9e614e4650b8b6e779ece2fb4e9bc3860e",
+        "signSignature": null,
+        "signatures": [],
+        "confirmations": null,
+        "asset": {
+            "chat": {
+                "message": "e04a18d577f99e317142c9c1aef6c600dfd104711cbdabc4ab40e528457916c12fa0a65019267b70e10cad6b",
+                "own_message": "56b951c177186b246e3752d209229274d030058574aeb6c2",
+                "type": 1
+            }
+        }
+    }...],
+    "count": "150833"
 }
 ```
+
+## Get list of chats of Account  
+
+### Description
+If you need to know list of chats where ADAMANT account hade an activity (transactions of all types) you can use ADAMANT's chatrooms endpoint. So you need to send *GET* request to endpoint *chatrooms* with indicating resurs [ADAMANT address](#ACCOUNT). As a 
+
+As a success result in response you'll get list of chats such format as:
+* [`lastTransacion:`](#Transactions) 
+ 
+   {...}
+
+* `participants:` — list of participants of chat
+   
+   [{
+        * `address` — sender's ADAMANT address
+        * `publicKey` — sender's public key
+        }, {
+        * `address` — recipient's ADAMANT address
+        * `publicKey` — recipient's public key
+        }] 
+
+***
+**NOTE**  Read more about chatrooms on [AIP 14: Chatrooms API](#https://aips.adamant.im/AIPS/aip-14)
+
+***
+
+### Endpoint Format
+```
+GET /api/chatrooms/{ADAMANT address}
+```
+
+### Example
+```
+GET https://endless.adamant.im/api/chatrooms/U839357947177758191
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58847861,
+    "chats": [{
+        "lastTransaction": {
+            "id": "438452752317142988",
+            "height": 10224582,
+            "blockId": "5808058151912629759",
+            "type": 8,
+            "timestamp": 58449055,
+            "senderPublicKey": "12d6b3f80221a2b0b6d2ef07ae33fce28204c1906ec1bba1d15be693d3353ec4",
+            "senderId": "U839357947177758191",
+            "recipientId": "U18018989827016540480",
+            "recipientPublicKey": "ec48de9b438ae9f12e271ba28d56eb0b3f3bba7b120df7685eddda97c9f79160",
+            "amount": 0,
+            "fee": 100000,
+            "signatures": [],
+            "confirmations": null,
+            "asset": {
+                "chat": {
+                    "message": "3e5314dfc9a1095eb874d76cd878ea5a8420ab2a",
+                    "own_message": "e26b9454b0927c904863e44bca30aa4d05bf3ee3f9084976",
+                    "type": 1
+                }
+            }
+        },
+        "participants": [{
+            "address": "U839357947177758191",
+            "publicKey": "12d6b3f80221a2b0b6d2ef07ae33fce28204c1906ec1bba1d15be693d3353ec4"
+        }, {
+            "address": "U18018989827016540480",
+            "publicKey": "ec48de9b438ae9f12e271ba28d56eb0b3f3bba7b120df7685eddda97c9f79160"
+        }]
+    }, {
+        "lastTransaction": {
+            "id": "6066206090642273254",
+            "height": 10224570,
+            "blockId": "8748908063639223318",
+            "type": 0,
+            "timestamp": 58448986,
+            "senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
+            "senderId": "U15423595369615486571",
+            "recipientId": "U839357947177758191",
+            "recipientPublicKey": "12d6b3f80221a2b0b6d2ef07ae33fce28204c1906ec1bba1d15be693d3353ec4",
+            "amount": 10000000,
+            "fee": 50000000,
+            "signatures": [],
+            "confirmations": null,
+            "asset": {}
+        },
+        "participants": [{
+            "address": "U15423595369615486571",
+            "publicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6"
+        }, {
+            "address": "U839357947177758191",
+            "publicKey": "12d6b3f80221a2b0b6d2ef07ae33fce28204c1906ec1bba1d15be693d3353ec4"
+        }]
+    }],
+    "count": "2"
+}
+```
+
+
+## Get chat messages
+
+### Description
+If you need to know all interactions between two ADAMANT accounts (transactions of all types) you can use ADAMANT's chatrooms endpoint. So you need to send *GET* request to endpoint *chatrooms* with indicating as first resurs sender's [ADAMANT address](#ACCOUNT) and recipient ADAMANT address as a second resurs. 
+
+As a success result in response you'll get list of all [transactions](#Transactions) between chat's members 
+
+
+***
+**NOTE**  Read more about chatrooms on [AIP 14: Chatrooms API](#https://aips.adamant.im/AIPS/aip-14)
+
+***
+
+### Endpoint Format
+```
+GET /api/chatrooms/{senderId}/{recipientId}
+```
+
+### Example
+```
+GET https://endless.adamant.im/api/chatrooms/U8916295525136600565/U2707535059340134112
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58848327,
+    "messages": [{
+        "id": "8155501380173522589",
+        "height": 10288884,
+        "blockId": "4595637117757620800",
+        "type": 0,
+        "timestamp": 58773230,
+        "senderPublicKey": "2ac5eef60303003c90f662d89e60570d8661c8ba569e667296f5c7c97a0413ee",
+        "requesterPublicKey": null,
+        "senderId": "U8916295525136600565",
+        "recipientId": "U2707535059340134112",
+        "recipientPublicKey": "5a3c1da429ae925422892e69dc4f0ab6d7ac00cef229d2d992242dcfeca27b91",
+        "amount": 1750000000,
+        "fee": 50000000,
+        "signature": "abf7966546cd99efaa81a126c96f4f38bc9d5969c20440bd7e64fe3f20cfc72a3fef39470d0cccf273f76e2861c79415789366991781f29ab7a82ff1e96b420d",
+        "signSignature": null,
+        "signatures": [],
+        "confirmations": null,
+        "asset": {}
+    }, {
+        "id": "9175562912139726777",
+        "height": 10288885,
+        "blockId": "10475460465898092643",
+        "type": 8,
+        "timestamp": 58773228,
+        "senderPublicKey": "2ac5eef60303003c90f662d89e60570d8661c8ba569e667296f5c7c97a0413ee",
+        "requesterPublicKey": null,
+        "senderId": "U8916295525136600565",
+        "recipientId": "U2707535059340134112",
+        "recipientPublicKey": "5a3c1da429ae925422892e69dc4f0ab6d7ac00cef229d2d992242dcfeca27b91",
+        "amount": 0,
+        "fee": 100000,
+        "signature": "287dc2554025d8074d674d50ec785d530588e2b828f2d3f29687a4f05c8afc623e185896abc739ea2af8db199ec6e31c57426937343ff5ec154341cee8f72f0a",
+        "signSignature": null,
+        "signatures": [],
+        "confirmations": null,
+        "asset": {
+            "chat": {
+                "message": "9ae819297240f00bdc3627133c2e41efd27b022fcd0d011dfdda0941ba08399697f3e3bb5c46a43aff714ae1bac616b84617ce446d808523a14f278e5d88909837848e7aa69d9d4f9a95baae56df6ad4c274248d3d01a2cfccae51367dfab265a055d5ce991af654ee418839f94885876638863d172226b0369cd488c5727e6b1a42ba46fed014c1bf586dd2cab3afe7f10cb54864c099a680d5963778c9c4052df305497edc43082a7d60193650c331c6db9c9d9c0c8bbc004e53ac56586331453164b984c57a495810d709c9b984e4f367888d8a8ce1b26f528c1abdec08747e",
+                "own_message": "6802a9e744aa3ba570d7e48fce5fe0f49184d0ce38ea40f7",
+                "type": 1
+            }
+        }
+    },...],
+    "count": "12"
+}
+```
+
