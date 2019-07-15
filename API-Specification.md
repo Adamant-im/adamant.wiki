@@ -1524,8 +1524,8 @@ GET https://endless.adamant.im/api/chats/get
 If you need to know list of chats where ADAMANT account hade an activity (transactions of all types) you can use ADAMANT's chatrooms endpoint. So you need to send *GET* request to endpoint *chatrooms* with indicating resurs [ADAMANT address](#ACCOUNT). As a 
 
 As a success result in response you'll get list of chats such format as:
-* [`lastTransacion:`](#Transactions) 
-* `participants:` — list of participants of chat each presended by ADAMANT address and public key
+* [`lastTransacion`](#Transactions) 
+* `participants` — list of participants of chat each presended by ADAMANT address and public key
 
 ***
 **NOTE**  Read more about chatrooms on [AIP 14: Chatrooms API](#https://aips.adamant.im/AIPS/aip-14)
