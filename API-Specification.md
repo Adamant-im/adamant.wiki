@@ -77,7 +77,7 @@ Contains endpoints usefull to interact with transactions of ADAMANT blockchain.
 
 ### [Chats](#Chats)
 
-List of endpoints intended to work with chats and chatrooms in ADAMANT chain. 
+List of endpoints intended to work with chats and chatrooms in ADAMANT blockchain. 
 
 * [Chat list](#Chat-list) 
 ***
@@ -1041,6 +1041,7 @@ Full available informastion of ADAMANT node can be obtained with help of *GET* r
    }
 
 * [`version:`](#Get-Node-Version)
+   
    {
      * `version`
      * `build`
@@ -1145,18 +1146,20 @@ Contains endpoints usefull to interact with transactions of ADAMANT blockchain.
 To get list of transacion.
 
 Transacion presented by:
-* `id`
-* `height`
-* `blockId`
-* `type`
-* `timestamp`
-* `senderPublicKey`
-* `senderId`
-* `recipientId`
-* `recipientPublicKey`
-* `amount`
-* `fee`
-* `signature`
+* `id` — id of transacion
+* `height` — block height where transaction forged
+* `blockId` — block id where transaction forged
+* `type` — type of transaction
+* `timestamp` —  transaction timestamp. Nodes do not accept transactions stamped in future
+* `senderPublicKey` — public key of sender
+* `senderId` —  ADAMANT address of sender
+* `recipientId` — ADAMANT address of recepient. Default is null. Mandatory for chats and transfers (0,8).
+* `recipientPublicKey` — public key of recepient
+* `amount` — amount to transfer. For non-transfer transactions must be 0.
+* `fee` — fee for operation. Depends on type of transaction
+* `signature` — transaction signature
+
+***NODE***
 
 ### Endpoint Format
 ```
@@ -1426,7 +1429,7 @@ GET http://endless.adamant.im/api/states/get?id=1
 ***
 # Chats
 
-List of endpoints intended to work with chats and chatrooms in ADAMANT chain. 
+List of endpoints intended to work with chats and chatrooms in ADAMANT blockchain. 
 
 ## Chat list 	
 
