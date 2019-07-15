@@ -1159,7 +1159,11 @@ Transacion presented by:
 * `fee` — fee for operation. Depends on type of transaction
 * `signature` — transaction signature
 
-***NODE***
+***
+NOTE
+Read more about transacion structure on [AIP 10: General transaction structure for API calls](#https://aips.adamant.im/AIPS/aip-10)
+
+***
 
 ### Endpoint Format
 ```
