@@ -1525,19 +1525,7 @@ If you need to know list of chats where ADAMANT account hade an activity (transa
 
 As a success result in response you'll get list of chats such format as:
 * [`lastTransacion:`](#Transactions) 
-* `participants:` — list of participants of chat
-   
-    {
-        * `address` — sender's ADAMANT address
-        * `publicKey` — sender's public key
-        
-        }, 
-
-    {
-        * `address` — recipient's ADAMANT address
-        * `publicKey` — recipient's public key
-    
-        }
+* `participants:` — list of participants of chat each presended by ADAMANT address and public key
 
 ***
 **NOTE**  Read more about chatrooms on [AIP 14: Chatrooms API](#https://aips.adamant.im/AIPS/aip-14)
