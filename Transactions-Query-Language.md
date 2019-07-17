@@ -42,7 +42,7 @@ If you need get list of transactions from list of transactions filtered by only 
 ### Syntax:
 
 ```
-GET http:/[node address]/[endpoint]?parameter={parameter value}
+GET http://[node address]/[endpoint]?parameter={parameter value}
 
 ```
 
@@ -101,7 +101,7 @@ If you need to get list of transactions filtered by any parameter from several y
 ### Syntax:
 
 ```
-GET http:/[node address]/[endpoint]?parameter1={parameter1 value}&parameter2={parameter2 value}&parameter3={parameter3 value}...
+GET http://[node address]/[endpoint]?parameter1={parameter1 value}&parameter2={parameter2 value}&parameter3={parameter3 value}...
 
 ```
 
@@ -176,7 +176,7 @@ If you need to get list of transactions filtered by all parameters from several 
 ### Syntax:
 
 ```
-GET http:/[node address]/[api/transactions]?parameter1={parameter1 value}&and:parameter2={parameter2 value}&and:parameter3={parameter3 value}...
+GET http://[node address]/[api/transactions]?parameter1={parameter1 value}&and:parameter2={parameter2 value}&and:parameter3={parameter3 value}...
 
 ```
 
