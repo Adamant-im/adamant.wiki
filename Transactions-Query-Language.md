@@ -520,7 +520,7 @@ http://endless.adamant.im/api/transactions?recipientId=U15423595369615486571
 **Answer example**
 ```
 { 
-	"success": true,
+    "success": true,
     "nodeTimestamp": 59013901,
     "transactions": [{
         "id": "4217767741030462211",
@@ -621,7 +621,7 @@ http://endless.adamant.im/api/transactions?inId=U100739400829575109
 **Format:** Number.
 
 ***
-*NOTE* If type is not set, query will choose all types of transactions. You can learn more about [ADAMANT transaction types in API-10](#https://aips.adamant.im/AIPS/aip-10).
+**NOTE** If type is not set, query will choose all types of transactions. You can learn more about [ADAMANT transaction types in API-10](#https://aips.adamant.im/AIPS/aip-10).
 
 ***
 
@@ -727,7 +727,7 @@ http://endless.adamant.im/api/blocks?generatorPublicKey=150d638714f65845b50f1ff5
 **Answer example**
 ```
 {
-     "success": true,
+    "success": true,
     "nodeTimestamp": 59014635,
     "blocks": [{
         "id": "15650075044348569883",
@@ -928,7 +928,7 @@ http://endless.adamant.im/api/blocks?Offset=1
 **Format:** String
 
 ***
-*NOTE* Between parameter's type and order sigd set ":"
+**NOTE** Between parameter's type and order sigd set ":"
 
 ***
 
