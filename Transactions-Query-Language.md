@@ -170,7 +170,7 @@ http://endless.adamant.im/api/transactions?fromHeight=10336065&blockId=791759719
 
 ## Filter by several parameters at the same time
 
-If you need to get list of transactions filtered by all parameters from several at simultaneously you may use [send previous request case](#Filter-by-several-parameters) but instead *&* point *&and:* constraction to join parameters. Parameters should not be empty  must have valid form. 
+If you need to get list of transactions filtered by all parameters from several at simultaneously you may use [send previous request case](#Filter-by-several-parameters) but instead *&* point *&and:* construction to join parameters. Parameters should not be empty  must have valid form. 
 
 
 ### Syntax:
