@@ -183,16 +183,16 @@ http://endless.adamant.im/api/transactions?fromHeight=1336065&and:blockId=791759
 
 ### blockId
 
-*Purpose:* show all transactions in block
+**Purpose:** show all transactions in block
 
-*Format:* String
+**Format:** String
 
-### Example
+***Example***
 ```
 http://endless.adamant.im/api/transactions?blockId=7917597195203393333
 ```
 
-### Answer example
+***Answer example***
 ```
 {
     "success": true,
