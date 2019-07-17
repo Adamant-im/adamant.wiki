@@ -243,7 +243,7 @@ http://endless.adamant.im/api/transactions?blockId=7917597195203393333
 
 ```
 
-* **fromHeight**
+### `fromHeight`
 
 **Purpose:** show transactions starting from block with height
 
@@ -297,7 +297,7 @@ http://endless.adamant.im/api/transactions?fromHeight=10336065
 
 ```
 
-* **toHeight**
+### `toHeight`
 
 **Purpose:** show transactions ending at block with height
 
@@ -351,7 +351,7 @@ http://endless.adamant.im/api/transactions?toHeight=11
 
 ```
  
-* **minAmount**
+### `minAmount`
 
 **Purpose:** show transactions with amount not less than specified
 
@@ -389,7 +389,7 @@ http://endless.adamant.im/api/transactions?minAmount=1000000000000001
 
 ```
 
-* **maxAmount**
+### `maxAmount`
 
 **Purpose:** show transactions with amount not more than specified.
 
@@ -443,7 +443,7 @@ http://endless.adamant.im/api/transactions?maxAmount=50000000
 
 ```
 
-* **senderId**
+### `senderId`
 
 **Purpose:** show transactions sent from specified address
 
@@ -497,7 +497,7 @@ http://endless.adamant.im/api/transactions?senderId=U15423595369615486571
 
 ```
 
-* **recipientId**
+### `recipientId`
 
 **Purpose:** show transactions sent to specified address
 
@@ -551,7 +551,7 @@ http://endless.adamant.im/api/transactions?recipientId=U15423595369615486571
 
 ```
 
-* **inId**
+### `inId`
 
 **Purpose:** show transactions sent to or from specified address
 
@@ -605,7 +605,7 @@ http://endless.adamant.im/api/transactions?inId=U100739400829575109
 
 ```
 
-* **type**
+### `type`
 
 **Purpose:** show transactions with specified type
 
@@ -666,7 +666,7 @@ http://endless.adamant.im/api/transactions?type=8
 
 ## Available parameters for Blocks Filter
 
-* **blockId**
+### `blockId`
 
 **Purpose:** show all transactions in block
 
@@ -704,7 +704,7 @@ http://endless.adamant.im/api/transactions?blockId=7917597195203393333
 
 ```
 
-* **generatorPublicKey**
+### `generatorPublicKey`
 
 **Purpose:** returns blocks forged by delegate with pointed publicKey 
 
@@ -760,7 +760,7 @@ http://endless.adamant.im/api/blocks?generatorPublicKey=150d638714f65845b50f1ff5
 
 ```
 
-* **height**
+### `height`
 
 **Purpose:** show block with pointed height
 
@@ -803,8 +803,7 @@ http://endless.adamant.im/api/blocks?height=100
 
 Additionall request options 
 
-
-* **limit**
+### `limit`
 
 **Purpose:** Limit of transactions count returned in response. Default is 20. 
 
@@ -858,7 +857,7 @@ http://endless.adamant.im/api/transactions?limit=2
 
 ```
 
-* **offset**
+### `offset`
 
 **Purpose:** Offset to returned transactions list. Default is 0.
 
@@ -913,7 +912,7 @@ http://endless.adamant.im/api/blocks?Offset=1
 
 ```
 
-* **orderBy**
+### `orderBy`
 
 **Purpose:** ordering transactions by specified parameter by desc or asc
 
