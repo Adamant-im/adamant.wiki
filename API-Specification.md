@@ -1218,7 +1218,7 @@ GET http://endless.adamant.im/api/transactions
 }
 ```
 
-## Get Transaction
+## Get Transaction by Id
 
 ### Description
 If you need to get information from some specific [transaction](#Get-List-of-Transactions) you can refer to endoint *transactions/get* with *GET* request and indication id of transaction as a parameter.
