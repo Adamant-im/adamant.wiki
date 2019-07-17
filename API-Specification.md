@@ -19,7 +19,7 @@ List of endpoints giving information of blocks in ADAMANT chain.
 
 ### [ Delegates](#Delegates)
 
-Endopoints usefull in working with delegate system of ADAMANT blockchain.
+Endopoints useful in working with delegate system of ADAMANT blockchain.
 
 * [Get Delegates](#Get-Delegates)
 * [Search for Delegate](#Search-for-Delegates)
@@ -59,7 +59,7 @@ List of endpoints needfull in work with ADAMANT chain in general.
 
 ### [ Transactions](#Transactions)
 
-Contains endpoints usefull to interact with transactions of ADAMANT blockchain.
+Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 
 * [Get List of Transactions](#Get-List-of-Transactions)
 * [Get Transaction by Id](#Get-Transaction-by-Id)
@@ -316,7 +316,7 @@ GET http://endless.adamant.im/api/blocks/get?id=17949007041508534651
 
 ### Description
 
-If you need to get full list of [blocks](#blocks) of ADAMANT chain you can send requst *GET* to endpoint *blocks* without any detalization. In case of success request you'll receive actual list of first 100 blocks of chain in JSON format.
+If you need to get full list of [blocks](#blocks) of ADAMANT chain you can send request *GET* to endpoint *blocks* without any detalization. In case of success request you'll receive actual list of first 100 blocks of chain in JSON format.
 
 ### Endpoint Format
 ```
@@ -374,7 +374,7 @@ GET http://endless.adamant.im/api/blocks
 ***
 # Delegates
 
-Endopoints usefull in working with delegate system of ADAMANT blockchain.
+Endopoints useful in working with delegate system of ADAMANT blockchain.
 
 ## Get Delegates	
 
@@ -384,7 +384,7 @@ You can get list of [ADAMANT addresses](#Account) registered at ADAMANT's delega
 Each block of delegate presented by:
 * `username` — unique delegate's nickname, string  
 * `address` — [ADAMANT addresses](#Account) registered at ADAMANT's delegate system as delegate
-* `publicKey` — publick key of delegate's [ADAMANT addresses](#Account)
+* `publicKey` — public key of delegate's [ADAMANT addresses](#Account)
 * `vote` — 
 * `votesWeight` — vote weight by number of votes ([Read more](#https://medium.com/adamant-im/dpos-explained-simply-15a407ec7ebe) info about delegate system)
 * `producedblocks` — count of produced blocks
@@ -493,7 +493,7 @@ GET http://endless.adamant.im/api/delegates/search?q=ly
 ## Get Delegates Count
 
 ### Description
-You can get total count of delegates of ADAMANT's delegate system by sending *GET* request to endpoint */delegates/count*. The success response will contain total count of registrered delegates.
+You can get total count of delegates of ADAMANT's delegate system by sending *GET* request to endpoint */delegates/count*. The success response will contain total count of registered delegates.
 
 ### Endpoint Format
 ```
@@ -517,9 +517,9 @@ GET http://endless.adamant.im/api/delegates/count
 ## Get Voters
 
 ### Description
-You can get list of delegete's voters with help of endpoint *delegates/voters*. To use it you need to send *GET* request to endpoint with delegete's [publicKey](#Get-Account-Public-Key) as a parameter. Success response will contain:
+You can get list of delegate's voters with help of endpoint *delegates/voters*. To use it you need to send *GET* request to endpoint with delegate's [publicKey](#Get-Account-Public-Key) as a parameter. Success response will contain:
 
-* `username` — null or username of delegete in case it votes 
+* `username` — null or username of delegate in case it votes 
 * `address` — voter's ADAMANT address
 * `publicKey` — voter's ADAMANT public key
 * `balance` — ADM balance of voter's ADAMANT wallet
@@ -557,10 +557,10 @@ GET http://endless.adamant.im/api/delegates/voters?publicKey=a9407418dafb3c8aeee
 ## Get Forged Amount by Account	
 
 ### Description
-Forging activity of delegete you can get from endpoint *delegates/forging/getForgedByAccount?generatorPublicKey* by using *GET* as a request method and seting as detalisation parameter *generatorPublicKey* known delegete's [publicKey](#Get-Account-Public-Key). On event success response you'll get information about:
+Forging activity of delegate you can get from endpoint *delegates/forging/getForgedByAccount?generatorPublicKey* by using *GET* as a request method and pointing as detalisation parameter *generatorPublicKey* known delegate's [publicKey](#Get-Account-Public-Key). On event success response you'll get information about:
 
 * `fees` — 
-* `rewards` — total sum of rewads made by delegate
+* `rewards` — total sum of rewards made by delegate
 * `forged` — total sum of forged ADM
 
 ### Endpoint Format
@@ -700,7 +700,7 @@ GET http://endless.adamant.im/api/loader/status/ping
 ***
 # Nodes and Blockchain
 
-List of endpoints usefull in work with ADAMANT blockchain in general.
+List of endpoints useful in work with ADAMANT blockchain in general.
 
 ## Get Nodes List
 
@@ -1102,7 +1102,7 @@ In case you need to know all determined fees in ADAMANT blockchain you may reque
 
 * `send` — 
 * `vote` — fee for voting for delegate
-* `delegate` — fee for registration ADAMANT account as a delegate at ADAMANT's delegete system
+* `delegate` — fee for registration ADAMANT account as a delegate at ADAMANT's delegate system
 * `old_chat_message` — 
 * `chat_message` — 
 * `state_store` — 
@@ -1140,7 +1140,7 @@ GET http://endless.adamant.im/api/blocks/getFees
 ***
 # Transactions
 
-Contains endpoints usefull to interact with transactions of ADAMANT blockchain.
+Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 
 ## Get List of Transactions	
 
