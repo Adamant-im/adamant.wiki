@@ -705,7 +705,7 @@ List of endpoints useful in work with ADAMANT blockchain in general.
 ## Get Nodes List
 
 ### Description
-If you needes in list of all nodes connected to ADAMANT blockchain you can get it with help of *GET* request to endpoint *peers*. As a resulte you'll have suchinformation about each available node:
+If you need to get list of all nodes connected to ADAMANT blockchain you can take it with help of *GET* request to endpoint *peers*. As a result you'll have such information about each available node as:
 
 * `ip` — ip address of remote machine were node running
 * `port` — 
@@ -986,7 +986,7 @@ GET http://endless.adamant.im/api/blocks/getSupply
 ## Get network status of ADAMANT Blockchain
 
 ### Description
-To get nessesary network information of ADAMANT blockchain at moment you neet to send *GET* request to endpoint *blocks/getStatus*. As a success resulte you'll get such information as: 
+To get necessary network information of ADAMANT blockchain at moment you neet to send *GET* request to endpoint *blocks/getStatus*. As a success result you'll get such information as: 
 
 * [`broadhash`](#Get-Blockchain-Broadhash)
 * [`epoch`](#Get-Blockchain-Epoch)
@@ -1026,7 +1026,7 @@ GET http://endless.adamant.im/api/blocks/getStatus
 ## Get Node information
 
 ### Description
-Full available informastion of ADAMANT node can be obtained with help of *GET* request to endpoint *node/status*. The successs response will be presented in such way:
+Full available informastion of ADAMANT node can be obtained with help of *GET* request to endpoint *node/status*. The successes response will be presented in such way:
 
 * [`network:`](#Get-network-status-of-ADAMANT-Blockchain) 
  
@@ -1147,23 +1147,23 @@ Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 ### Description
 To get list of all transactions registered at ADAMANT blockchain you need to send *GET* request to endpoint *transactions* without any parameters. As a success result you'll get list of transactions in in such structure:
 
-* `id` — id of transacion
+* `id` — id of transaction
 * `height` — block height where transaction forged
 * `blockId` — block id where transaction forged
 * `type` — type of transaction
 * `timestamp` —  transaction timestamp. Nodes do not accept transactions stamped in future
 * `senderPublicKey` — public key of sender
 * `senderId` —  ADAMANT address of sender
-* `recipientId` — ADAMANT address of recepient. Default is null. Mandatory for chats and transfers (0,8)
-* `recipientPublicKey` — public key of recepient
+* `recipientId` — ADAMANT address of recipient. Default is null. Mandatory for chats and transfers (0,8)
+* `recipientPublicKey` — public key of recipient
 * `amount` — amount to transfer. For non-transfer transactions must be 0
 * `fee` — fee for operation. Depends on type of transaction
 * `signature` — transaction signature
-* `confirmations` — count of confirmitions of transaction
+* `confirmations` — count of confirmations of transaction
 * `asset` —  transaction data specific for different transaction types. Used also in signature calculation. If omitted, it is set to empty object {}
 
 ***
-**NOTE**  Read more about transacion structure in [AIP 10: General transaction structure for API calls](#https://aips.adamant.im/AIPS/aip-10)
+**NOTE**  Read more about transaction structure in [AIP 10: General transaction structure for API calls](#https://aips.adamant.im/AIPS/aip-10)
 
 ***
 
@@ -1261,7 +1261,7 @@ GET http://endless.adamant.im/api/transactions/get?id=12154642911137703318
 ## Register Transaction
 
 ### Description
-With help of endpoint *transactions/process* you may also register new created transacionin at ADAMANT blockchaine. To make it you have to send *POST* request to endpoint with indicating object type *transaction* at body of request. As a success result you'll get id of transaction registered ad ADAMANT blockchain.
+With help of endpoint *transactions/process* you may also register new created transactionin at ADAMANT blockchaine. To make it you have to send *POST* request to endpoint with indicating object type *transaction* at body of request. As a success result you'll get id of transaction registered ad ADAMANT blockchain.
 
 ### Endpoint Format
 ```
@@ -1329,7 +1329,7 @@ GET http://endless.adamant.im/api/transactions/unconfirmed/get?id=12154642911137
 ## Get Specific Unconfirmed Transactions	
 
 ### Description
-To get a list of all unconfirmed transactions you can send *GET* request to endpoint *transactions/unconfirmed*. As a result you'll get a list of transacions of ADAMANT blockchain and total count of unconfirmed transaction at moment.
+To get a list of all unconfirmed transactions you can send *GET* request to endpoint *transactions/unconfirmed*. As a result you'll get a list of transactions of ADAMANT blockchain and total count of unconfirmed transaction at moment.
 
 ### Endpoint Format
 ```
@@ -1540,11 +1540,11 @@ GET https://endless.adamant.im/api/chats/get
 ## Get list of chats of Account  
 
 ### Description
-If you need to know list of chats where ADAMANT account hade an activity (transactions of all types) you can use ADAMANT's chatrooms endpoint. So you need to send *GET* request to endpoint *chatrooms* with indicating resurs [ADAMANT address](#ACCOUNT). As a 
+If you need to know list of chats where ADAMANT account had an activity (transactions of all types) you can use ADAMANT's chatrooms endpoint. So you need to send *GET* request to endpoint *chatrooms* with indicating resource [ADAMANT address](#ACCOUNT). As a 
 
 As a success result in response you'll get list of chats such format as:
-* [`lastTransacion`](#Transactions) 
-* `participants` — list of participants of chat each presended by ADAMANT address and public key
+* [`lasttransaction`](#Transactions) 
+* `participants` — list of participants of chat each presented by ADAMANT address and public key
 
 ***
 **NOTE**  Read more about chatrooms in [AIP 14: Chatrooms API](#https://aips.adamant.im/AIPS/aip-14)
@@ -1629,7 +1629,7 @@ GET https://endless.adamant.im/api/chatrooms/U839357947177758191
 ## Get chat messages
 
 ### Description
-If you need to know all interactions between two ADAMANT accounts (transactions of all types) you can use ADAMANT's chatrooms endpoint. So you need to send *GET* request to endpoint *chatrooms* with indicating as first resurs sender's [ADAMANT address](#ACCOUNT) and recipient ADAMANT address as a second resurs. 
+If you need to know all interactions between two ADAMANT accounts (transactions of all types) you can use ADAMANT's chatrooms endpoint. So you need to send *GET* request to endpoint *chatrooms* with indicating as first resource sender's [ADAMANT address](#ACCOUNT) and recipient ADAMANT address as a second resource. 
 
 As a success result in response you'll get list of all [transactions](#Transactions) between chat's members 
 
