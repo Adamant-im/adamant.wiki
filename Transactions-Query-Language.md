@@ -205,7 +205,7 @@ http://endless.adamant.im/api/transactions?fromHeight=1336065&and:blockId=791759
 
 ## Available parameters for Transaction Filter
 
-### * blockId
+### `blockId`
 
 **Purpose:** show all transactions in block
 
