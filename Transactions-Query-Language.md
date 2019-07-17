@@ -205,18 +205,18 @@ http://endless.adamant.im/api/transactions?fromHeight=1336065&and:blockId=791759
 
 ## Available parameters for Transaction Filter
 
-### blockId
+### * blockId
 
 **Purpose:** show all transactions in block
 
 **Format:** String
 
-***Example***
+**Example**
 ```
 http://endless.adamant.im/api/transactions?blockId=7917597195203393333
 ```
 
-***Answer example***
+**Answer example**
 ```
 {
     "success": true,
@@ -249,12 +249,12 @@ http://endless.adamant.im/api/transactions?blockId=7917597195203393333
 
 **Format:** Integer
 
-***Example***
+**Example**
 ```
 http://endless.adamant.im/api/transactions?fromHeight=10336065
 ```
 
-***Answer example***
+**Answer example**
 ```
 {
     "success": true,
@@ -303,12 +303,12 @@ http://endless.adamant.im/api/transactions?fromHeight=10336065
 
 **Format:** Integer
 
-***Example***
+**Example**
 ```
 http://endless.adamant.im/api/transactions?toHeight=11
 ```
 
-***Answer example***
+**Answer example**
 ```
 {
    "success": true,
@@ -357,12 +357,12 @@ http://endless.adamant.im/api/transactions?toHeight=11
 
 **Format:** Integer value of 1/10^8 tokens (1 ADM = 100000000).
 
-***Example***
+**Example**
 ```
 http://endless.adamant.im/api/transactions?minAmount=1000000000000001
 ```
 
-***Answer example***
+**Answer example**
 ```
 {
     "success": true,
@@ -395,12 +395,12 @@ http://endless.adamant.im/api/transactions?minAmount=1000000000000001
 
 **Format:** Integer value of 1/10^8 tokens (1 ADM = 100000000).
 
-***Example***
+**Example**
 ```
 http://endless.adamant.im/api/transactions?maxAmount=50000000
 ```
 
-***Answer example***
+**Answer example**
 ```
 {
     "success": true,
@@ -449,12 +449,12 @@ http://endless.adamant.im/api/transactions?maxAmount=50000000
 
 **Format:** String.
 
-***Example***
+**Example**
 ```
 http://endless.adamant.im/api/transactions?senderId=U15423595369615486571
 ```
 
-***Answer example***
+**Answer example**
 ```
 { 
 	"success": true,
@@ -503,12 +503,12 @@ http://endless.adamant.im/api/transactions?senderId=U15423595369615486571
 
 **Format:** String.
 
-***Example***
+**Example**
 ```
 http://endless.adamant.im/api/transactions?recipientId=U15423595369615486571
 ```
 
-***Answer example***
+**Answer example**
 ```
 { 
 	"success": true,
@@ -557,12 +557,12 @@ http://endless.adamant.im/api/transactions?recipientId=U15423595369615486571
 
 **Format:** String.
 
-***Example***
+**Example**
 ```
 http://endless.adamant.im/api/transactions?inId=U100739400829575109
 ```
 
-***Answer example***
+**Answer example**
 ```
 { 
 	"success": true,
@@ -616,12 +616,12 @@ http://endless.adamant.im/api/transactions?inId=U100739400829575109
 
 ***
 
-***Example***
+**Example**
 ```
 http://endless.adamant.im/api/transactions?type=8
 ```
 
-***Answer example***
+**Answer example**
 ```
 {
     "success": true,
@@ -672,12 +672,12 @@ http://endless.adamant.im/api/transactions?type=8
 
 **Format:** String
 
-***Example***
+**Example**
 ```
 http://endless.adamant.im/api/transactions?blockId=7917597195203393333
 ```
 
-***Answer example***
+**Answer example**
 ```
 {
     "success": true,
@@ -710,12 +710,12 @@ http://endless.adamant.im/api/transactions?blockId=7917597195203393333
 
 **Format:** PublicKey of block generator
 
-***Example***
+**Example**
 ```
 http://endless.adamant.im/api/blocks?generatorPublicKey=150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6
 ```
 
-***Answer example***
+**Answer example**
 ```
 {
      "success": true,
@@ -766,12 +766,12 @@ http://endless.adamant.im/api/blocks?generatorPublicKey=150d638714f65845b50f1ff5
 
 **Format:** Integer
 
-***Example***
+**Example**
 ```
 http://endless.adamant.im/api/blocks?height=100
 ```
 
-***Answer example***
+**Answer example**
 ```
 {
     "success": true,
@@ -810,12 +810,12 @@ Additionall request options
 
 **Format:** Number
 
-***Example***
+**Example**
 ```
 http://endless.adamant.im/api/transactions?limit=2
 ```
 
-***Answer example***
+**Answer example**
 ```
 {
     "success": true,
@@ -864,12 +864,12 @@ http://endless.adamant.im/api/transactions?limit=2
 
 **Format:** Number
 
-***Example***
+**Example**
 ```
 http://endless.adamant.im/api/blocks?Offset=1
 ```
 
-***Answer example***
+**Answer example**
 ```
 {
     "success": true,
@@ -924,12 +924,12 @@ http://endless.adamant.im/api/blocks?Offset=1
 
 ***
 
-***Example***
+**Example**
 ```
 http://endless.adamant.im/api/transactions?orderBy=timestamp:desc
 ```
 
-***Answer example***
+**Answer example**
 ```
 {
     "success": true,
