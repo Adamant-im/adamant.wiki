@@ -19,7 +19,16 @@ To expand opportunities of interaction with transactions you may use available p
 * [type](#type)
 
 ### [ Available parameters for Blocks Filter](#Available-parameters-for-Blocks-Filter)
+
+* [blockId](#blockId-for-block)
+* [generatorPublicKey](#generatorPublicKey)
+* [height](#height)
+
 ### [ Available options](#Available-options)
+
+* [limit](#limit)
+* [offset](#offset)
+* [orderBy](#orderBy)
 
 ***
 
@@ -666,7 +675,7 @@ http://endless.adamant.im/api/transactions?type=8
 
 ## Available parameters for Blocks Filter
 
-### `blockId`
+### `blockId` for block
 
 **Purpose:** show all transactions in block
 
