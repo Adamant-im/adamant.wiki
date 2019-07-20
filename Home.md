@@ -7,3 +7,9 @@ To use ADAMANT node direct API, you should have [node with API enabled](https://
 
 * [[API Specification]]
 * [[Transactions Query Language]]
+* [[Transactions Types]]
+* [[Messages Types]]
+* [[Encrypting and Decrypting Messages]]
+* [[Working with Contact List]]
+* [[Storing Data in KVS]]
+
