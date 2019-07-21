@@ -36,7 +36,7 @@ To expand opportunities of interaction with transactions you may use available p
 
 ## Filter by one parameter
 
-If you need get list of transactions from list of transactions filtered by only one parameter you can send *GET* request to endpoints `/api/transactions`, `api/blocks` or `/api/chatrooms` with determining *?* and parameter at end. The parameter must have valid form and should not be empty.
+If you need get list of transactions from list of transactions filtered by only one parameter you can send *GET* request to endpoints `/api/transactions`, `/api/blocks` or `/api/chatrooms` with determining *?* and parameter at end. The parameter must have valid form and should not be empty.
 
 
 ### Syntax:
@@ -95,11 +95,11 @@ http://endless.adamant.im/api/transactions?fromHeight=10336065
 
 ## Filter by several parameters
 
-If you need to get list of transactions filtered by any parameter from several you can use such case: send *GET* request to endpoint `/api/transactions`, `api/blocks` or `/api/chatrooms` with determining *?* and parameters joind by *&*. Parameters should not be empty and must have valid form. 
+If you need to get list of transactions filtered by any parameter from several you can use such case: send *GET* request to endpoint `/api/transactions`, `/api/blocks` or `/api/chatrooms` with determining *?* and parameters joind by *&*. Parameters should not be empty and must have valid form. 
 
 ***
 **NOTE**
-* for endpoints `/api/transactions` and `api/blocks` parameters joined by *&* will be combinated by logical `or`
+* for endpoints `/api/transactions` and `/api/blocks` parameters joined by *&* will be combinated by logical `or`
 * for endpoint `/api/chatrooms` parameters joined by *&* will be combinated by logical `and`
 ***
 
@@ -179,7 +179,7 @@ If you need to get list of transactions filtered by all parameters from several 
 
 ***
 **NOTE**
-* for endpoints `/api/transactions` and `api/blocks` construction *&and:* works like logical `and`
+* for endpoints `/api/transactions` and `/api/blocks` construction *&and:* works like logical `and`
 * for endpoint `/api/chatrooms` construction *&and:* works like logical `or`
 ***
 
