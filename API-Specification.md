@@ -1634,7 +1634,7 @@ As a success result in response you'll get list of all [transactions](#Transacti
 
 
 ***
-**NOTE**  Read more about chatrooms in [AIP 14: Chatrooms API](#https://aips.adamant.im/AIPS/aip-14)
+**NOTE**  Read more about chatrooms in [AIP 14: Chatrooms API](https://aips.adamant.im/AIPS/aip-14)
 
 ***
 
