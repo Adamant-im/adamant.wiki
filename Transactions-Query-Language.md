@@ -1,5 +1,12 @@
 To expand opportunities of interaction with transactions you may use available parametres (separately or all together at once) below.
 
+This parameters and filters are available for such endponts as:
+
+* `/api/transactions`
+* `/api/blocks` 
+* `/api/chat/get`
+* `/api/chatrooms`
+
 ### [ Filter variations](#Filter-variations)
 
 * [Filter by one parameter](#Filter-by-one-parameter)
@@ -24,6 +31,16 @@ To expand opportunities of interaction with transactions you may use available p
 * [generatorPublicKey](#generatorPublicKey)
 * [height](#height)
 
+### [ Available parameters for Chat Filter](#Available-parameters-for-Chat-Filter)
+
+* [fromHeight](#fromHeight)
+* [toHeight](#toHeight)
+* [senderId](#senderId)
+* [recipientId](#recipientId)
+* [type](#type)
+
+## Available parameters for Chat Filter
+
 ### [ Available options](#Available-options)
 
 * [limit](#limit)
@@ -36,7 +53,7 @@ To expand opportunities of interaction with transactions you may use available p
 
 ## Filter by one parameter
 
-If you need get list of transactions from list of transactions filtered by only one parameter you can send *GET* request to endpoints `/api/transactions`, `/api/blocks` or `/api/chatrooms` with determining *?* and parameter at end. The parameter must have valid form and should not be empty.
+If you need get list of transactions from list of transactions filtered by only one parameter you can send *GET* request to endpoint with determining *?* and parameter at end. The parameter must have valid form and should not be empty.
 
 
 ### Syntax:
@@ -95,12 +112,12 @@ http://endless.adamant.im/api/transactions?fromHeight=10336065
 
 ## Filter by several parameters
 
-If you need to get list of transactions filtered by any parameter from several you can use such case: send *GET* request to endpoint `/api/transactions`, `/api/blocks` or `/api/chatrooms` with determining *?* and parameters joind by *&*. Parameters should not be empty and must have valid form. 
+If you need to get list of transactions filtered by any parameter from several you can use such case: send *GET* request to endpoint with determining *?* and parameters joind by *&*. Parameters should not be empty and must have valid form. 
 
 ***
 **NOTE**
 * for endpoints `/api/transactions` and `/api/blocks` parameters joined by *&* will be combinated by logical `or`
-* for endpoint `/api/chatrooms` parameters joined by *&* will be combinated by logical `and`
+* for endpoints `/api/chat/get` and `/api/chatrooms` parameters joined by *&* will be combinated by logical `and`
 ***
 
 ### Syntax:
@@ -180,7 +197,7 @@ If you need to get list of transactions filtered by all parameters from several 
 ***
 **NOTE**
 * for endpoints `/api/transactions` and `/api/blocks` construction *&and:* works like logical `and`
-* for endpoint `/api/chatrooms` construction *&and:* works like logical `or`
+* for endpoints `/api/chat/get` and `/api/chatrooms` construction *&and:* works like logical `or`
 ***
 
 ### Syntax:
@@ -314,7 +331,7 @@ http://endless.adamant.im/api/transactions?inId=U100739400829575109
 
 ### `type`
 
-**Purpose:** show transactions with specified type
+**Purpose:** show transactions with specified type or 
 
 **Type:** Number.
 
@@ -361,6 +378,68 @@ http://endless.adamant.im/api/blocks?generatorPublicKey=150d638714f65845b50f1ff5
 **Example**
 ```
 http://endless.adamant.im/api/blocks?height=100
+```
+
+## Available parameters for Chat Filter
+
+### `fromHeight`
+
+**Purpose:** show chats starting from block with height
+
+**Type:** Integer
+
+**Example**
+```
+http://endless.adamant.im/api/chats/get?fromHeight=10336065
+```
+
+### `toHeight`
+
+**Purpose:** show chats ending at block with height
+
+**Type:** Integer
+
+**Example**
+```
+http://endless.adamant.im/api/chats/get?toHeight=11
+```
+
+### `senderId`
+
+**Purpose:** show chats sent from specified address
+
+**Type:** String.
+
+**Example**
+```
+http://endless.adamant.im/api/chats/get?senderId=U15423595369615486571
+```
+
+### `recipientId`
+
+**Purpose:** show chats sent to specified address
+
+**Type:** String.
+
+**Example**
+```
+http://endless.adamant.im/api/chats/get?recipientId=U15423595369615486571
+```
+
+### `type`
+
+**Purpose:** show chats with specified type of message
+
+**Type:** Number.
+
+***
+**NOTE** If type is not set, query will choose all types of transactions. You can learn more about [ADAMANT transaction types in API-10](https://aips.adamant.im/AIPS/aip-10).
+
+***
+
+**Example**
+```
+http://endless.adamant.im/api/chats/get?type=8
 ```
 
 ## Available options
