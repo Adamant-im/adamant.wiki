@@ -386,7 +386,7 @@ Each block of delegate presented by:
 * `address` — [ADAMANT addresses](#Account) registered at ADAMANT's delegate system as delegate
 * `publicKey` — public key of delegate's [ADAMANT addresses](#Account)
 * `vote` — 
-* `votesWeight` — vote weight by number of votes ([Read more](#https://medium.com/adamant-im/dpos-explained-simply-15a407ec7ebe) info about delegate system)
+* `votesWeight` — vote weight by number of votes ([Read more](https://medium.com/adamant-im/dpos-explained-simply-15a407ec7ebe) info about delegate system)
 * `producedblocks` — count of produced blocks
 * `missedblocks` — count of missed blocks
 * `rate` — current position at list of delegates
@@ -1156,7 +1156,7 @@ To get list of all transactions registered at ADAMANT blockchain you need to sen
 * `asset` —  transaction data specific for different transaction types. Used also in signature calculation. If omitted, it is set to empty object {}
 
 ***
-**NOTE**  Read more about transaction structure in [AIP 10: General transaction structure for API calls](#https://aips.adamant.im/AIPS/aip-10)
+**NOTE**  Read more about transaction structure in [AIP 10: General transaction structure for API calls](https://aips.adamant.im/AIPS/aip-10)
 
 ***
 
@@ -1371,11 +1371,11 @@ GET http://endless.adamant.im/api/transactions/unconfirmed
 ## Get States by id 	
 
 ### Description
-To get [states](#https://aips.adamant.im/AIPS/aip-3) of transactions.
+To get [states](https://aips.adamant.im/AIPS/aip-3) of transactions.
 
 
 ***
-**NOTE**  Read more about states in [AIP 3: Storing data in chain (KVS)](#https://aips.adamant.im/AIPS/aip-3)
+**NOTE**  Read more about states in [AIP 3: Storing data in chain (KVS)](https://aips.adamant.im/AIPS/aip-3)
 
 ***
 ### Endpoint Format
@@ -1465,7 +1465,7 @@ You may interact with ADAMANT's chats (transactions type = 8) by using *GET* req
 * `type` — 1 for basic encrypted message
 
 ***
-**NOTE**  Read more about messages in [AIP 4: Basic Encrypted Messages](#https://aips.adamant.im/AIPS/aip-4)
+**NOTE**  Read more about messages in [AIP 4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4)
 
 ***
 
@@ -1546,7 +1546,7 @@ As a success result in response you'll get list of chats such format as:
 * `participants` — list of participants of chat each presented by ADAMANT address and public key
 
 ***
-**NOTE**  Read more about chatrooms in [AIP 14: Chatrooms API](#https://aips.adamant.im/AIPS/aip-14)
+**NOTE**  Read more about chatrooms in [AIP 14: Chatrooms API](https://aips.adamant.im/AIPS/aip-14)
 
 ***
 
