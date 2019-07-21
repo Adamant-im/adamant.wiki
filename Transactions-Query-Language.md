@@ -95,8 +95,13 @@ http://endless.adamant.im/api/transactions?fromHeight=10336065
 
 ## Filter by several parameters
 
-If you need to get list of transactions filtered by any parameter from several you can use such case: send *GET* request to endpoint `/api/transactions` or `/api/blocks` with determining *?* and parameters joind by *&*. Parameters should not be empty and must have valid form. 
+If you need to get list of transactions filtered by any parameter from several you can use such case: send *GET* request to endpoint `/api/transactions`, `api/blocks` or `/api/chatrooms` with determining *?* and parameters joind by *&*. Parameters should not be empty and must have valid form. 
 
+***
+**NOTE**
+* for endpoints `/api/transactions` and `api/blocks` parameters joined by *&* will be combinated by logical `or`
+* for endpoint `/api/chatrooms` parameters joined by *&* will be combinated by logical `and`
+***
 
 ### Syntax:
 
@@ -172,6 +177,11 @@ http://endless.adamant.im/api/transactions?fromHeight=10336065&blockId=791759719
 
 If you need to get list of transactions filtered by all parameters from several at simultaneously you may use [send previous request case](#Filter-by-several-parameters) but instead *&* point *&and:* construction to join parameters. Parameters should not be empty and must have valid form. 
 
+***
+**NOTE**
+* for endpoints `/api/transactions` and `api/blocks` construction *&and:* works like logical `and`
+* for endpoint `/api/chatrooms` construction *&and:* works like logical `or`
+***
 
 ### Syntax:
 
