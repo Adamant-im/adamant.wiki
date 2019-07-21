@@ -1628,7 +1628,7 @@ GET https://endless.adamant.im/api/chatrooms/U839357947177758191
 ## Get chat messages
 
 ### Description
-If you need to know all interactions between two ADAMANT accounts (transactions of all types) you can use ADAMANT's chatrooms endpoint. So you need to send *GET* request to endpoint `chatrooms` with indicating as first resource sender's [`ADAMANT address`](#ACCOUNT) and recipient [`ADAMANT address`](#ACCOUNT) as a second resource. 
+If you need to know all interactions between two ADAMANT accounts (transactions of all types) you can use ADAMANT's chatrooms endpoint. So you need to send *GET* request to endpoint `chatrooms` with indicating as first resource recipient's [`ADAMANT address`](#ACCOUNT) and sender's [`ADAMANT address`](#ACCOUNT) as a second resource. 
 
 As a success result in response you'll get list of all [transactions](#Transactions) between chat's members 
 
