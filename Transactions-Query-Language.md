@@ -36,13 +36,13 @@ To expand opportunities of interaction with transactions you may use available p
 
 ## Filter by one parameter
 
-If you need get list of transactions from list of transactions filtered by only one parameter you can send *GET* request to endpoint `/api/transactions` or `api/blocks` with determining *?* and parameter at end. The parameter must have valid form and should not be empty.
+If you need get list of transactions from list of transactions filtered by only one parameter you can send *GET* request to endpoints `/api/transactions`, `api/blocks` or `/api/chatrooms` with determining *?* and parameter at end. The parameter must have valid form and should not be empty.
 
 
 ### Syntax:
 
 ```
-GET http://[node address]/[endpoint]?parameter={parameter value}
+GET http://[node address][endpoint]?parameter={parameter value}
 
 ```
 
@@ -101,7 +101,7 @@ If you need to get list of transactions filtered by any parameter from several y
 ### Syntax:
 
 ```
-GET http://[node address]/[endpoint]?parameter1={parameter1 value}&parameter2={parameter2 value}&parameter3={parameter3 value}...
+GET http://[node address][endpoint]?parameter1={parameter1 value}&parameter2={parameter2 value}&parameter3={parameter3 value}...
 
 ```
 
@@ -176,7 +176,7 @@ If you need to get list of transactions filtered by all parameters from several 
 ### Syntax:
 
 ```
-GET http://[node address]/[api/transactions]?parameter1={parameter1 value}&and:parameter2={parameter2 value}&and:parameter3={parameter3 value}...
+GET http://[node address][api/transactions]?parameter1={parameter1 value}&and:parameter2={parameter2 value}&and:parameter3={parameter3 value}...
 
 ```
 
@@ -309,7 +309,7 @@ http://endless.adamant.im/api/transactions?inId=U100739400829575109
 **Type:** Number.
 
 ***
-**NOTE** If type is not set, query will choose all types of transactions. You can learn more about [ADAMANT transaction types in API-10](#https://aips.adamant.im/AIPS/aip-10).
+**NOTE** If type is not set, query will choose all types of transactions. You can learn more about [ADAMANT transaction types in API-10](https://aips.adamant.im/AIPS/aip-10).
 
 ***
 
@@ -359,7 +359,7 @@ Additionall request options
 
 ### `limit`
 
-**Purpose:** Limit of transactions count returned in response. Default is 20. 
+**Purpose:** Limit of transactions count returned in response. Default is 25. 
 
 **Type:** Number
 
@@ -381,7 +381,7 @@ http://endless.adamant.im/api/blocks?Offset=1
 
 ### `orderBy`
 
-**Purpose:** ordering transactions by specified parameter by desc or asc
+**Purpose:** ordering transactions by specified parameter by desc or asc. Default is `timestamp:desc`
 
 **Type:** String
 
@@ -395,3 +395,18 @@ http://endless.adamant.im/api/blocks?Offset=1
 http://endless.adamant.im/api/transactions?orderBy=timestamp:desc
 ```
 
+### `withoutDirectTransfers`
+
+***
+**NOTE** Available for `/api/chatrooms` only
+
+*** 
+
+**Purpose:** returns transactions with type!=0 if set `withoutDirectTransfers=true`. Default `false`
+
+**Type:** String
+
+**Example**
+```
+https://endless.adamant.im/api/chatrooms/U2707535059340134112?withoutDirectTransfers=true
+```
