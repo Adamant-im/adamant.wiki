@@ -1,6 +1,4 @@
-# Message types
-
-Accoding to ADAMANT'S API specifications all transactions with `type=8` interpret as chat messages and must contein `asset` type `chat` with such parameters as:
+Accoding to ADAMANT'S API specifications all transactions with `type=8` interpret as chat messages and must contain `asset` type `chat` with such fields as:
 
 * `message` — encrypted message
 * `own_message` — 
@@ -16,10 +14,18 @@ To get messages by specified type you need to send *GET* request to endpoint `/a
 ***
 
 * [ Basic Encrypted Messages (message type=1)](#Basic-Encrypted-Messages)
-* [ Rich Content Messages (message type=2)](#ich-Content-Messages)
-* [ BSignal Messages (message type=3)](#Signal-Messages)
+* [ Rich Content Messages (message type=2)](#Rich-Content-Messages)
+* [ Signal Messages (message type=3)](#Signal-Messages)
+
+***
 
 ## Basic Encrypted Messages
+
+**Message type = 1**
+
+**[AIP 4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4)** 
+
+Presents basic encrypted message of chat 
 
 
 
