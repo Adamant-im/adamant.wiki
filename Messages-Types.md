@@ -15,14 +15,14 @@ To get messages by specified type you need to send *GET* request to endpoint `/a
 
 ***
 
-* [ Basic Encrypted Messages (message type=1)](#Basic-Encrypted-Messages-(message-type=1))
-* [ Rich Content Messages (message type=2)](#ich-Content-Messages-(message-type=2)
-* [ BSignal Messages (message type=3)](#Signal-Messages-(message-type=3)
+* [ Basic Encrypted Messages (message type=1)](#Basic-Encrypted-Messages)
+* [ Rich Content Messages (message type=2)](#ich-Content-Messages)
+* [ BSignal Messages (message type=3)](#Signal-Messages)
 
-## Basic Encrypted Messages (message type=1)
+## Basic Encrypted Messages
 
 
 
-## Rich Content Messages (message type=2)
+## Rich Content Messages
 
-## Signal Messages (message type=3)
+## Signal Messages
