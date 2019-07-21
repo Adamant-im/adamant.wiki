@@ -91,7 +91,7 @@ Endpoints intended to interact with ADAMANT accounts.
 ## Get Account Information from Address
 
 ### Description
-One of the ways to get actual account's information in ADAMANT blockchain. In this way you need to send *GET* request on *accounts* endpoint with ADAMANT address as parameter.
+One of the ways to get actual account's information in ADAMANT blockchain. In this way you need to send *GET* request on `/api/accounts` endpoint with ADAMANT address as parameter.
 As a response you'll get such data as:
 
 * `address` — ADAMANT address starting with `U`, string
@@ -131,7 +131,7 @@ GET http://endless.adamant.im/api/accounts?address=U777355171330060015
 ## Get Account Information by Public Key
 
 ### Description
-One of the ways to get actual account's information in ADAMANT blockchain. In this way you need to send *GET* request on *accounts* endpoint with public key of [ADAMANT account](#Account) as parameter.
+One of the ways to get actual account's information in ADAMANT blockchain. In this way you need to send *GET* request on `/api/accounts` endpoint with public key of [ADAMANT account](#Account) as parameter.
 
 ### Endpoint Format
 ```
@@ -164,7 +164,7 @@ GET http://endless.adamant.im/api/accounts?publicKey=a9407418dafb3c8aeee28f3263f
 ## Get Account Balance
 
 ### Description
-If you need to know only such specific information about ADAMANT account as balances, you can request endpoint *accounts/getBalances* with known ADAMANT address by using method *GET*. In this way you'll get *balance* and *unconfirmedBalance* of account.
+If you need to know only such specific information about ADAMANT account as balances, you can request endpoint `/api/accounts/getBalances` with known ADAMANT address by using method *GET*. In this way you'll get `balance` and `unconfirmedBalance` of account.
 
 ### Endpoint Format
 ```
@@ -190,7 +190,7 @@ GET http://endless.adamant.im/api/accounts/getBalance?address=U77735517133006001
 
 ### Description
 
-If you need in publicKey of ADAMANT account you can get it from endpoint *accounts/getPublicKey* with ponting ADAMANT address as parameter by using method GET.
+If you need in `publicKey` of ADAMANT account you can get it from endpoint `/api/accounts/getPublicKey` with ponting ADAMANT address as parameter by using method GET.
 
 ### Endpoint Format
 ```
@@ -214,7 +214,7 @@ GET http://endless.adamant.im/api/accounts/getPublicKey?address=U777355171330060
 ## Get Vote Data Of An Account
 
 ### Description
-To get voting activity of ADAMANT account in delegate system you can use such endpoint as *accounts/delegates*. In this case you need to send GET request with trasfer as a parameter the ADAMANT address. In response you'll get a list of [delegates](#Get-Delegates) for whom ADAMANT account votes for.
+To get voting activity of ADAMANT account in delegate system you can use such endpoint as `/api/accounts/delegates`. In this case you need to send *GET* request with trasfer as a parameter the `ADAMANT address`. In response you'll get a list of [delegates](#Get-Delegates) for whom ADAMANT account votes for.
 
 
 ### Endpoint Format
@@ -256,7 +256,7 @@ List of endpoints giving information of blocks in ADAMANT chain.
 ## Get Block by Id
 
 ### Description
-In case you need to know full information about special block of ADAMANT chain you may refer to endpoint *blocks/get?id* by using method GET. In this way you have to set point block's id as parameter of request. In the event of success response you'll get such information of block as:
+In case you need to know full information about special block of ADAMANT chain you may refer to endpoint `/api/blocks/` by using method *GET*. In this way you have to set block's id as parameter of request. In the event of success response you'll get such information of block as:
 
 * `id` —  reversed first 8 bytes of SHA256 hash of signed block header
 * `version` — 
@@ -316,7 +316,7 @@ GET http://endless.adamant.im/api/blocks/get?id=17949007041508534651
 
 ### Description
 
-If you need to get full list of [blocks](#blocks) of ADAMANT chain you can send request *GET* to endpoint *blocks* without any detalization. In case of success request you'll receive actual list of first 100 blocks of chain in JSON format.
+If you need to get full list of [blocks](#blocks) of ADAMANT chain you can send request *GET* to endpoint `/api/blocks/` without any detalization. In case of success request you'll receive actual list of first 100 blocks of chain in JSON format.
 
 ### Endpoint Format
 ```
@@ -379,7 +379,7 @@ Endopoints useful in working with delegate system of ADAMANT blockchain.
 ## Get Delegates	
 
 ### Description
-You can get list of [ADAMANT addresses](#Account) registered at ADAMANT's delegate system as delegate by sending *GET* request to endpoint *delegates* without any detalization. As a success result returns list of 101 first delegates in JSON-formated and total count of delegates at final.
+You can get list of [ADAMANT addresses](#Account) registered at ADAMANT's delegate system as delegate by sending *GET* request to endpoint `/api/blocks/` without any detalization. In case of success you'll get a list of 101 first delegates in JSON-formated and total count of delegates at final.
 
 Each block of delegate presented by:
 * `username` — unique delegate's nickname, string  
@@ -441,7 +441,8 @@ GET http://endless.adamant.im/api/delegates
 ## Search for Delegates	
 
 ### Description
-Alongside with traditional work with delegate's account as an [ADAMANT account](#Account) you can make a search for ADAMANT's delegate by parameter *username* (full or part). To use this opportunity you need to send *GET* request to endpoint *delegates/search* and set as a parameter *q* searching string. As a result you'll get list of delegates in [standart form](#Get-Delegates) plus fields:
+Alongside with traditional work with delegate's account as an [ADAMANT account](#Account) you can make a search for ADAMANT's delegate by parameter `username` (full or part). To use this opportunity you need to send *GET* request to endpoint `api/delegates/search` and set as a parameter `q` searching string. As a result you'll get list of delegates in [standart form](#Get-Delegates) plus fields:
+
 * `voters_cnt` — count of ADAMANT accounts whom votes for delegate
 * `register_timestamp` — 
 
@@ -493,7 +494,7 @@ GET http://endless.adamant.im/api/delegates/search?q=ly
 ## Get Delegates Count
 
 ### Description
-You can get total count of delegates of ADAMANT's delegate system by sending *GET* request to endpoint */delegates/count*. The success response will contain total count of registered delegates.
+You can get total count of delegates of ADAMANT's delegate system by sending *GET* request to endpoint `/api/delegates/count`. The success response will contain total count of registered delegates.
 
 ### Endpoint Format
 ```
@@ -517,7 +518,7 @@ GET http://endless.adamant.im/api/delegates/count
 ## Get Voters
 
 ### Description
-You can get list of delegate's voters with help of endpoint *delegates/voters*. To use it you need to send *GET* request to endpoint with delegate's [publicKey](#Get-Account-Public-Key) as a parameter. Success response will contain:
+You can get list of delegate's voters with help of endpoint `/api/delegates/voters`. To use it you need to send *GET* request to endpoint with delegate's [publicKey](#Get-Account-Public-Key) as a parameter. Success response will contain:
 
 * `username` — null or username of delegate in case it votes 
 * `address` — voter's ADAMANT address
@@ -557,7 +558,7 @@ GET http://endless.adamant.im/api/delegates/voters?publicKey=a9407418dafb3c8aeee
 ## Get Forged Amount by Account	
 
 ### Description
-Forging activity of delegate you can get from endpoint *delegates/forging/getForgedByAccount?generatorPublicKey* by using *GET* as a request method and pointing as detalisation parameter *generatorPublicKey* known delegate's [publicKey](#Get-Account-Public-Key). On event success response you'll get information about:
+Forging activity of delegate you can get from endpoint `/api/delegates/forging/getForgedByAccount?generatorPublicKey` by using *GET* as a request method and pointing as detalisation parameter `generatorPublicKey` known delegate's [publicKey](#Get-Account-Public-Key). In case of success you'll get information about:
 
 * `fees` — 
 * `rewards` — total sum of rewards made by delegate
@@ -705,7 +706,7 @@ List of endpoints useful in work with ADAMANT blockchain in general.
 ## Get Nodes List
 
 ### Description
-If you need to get list of all nodes connected to ADAMANT blockchain you can take it with help of *GET* request to endpoint *peers*. As a result you'll have such information about each available node as:
+If you need to get list of all nodes connected to ADAMANT blockchain you can take it with help of *GET* request to endpoint `/api/peers`. As a result you'll have such information about each available node as:
 
 * `ip` — ip address of remote machine were node running
 * `port` — 
@@ -763,7 +764,7 @@ GET http://endless.adamant.im/api/peers
 ## Get Node Version
 
 ### Description
-You can get actual version of node configuration by using *GET* request to endpoint *peers/version*. As a success response you'll get information:
+You can get actual version of node configuration by using *GET* request to endpoint `/api/peers/version`. As a success response you'll get information:
 
 * `version` — actual version of node configuration 
 * `build` — 
@@ -842,7 +843,7 @@ GET http://endless.adamant.im/api/blocks/getEpoch
 ## Get Blockchain Height	
 
 ### Description
-To get position of last generated block in ADAMANT blockchain you get send *GET* request to endpoint *blocks/getHeight* with any other detalisation.
+To get position of last generated block in ADAMANT blockchain you get send *GET* request to endpoint `/api/blocks/getHeight` with any other detalisation.
 
 ### Endpoint Format
 ```
@@ -986,7 +987,7 @@ GET http://endless.adamant.im/api/blocks/getSupply
 ## Get network status of ADAMANT Blockchain
 
 ### Description
-To get necessary network information of ADAMANT blockchain at moment you neet to send *GET* request to endpoint *blocks/getStatus*. As a success result you'll get such information as: 
+To get necessary network information of ADAMANT blockchain at moment you neet to send *GET* request to endpoint `/api/blocks/getStatus`. As a success result you'll get such information as: 
 
 * [`broadhash`](#Get-Blockchain-Broadhash)
 * [`epoch`](#Get-Blockchain-Epoch)
@@ -1026,11 +1027,10 @@ GET http://endless.adamant.im/api/blocks/getStatus
 ## Get Node information
 
 ### Description
-Full available informastion of ADAMANT node can be obtained with help of *GET* request to endpoint *node/status*. The successes response will be presented in such way:
+Full available informastion of ADAMANT node can be obtained with help of *GET* request to endpoint `/api/node/status`. The successes response will be presented in such way:
 
 * [`network:`](#Get-network-status-of-ADAMANT-Blockchain) 
  
-   {
      * `broadhash`
      * `epoch`
      * `height`
@@ -1039,25 +1039,18 @@ Full available informastion of ADAMANT node can be obtained with help of *GET* r
      * `nethash`
      * `reward`
      * `supply`
-   
-   }
 
 * [`version:`](#Get-Node-Version)
    
-   {
      * `version`
      * `build`
      * `commit`
    
-   }
 * `wsClient:`
    
-   {
      * `enabled`
      * `port`
   
-   }
-
 ### Endpoint Format
 ```
 GET /api/node/status
@@ -1098,7 +1091,7 @@ GET https://endless.adamant.im/api/node/status
 ## Get Blockchain Fees Schedule	
 
 ### Description
-In case you need to know all determined fees in ADAMANT blockchain you may request to endpoint *blocks/getFees* with *GET* method. In success response you'll get:
+In case you need to know all determined fees in ADAMANT blockchain you may request to endpoint `/api/blocks/getFees` with *GET* method. In success response you'll get:
 
 * `send` — 
 * `vote` — fee for voting for delegate
@@ -1145,7 +1138,7 @@ Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 ## Get List of Transactions	
 
 ### Description
-To get list of all transactions registered at ADAMANT blockchain you need to send *GET* request to endpoint *transactions* without any parameters. As a success result you'll get list of transactions in in such structure:
+To get list of all transactions registered at ADAMANT blockchain you need to send *GET* request to endpoint `/api/transactions`* without any parameters. As a success result you'll get list of transactions in such structure:
 
 * `id` — id of transaction
 * `height` — block height where transaction forged
@@ -1221,7 +1214,7 @@ GET http://endless.adamant.im/api/transactions
 ## Get Transaction by Id
 
 ### Description
-If you need to get information from some specific [transaction](#Get-List-of-Transactions) you can refer to endoint *transactions/get* with *GET* request and indication id of transaction as a parameter.
+If you need to get information from some specific [transaction](#Get-List-of-Transactions) you can refer to endoint `/api/transactions/get` with *GET* request and indication id of transaction as a parameter.
 
 ### Endpoint Format
 ```
@@ -1261,7 +1254,7 @@ GET http://endless.adamant.im/api/transactions/get?id=12154642911137703318
 ## Register Transaction
 
 ### Description
-With help of endpoint *transactions/process* you may also register new created transactionin at ADAMANT blockchaine. To make it you have to send *POST* request to endpoint with indicating object type *transaction* at body of request. As a success result you'll get id of transaction registered ad ADAMANT blockchain.
+With help of endpoint `/api/transactions/process` you may also register new created transactionin at ADAMANT blockchaine. To make it you have to send *POST* request to endpoint with indicating object type `transaction` at body of request. As a success result you'll get id of transaction registered ad ADAMANT blockchain.
 
 ### Endpoint Format
 ```
@@ -1329,7 +1322,7 @@ GET http://endless.adamant.im/api/transactions/unconfirmed/get?id=12154642911137
 ## Get Specific Unconfirmed Transactions	
 
 ### Description
-To get a list of all unconfirmed transactions you can send *GET* request to endpoint *transactions/unconfirmed*. As a result you'll get a list of transactions of ADAMANT blockchain and total count of unconfirmed transaction at moment.
+To get a list of all unconfirmed transactions you can send *GET* request to endpoint `/api/transactions/unconfirmed`. As a result you'll get a list of transactions of ADAMANT blockchain and total count of unconfirmed transaction at moment.
 
 ### Endpoint Format
 ```
@@ -1459,8 +1452,13 @@ List of endpoints intended to work with chats and chatrooms in ADAMANT blockchai
 
 ## Get list of chats 	
 
+***
+**DEPRECATED** Use [chatrooms](#Get-list-of-chats-of-Account) for more efficiency.
+
+***
+
 ### Description
-You may interact with ADAMANT's chats (transactions type = 8) by using *GET* request to endpoint *chats/get*. As a success result you'll get a list of transactions with asset type *chat* which consists of:
+You may interact with ADAMANT's chats (transactions type = 8) by using *GET* request to endpoint `/api/chats/get`. As a success result you'll get a list of transactions with asset type `chat` which consists of:
 
 * `message` — encrypted by using curve25519xsalsa20poly1305 (NaCl box) algorithm message
 * `own_message` — 
@@ -1540,9 +1538,10 @@ GET https://endless.adamant.im/api/chats/get
 ## Get list of chats of Account  
 
 ### Description
-If you need to know list of chats where ADAMANT account had an activity (transactions of all types) you can use ADAMANT's chatrooms endpoint. So you need to send *GET* request to endpoint *chatrooms* with indicating resource [ADAMANT address](#ACCOUNT). As a 
+If you need to know list of chats where ADAMANT account had an activity (transactions of all types) you can use ADAMANT's chatrooms endpoint. So you need to send *GET* request to endpoint `/api/chatrooms` with indicating resource [ADAMANT address](#ACCOUNT). As a 
 
 As a success result in response you'll get list of chats such format as:
+
 * [`lasttransaction`](#Transactions) 
 * `participants` — list of participants of chat each presented by ADAMANT address and public key
 
@@ -1629,7 +1628,7 @@ GET https://endless.adamant.im/api/chatrooms/U839357947177758191
 ## Get chat messages
 
 ### Description
-If you need to know all interactions between two ADAMANT accounts (transactions of all types) you can use ADAMANT's chatrooms endpoint. So you need to send *GET* request to endpoint *chatrooms* with indicating as first resource sender's [ADAMANT address](#ACCOUNT) and recipient ADAMANT address as a second resource. 
+If you need to know all interactions between two ADAMANT accounts (transactions of all types) you can use ADAMANT's chatrooms endpoint. So you need to send *GET* request to endpoint `chatrooms` with indicating as first resource sender's [ADAMANT address](#ACCOUNT) and recipient ADAMANT address as a second resource. 
 
 As a success result in response you'll get list of all [transactions](#Transactions) between chat's members 
 
