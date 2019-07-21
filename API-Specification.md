@@ -1453,7 +1453,7 @@ List of endpoints intended to work with chats and chatrooms in ADAMANT blockchai
 ## Get list of chats 	
 
 ***
-**DEPRECATED** Use [chatrooms](#Get-list-of-chats-of-Account) for more efficiency.
+**NOTE** To interact with chats (messages type 1 and 2) use [chatrooms endpoint](#Get-list-of-chats-of-Account) recomended.
 
 ***
 
