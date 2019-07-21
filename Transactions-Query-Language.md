@@ -487,11 +487,11 @@ http://endless.adamant.im/api/transactions?orderBy=timestamp:desc
 ### `withoutDirectTransfers`
 
 ***
-**NOTE** Available for `/api/chatrooms` only
+**NOTE** Available for `/api/chatrooms` and `/api/chats/get` endponts only
 
 *** 
 
-**Purpose:** returns transactions with type!=0 if set `withoutDirectTransfers=true`. Default `false`
+**Purpose:** returns transactions with `type=8` if set `withoutDirectTransfers=true`. Default `false`
 
 **Type:** String
 
