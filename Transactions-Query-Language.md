@@ -431,7 +431,7 @@ http://endless.adamant.im/api/chats/get?recipientId=U15423595369615486571
 **Type:** Number.
 
 ***
-**NOTE** If type is not set, query will choose all types of transactions. You can learn more about [ADAMANT transaction types in API-10](https://aips.adamant.im/AIPS/aip-10).
+**NOTE** If type is not set, query will choose all types of messages. You can learn more about [ADAMANT messages types here](https://github.com/Adamant-im/adamant/wiki/Messages-Types).
 
 ***
 
