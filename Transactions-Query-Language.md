@@ -245,10 +245,7 @@ http://endless.adamant.im/api/transactions?fromHeight=1336065&and:blockId=791759
 
 **Type:** String
 
-**Example**
-```
-http://endless.adamant.im/api/transactions?blockId=7917597195203393333
-```
+**Example:**`http://endless.adamant.im/api/transactions?blockId=7917597195203393333`
 
 ### `fromHeight`
 
@@ -256,10 +253,7 @@ http://endless.adamant.im/api/transactions?blockId=7917597195203393333
 
 **Type:** Integer
 
-**Example**
-```
-http://endless.adamant.im/api/transactions?fromHeight=10336065
-```
+**Example:**`http://endless.adamant.im/api/transactions?fromHeight=10336065`
 
 ### `toHeight`
 
@@ -267,10 +261,7 @@ http://endless.adamant.im/api/transactions?fromHeight=10336065
 
 **Type:** Integer
 
-**Example**
-```
-http://endless.adamant.im/api/transactions?toHeight=11
-```
+**Example:**`http://endless.adamant.im/api/transactions?toHeight=11`
  
 ### `minAmount`
 
@@ -278,10 +269,7 @@ http://endless.adamant.im/api/transactions?toHeight=11
 
 **Type:** Integer value of 1/10^8 tokens (1 ADM = 100000000).
 
-**Example**
-```
-http://endless.adamant.im/api/transactions?minAmount=1000000000000001
-```
+**Example:**`http://endless.adamant.im/api/transactions?minAmount=1000000000000001`
 
 ### `maxAmount`
 
@@ -289,10 +277,7 @@ http://endless.adamant.im/api/transactions?minAmount=1000000000000001
 
 **Type:** Integer value of 1/10^8 tokens (1 ADM = 100000000).
 
-**Example**
-```
-http://endless.adamant.im/api/transactions?maxAmount=50000000
-```
+**Example:**`http://endless.adamant.im/api/transactions?maxAmount=50000000`
 
 ### `senderId`
 
@@ -300,10 +285,7 @@ http://endless.adamant.im/api/transactions?maxAmount=50000000
 
 **Type:** String.
 
-**Example**
-```
-http://endless.adamant.im/api/transactions?senderId=U15423595369615486571
-```
+**Example:**`http://endless.adamant.im/api/transactions?senderId=U15423595369615486571`
 
 ### `recipientId`
 
@@ -311,10 +293,7 @@ http://endless.adamant.im/api/transactions?senderId=U15423595369615486571
 
 **Type:** String.
 
-**Example**
-```
-http://endless.adamant.im/api/transactions?recipientId=U15423595369615486571
-```
+**Example:**`http://endless.adamant.im/api/transactions?recipientId=U15423595369615486571`
 
 ### `inId`
 
@@ -322,10 +301,7 @@ http://endless.adamant.im/api/transactions?recipientId=U15423595369615486571
 
 **Type:** String.
 
-**Example**
-```
-http://endless.adamant.im/api/transactions?inId=U100739400829575109
-```
+**Example:**`http://endless.adamant.im/api/transactions?inId=U100739400829575109`
 
 ### `type`
 
@@ -338,10 +314,7 @@ http://endless.adamant.im/api/transactions?inId=U100739400829575109
 
 ***
 
-**Example**
-```
-http://endless.adamant.im/api/transactions?type=8
-```
+**Example:**`http://endless.adamant.im/api/transactions?type=8`
 
 ## Available parameters for Blocks Filter
 
@@ -351,10 +324,7 @@ http://endless.adamant.im/api/transactions?type=8
 
 **Type:** String
 
-**Example**
-```
-http://endless.adamant.im/api/transactions?blockId=7917597195203393333
-```
+**Example:**`http://endless.adamant.im/api/transactions?blockId=7917597195203393333`
 
 ### `generatorPublicKey`
 
@@ -362,10 +332,7 @@ http://endless.adamant.im/api/transactions?blockId=7917597195203393333
 
 **Type:** PublicKey of block generator
 
-**Example**
-```
-http://endless.adamant.im/api/blocks?generatorPublicKey=150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6
-```
+**Example:**`http://endless.adamant.im/api/blocks?generatorPublicKey=150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6`
 
 ### `height`
 
@@ -373,10 +340,7 @@ http://endless.adamant.im/api/blocks?generatorPublicKey=150d638714f65845b50f1ff5
 
 **Type:** Integer
 
-**Example**
-```
-http://endless.adamant.im/api/blocks?height=100
-```
+**Example:**`http://endless.adamant.im/api/blocks?height=100`
 
 ## Available parameters for Chat Filter
 
@@ -386,10 +350,7 @@ http://endless.adamant.im/api/blocks?height=100
 
 **Type:** Integer
 
-**Example**
-```
-http://endless.adamant.im/api/chats/get?fromHeight=10336065
-```
+**Example:**`http://endless.adamant.im/api/chats/get?fromHeight=10336065`
 
 ### ` toHeight`
 
@@ -397,10 +358,7 @@ http://endless.adamant.im/api/chats/get?fromHeight=10336065
 
 **Type:** Integer
 
-**Example**
-```
-http://endless.adamant.im/api/chats/get?toHeight=11
-```
+**Example:**`http://endless.adamant.im/api/chats/get?toHeight=11`
 
 ### ` senderId`
 
@@ -408,10 +366,7 @@ http://endless.adamant.im/api/chats/get?toHeight=11
 
 **Type:** String.
 
-**Example**
-```
-http://endless.adamant.im/api/chats/get?senderId=U15423595369615486571
-```
+**Example:**`http://endless.adamant.im/api/chats/get?senderId=U15423595369615486571`
 
 ### ` recipientId` 
 
@@ -419,10 +374,7 @@ http://endless.adamant.im/api/chats/get?senderId=U15423595369615486571
 
 **Type:** String.
 
-**Example**
-```
-http://endless.adamant.im/api/chats/get?recipientId=U15423595369615486571
-```
+**Example:**`http://endless.adamant.im/api/chats/get?recipientId=U15423595369615486571`
 
 ### ` type` 
 
@@ -435,10 +387,7 @@ http://endless.adamant.im/api/chats/get?recipientId=U15423595369615486571
 
 ***
 
-**Example**
-```
-http://endless.adamant.im/api/chats/get?type=8
-```
+**Example:**`http://endless.adamant.im/api/chats/get?type=8`
 
 ## Available options
 
@@ -485,7 +434,5 @@ Additionall request options
 
 **Type:** String
 
-**Example**
-```
-https://endless.adamant.im/api/chatrooms/U2707535059340134112?withoutDirectTransfers=true
-```
+**Example:**`https://endless.adamant.im/api/chatrooms/U2707535059340134112?withoutDirectTransfers=true`
+
