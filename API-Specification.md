@@ -1461,7 +1461,7 @@ You may interact with ADAMANT's chats (transactions type = 8) by using *GET* req
 * `type` — 1 for basic encrypted message
 
 ***
-**NOTE**  Read more about messages in [AIP 4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4)
+**NOTE** Read more about messages in [AIP 4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4)
 
 ***
 
