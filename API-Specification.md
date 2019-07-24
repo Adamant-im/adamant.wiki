@@ -81,7 +81,7 @@ List of endpoints intended to work with chats and chatrooms in ADAMANT blockchai
 
 * [Get list of chats](#Get-list-of-chats) 
 * [Get list of chats of Account](#Get-list-of-chats-of-Account)
-* [Get chat messages](#Get-chat=messages) 
+* [Get chat messages](#Get-chat-messages) 
 ***
 
 # Account
@@ -216,7 +216,6 @@ GET http://endless.adamant.im/api/accounts/getPublicKey?address=U777355171330060
 ### Description
 To get voting activity of ADAMANT account in delegate system you can use such endpoint as `/api/accounts/delegates`. In this case you need to send *GET* request with trasfer as a parameter the `ADAMANT address`. In response you'll get a list of [delegates](#Get-Delegates) for whom ADAMANT account votes for.
 
-
 ### Endpoint Format
 ```
 GET /api/accounts/delegates?address={ADAMANT address}
@@ -274,7 +273,6 @@ In case you need to know full information about special block of ADAMANT chain y
 * `blockSignature` — 
 * `confirmations` — count of confirmations
 * `totalForged` — 
-
 
 ### Endpoint Format
 ```
@@ -769,7 +767,6 @@ You can get actual version of node configuration by using *GET* request to endpo
 * `version` — actual version of node configuration 
 * `build` — 
 * `commit` — 
-
 
 ### Endpoint Format
 ```
@@ -1373,7 +1370,6 @@ GET http://endless.adamant.im/api/transactions/unconfirmed
 ### Description
 To get [states](https://aips.adamant.im/AIPS/aip-3) of transactions.
 
-
 ***
 **NOTE**  Read more about states in [AIP 3: Storing data in chain (KVS)](https://aips.adamant.im/AIPS/aip-3)
 
@@ -1624,14 +1620,12 @@ GET https://endless.adamant.im/api/chatrooms/U839357947177758191
 }
 ```
 
-
 ## Get chat messages
 
 ### Description
 If you need to know all interactions between two ADAMANT accounts (transactions of all types) you can use ADAMANT's chatrooms endpoint. So you need to send *GET* request to endpoint `chatrooms` with indicating as first resource recipient's [`ADAMANT address`](#ACCOUNT) and sender's [`ADAMANT address`](#ACCOUNT) as a second resource. 
 
 As a success result in response you'll get list of all [transactions](#Transactions) between chat's members 
-
 
 ***
 **NOTE**  Read more about chatrooms in [AIP 14: Chatrooms API](https://aips.adamant.im/AIPS/aip-14)
