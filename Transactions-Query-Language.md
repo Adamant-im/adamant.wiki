@@ -33,9 +33,9 @@ This parameters and filters are available for such endponts as:
 
 ### [ Available parameters for Chat Filter](#Available-parameters-for-Chat-Filter)
 
-* [fromHeight](#fromHeight-chat)
-* [toHeight](#toHeight-chat)
-* [senderId](#senderId-chat)
+* [fromHeight](#-fromHeight)
+* [toHeight](#-toHeight)
+* [senderId](#-senderId)
 * [recipientId](#-recipientId)
 * [type](#-type)
 
@@ -380,7 +380,7 @@ http://endless.adamant.im/api/blocks?height=100
 
 ## Available parameters for Chat Filter
 
-### `fromHeight` chat
+### ` fromHeight`
 
 **Purpose:** show chats starting from block with height
 
@@ -391,7 +391,7 @@ http://endless.adamant.im/api/blocks?height=100
 http://endless.adamant.im/api/chats/get?fromHeight=10336065
 ```
 
-### `toHeight` chat
+### ` toHeight`
 
 **Purpose:** show chats ending at block with height
 
@@ -402,7 +402,7 @@ http://endless.adamant.im/api/chats/get?fromHeight=10336065
 http://endless.adamant.im/api/chats/get?toHeight=11
 ```
 
-### `senderId` chat
+### ` senderId`
 
 **Purpose:** show chats sent from specified address
 
