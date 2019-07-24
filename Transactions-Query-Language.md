@@ -36,10 +36,8 @@ This parameters and filters are available for such endponts as:
 * [fromHeight](#fromHeight-chat)
 * [toHeight](#toHeight-chat)
 * [senderId](#senderId-chat)
-* [recipientId](#recipientId-chat)
-* [type](#type-chat)
-
-## Available parameters for Chat Filter
+* [recipientId](#-recipientId)
+* [type](#-type)
 
 ### [ Available options](#Available-options)
 
@@ -415,7 +413,7 @@ http://endless.adamant.im/api/chats/get?toHeight=11
 http://endless.adamant.im/api/chats/get?senderId=U15423595369615486571
 ```
 
-### `recipientId` chat
+### ` recipientId` 
 
 **Purpose:** show chats sent to specified address
 
@@ -426,7 +424,7 @@ http://endless.adamant.im/api/chats/get?senderId=U15423595369615486571
 http://endless.adamant.im/api/chats/get?recipientId=U15423595369615486571
 ```
 
-### `type` chat
+### ` type` 
 
 **Purpose:** show chats with specified type of message
 
