@@ -442,7 +442,7 @@ http://endless.adamant.im/api/chats/get?type=8
 
 ## Available options
 
-### Additionall request options 
+Additionall request options 
 
 ### `limit`
 
@@ -450,10 +450,7 @@ http://endless.adamant.im/api/chats/get?type=8
 
 **Type:** Number
 
-**Example**
-```
-http://endless.adamant.im/api/transactions?limit=2
-```
+**Example:**`http://endless.adamant.im/api/transactions?limit=2`
 
 ### `offset`
 
@@ -461,10 +458,8 @@ http://endless.adamant.im/api/transactions?limit=2
 
 **Type:** Number
 
-**Example**
-```
-http://endless.adamant.im/api/blocks?Offset=1
-```
+**Example:**`http://endless.adamant.im/api/blocks?Offset=1`
+
 
 ### `orderBy`
 
@@ -477,10 +472,7 @@ http://endless.adamant.im/api/blocks?Offset=1
 
 ***
 
-**Example**
-```
-http://endless.adamant.im/api/transactions?orderBy=timestamp:desc
-```
+**Example:**`http://endless.adamant.im/api/transactions?orderBy=timestamp:desc`
 
 ### `withoutDirectTransfers`
 
