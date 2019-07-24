@@ -21,6 +21,7 @@ To get messages by specified type you need to send *GET* request to endpoint `/a
 
 ## Basic Encrypted Messages
 
+
 **Message type = 1**
 
 **[AIP 4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4)** 
