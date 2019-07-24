@@ -431,7 +431,7 @@ http://endless.adamant.im/api/chats/get?recipientId=U15423595369615486571
 **Type:** Number.
 
 ***
-**NOTE** If type is not set, query will choose all types of messages. You can learn more about [ADAMANT messages types here](https://github.com/Adamant-im/adamant/wiki/Messages-Types).
+**NOTE** If type is not set, query will choose all types of messages. Learn more about [ADAMANT messages types](https://github.com/Adamant-im/adamant/wiki/Messages-Types).
 
 ***
 
@@ -442,7 +442,7 @@ http://endless.adamant.im/api/chats/get?type=8
 
 ## Available options
 
-Additionall request options 
+### Additionall request options 
 
 ### `limit`
 
