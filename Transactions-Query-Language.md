@@ -342,6 +342,7 @@ http://endless.adamant.im/api/transactions?fromHeight=1336065&and:blockId=791759
 
 **Example:**`http://endless.adamant.im/api/blocks?height=100`
 
+
 ## Available parameters for Chat Filter
 
 ### ` fromHeight`
@@ -368,6 +369,7 @@ http://endless.adamant.im/api/transactions?fromHeight=1336065&and:blockId=791759
 
 **Example:**`http://endless.adamant.im/api/chats/get?senderId=U15423595369615486571`
 
+
 ### ` recipientId` 
 
 **Purpose:** show chats sent to specified address
@@ -375,6 +377,7 @@ http://endless.adamant.im/api/transactions?fromHeight=1336065&and:blockId=791759
 **Type:** String.
 
 **Example:**`http://endless.adamant.im/api/chats/get?recipientId=U15423595369615486571`
+
 
 ### ` type` 
 
@@ -387,11 +390,15 @@ http://endless.adamant.im/api/transactions?fromHeight=1336065&and:blockId=791759
 
 ***
 
-**Example:**`http://endless.adamant.im/api/chats/get?type=8`
+**Example #1:**`http://endless.adamant.im/api/chats/get?type=2`
+
+**Example #2:**`https://endless.adamant.im/api/chatrooms/U17362714543155685887/U17819800352812315500?type=2`
+
 
 ## Available options
 
 Additionall request options 
+
 
 ### `limit`
 
