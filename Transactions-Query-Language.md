@@ -6,6 +6,7 @@ This parameters and filters are available for such endponts as:
 * `/api/blocks` 
 * `/api/chat/get`
 * `/api/chatrooms`
+* `/api/states/get`
 
 ### [ Filter variations](#Filter-variations)
 
@@ -31,6 +32,14 @@ This parameters and filters are available for such endponts as:
 * [generatorPublicKey](#generatorPublicKey)
 * [height](#height)
 
+### [ Available parameters for States Filter](#Available-parameters-for-States-Filter)
+
+* [fromHeight](#-fromHeight)
+* [toHeight](#-toHeight)
+* [senderId](#-senderId)
+* [recipientId](#-recipientId)
+* [type](#-type)
+
 ### [ Available parameters for Chat Filter](#Available-parameters-for-Chat-Filter)
 
 * [fromHeight](#-fromHeight)
@@ -38,6 +47,13 @@ This parameters and filters are available for such endponts as:
 * [senderId](#-senderId)
 * [recipientId](#-recipientId)
 * [type](#-type)
+
+### [ Available parameters for States Filter](#Available-parameters-for-States-Filter)
+
+* [key](#key)
+* [type](#--type)
+* [senderId](#--senderId)
+
 
 ### [ Available options](#Available-options)
 
@@ -241,71 +257,71 @@ http://endless.adamant.im/api/transactions?fromHeight=1336065&and:blockId=791759
 
 ### `blockId`
 
-**Purpose:** show all transactions in block
+**Purpose:** to show all transactions in block
 
 **Type:** String
 
-**Example:**`http://endless.adamant.im/api/transactions?blockId=7917597195203393333`
+**Example:** `http://endless.adamant.im/api/transactions?blockId=7917597195203393333`
 
 ### `fromHeight`
 
-**Purpose:** show transactions starting from block with height
+**Purpose:** to show transactions starting from block with height
 
 **Type:** Integer
 
-**Example:**`http://endless.adamant.im/api/transactions?fromHeight=10336065`
+**Example:** `http://endless.adamant.im/api/transactions?fromHeight=10336065`
 
 ### `toHeight`
 
-**Purpose:** show transactions ending at block with height
+**Purpose:** to show transactions ending at block with height
 
 **Type:** Integer
 
-**Example:**`http://endless.adamant.im/api/transactions?toHeight=11`
+**Example:** `http://endless.adamant.im/api/transactions?toHeight=11`
  
 ### `minAmount`
 
-**Purpose:** show transactions with amount not less than specified
+**Purpose:** to show transactions with amount not less than specified
 
 **Type:** Integer value of 1/10^8 tokens (1 ADM = 100000000).
 
-**Example:**`http://endless.adamant.im/api/transactions?minAmount=1000000000000001`
+**Example:** `http://endless.adamant.im/api/transactions?minAmount=1000000000000001`
 
 ### `maxAmount`
 
-**Purpose:** show transactions with amount not more than specified.
+**Purpose:** to show transactions with amount not more than specified.
 
 **Type:** Integer value of 1/10^8 tokens (1 ADM = 100000000).
 
-**Example:**`http://endless.adamant.im/api/transactions?maxAmount=50000000`
+**Example:** `http://endless.adamant.im/api/transactions?maxAmount=50000000`
 
 ### `senderId`
 
-**Purpose:** show transactions sent from specified address
+**Purpose:** to show transactions sent from specified address
 
 **Type:** String.
 
-**Example:**`http://endless.adamant.im/api/transactions?senderId=U15423595369615486571`
+**Example:** `http://endless.adamant.im/api/transactions?senderId=U15423595369615486571`
 
 ### `recipientId`
 
-**Purpose:** show transactions sent to specified address
+**Purpose:** to show transactions sent to specified address
 
 **Type:** String.
 
-**Example:**`http://endless.adamant.im/api/transactions?recipientId=U15423595369615486571`
+**Example:** `http://endless.adamant.im/api/transactions?recipientId=U15423595369615486571`
 
 ### `inId`
 
-**Purpose:** show transactions sent to or from specified address
+**Purpose:** to show transactions sent to or from specified address
 
 **Type:** String.
 
-**Example:**`http://endless.adamant.im/api/transactions?inId=U100739400829575109`
+**Example:** `http://endless.adamant.im/api/transactions?inId=U100739400829575109`
 
 ### `type`
 
-**Purpose:** show transactions with specified type or 
+**Purpose:** to show transactions with specified type or 
 
 **Type:** Number.
 
@@ -314,17 +330,18 @@ http://endless.adamant.im/api/transactions?fromHeight=1336065&and:blockId=791759
 
 ***
 
-**Example:**`http://endless.adamant.im/api/transactions?type=8`
+**Example:** `http://endless.adamant.im/api/transactions?type=8`
+
 
 ## Available parameters for Blocks Filter
 
 ### `blockId` for block
 
-**Purpose:** show all transactions in block
+**Purpose:** to show all transactions in block
 
 **Type:** String
 
-**Example:**`http://endless.adamant.im/api/transactions?blockId=7917597195203393333`
+**Example:** `http://endless.adamant.im/api/transactions?blockId=7917597195203393333`
 
 ### `generatorPublicKey`
 
@@ -332,56 +349,54 @@ http://endless.adamant.im/api/transactions?fromHeight=1336065&and:blockId=791759
 
 **Type:** PublicKey of block generator
 
-**Example:**`http://endless.adamant.im/api/blocks?generatorPublicKey=150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6`
+**Example:** `http://endless.adamant.im/api/blocks?generatorPublicKey=150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6`
 
 ### `height`
 
-**Purpose:** show block with pointed height
+**Purpose:** to show block with pointed height
 
 **Type:** Integer
 
-**Example:**`http://endless.adamant.im/api/blocks?height=100`
+**Example:** `http://endless.adamant.im/api/blocks?height=100`
 
 
 ## Available parameters for Chat Filter
 
 ### ` fromHeight`
 
-**Purpose:** show chats starting from block with height
+**Purpose:** to show chats starting from block with height
 
 **Type:** Integer
 
-**Example:**`http://endless.adamant.im/api/chats/get?fromHeight=10336065`
+**Example:** `http://endless.adamant.im/api/chats/get?fromHeight=10336065`
 
 ### ` toHeight`
 
-**Purpose:** show chats ending at block with height
+**Purpose:** to show chats ending at block with height
 
 **Type:** Integer
 
-**Example:**`http://endless.adamant.im/api/chats/get?toHeight=11`
+**Example:** `http://endless.adamant.im/api/chats/get?toHeight=11`
 
 ### ` senderId`
 
-**Purpose:** show chats sent from specified address
+**Purpose:** to show chats sent from specified address
 
 **Type:** String.
 
-**Example:**`http://endless.adamant.im/api/chats/get?senderId=U15423595369615486571`
-
+**Example:** `http://endless.adamant.im/api/chats/get?senderId=U15423595369615486571`
 
 ### ` recipientId` 
 
-**Purpose:** show chats sent to specified address
+**Purpose:** to show chats sent to specified address
 
 **Type:** String.
 
-**Example:**`http://endless.adamant.im/api/chats/get?recipientId=U15423595369615486571`
-
+**Example:** `http://endless.adamant.im/api/chats/get?recipientId=U15423595369615486571`
 
 ### ` type` 
 
-**Purpose:** show chats with specified type of message
+**Purpose:** to show chats with specified type of message
 
 **Type:** Number.
 
@@ -395,6 +410,33 @@ http://endless.adamant.im/api/transactions?fromHeight=1336065&and:blockId=791759
 **Example #2:** `https://endless.adamant.im/api/chatrooms/U17362714543155685887/U17819800352812315500?type=2`
 
 
+## Available parameters for States Filter
+
+### `key`
+
+**Purpose:** to show transactions with specified key of KVS
+
+**Type:** String
+
+**Example:** `http://endless.adamant.im/api/states/get?key=myKey`
+
+### `  type`
+
+**Purpose:** to show transactions with specified type of state (KVS)
+
+**Type:** Integer
+
+**Example:** `http://endless.adamant.im/api/states/get?type=0`
+
+### `  senderId`
+
+**Purpose:** to show transactions with `asset = state` sent from specified address
+
+**Type:** String.
+
+**Example:** `http://endless.adamant.im/api/states/get?senderId=U5517006347330072401`
+
+
 ## Available options
 
 Additionall request options 
@@ -406,7 +448,7 @@ Additionall request options
 
 **Type:** Number
 
-**Example:**`http://endless.adamant.im/api/transactions?limit=2`
+**Example:** `http://endless.adamant.im/api/transactions?limit=2`
 
 ### `offset`
 
@@ -414,7 +456,7 @@ Additionall request options
 
 **Type:** Number
 
-**Example:**`http://endless.adamant.im/api/blocks?Offset=1`
+**Example:** `http://endless.adamant.im/api/blocks?Offset=1`
 
 
 ### `orderBy`
@@ -428,7 +470,7 @@ Additionall request options
 
 ***
 
-**Example:**`http://endless.adamant.im/api/transactions?orderBy=timestamp:desc`
+**Example:** `http://endless.adamant.im/api/transactions?orderBy=timestamp:desc`
 
 ### `withoutDirectTransfers`
 
@@ -441,5 +483,5 @@ Additionall request options
 
 **Type:** String
 
-**Example:**`https://endless.adamant.im/api/chatrooms/U2707535059340134112?withoutDirectTransfers=true`
+**Example:** `https://endless.adamant.im/api/chatrooms/U2707535059340134112?withoutDirectTransfers=true`
 
