@@ -63,7 +63,7 @@ Presents basic [encrypted](#https://github.com/Adamant-im/adamant/wiki/Encryptin
 
 **Message type**= 2
 
-Type of messages contain information about transfers at currency other of ADM. In this way field `message` at `asset` `chat` will be presented by JSON-object with mandatory field `type`. At ADAMANT blockchain such object consists of:
+Type of messages contains information about transfers at currency other of ADM. In this way field `message` at `asset` `chat` will be presented by JSON-object with mandatory field `type`. At ADAMANT blockchain such object consists of:
 
 * `comments` — encrypted message from comment's field at ADAMANT's messenger apps.
 * `hash` — 
