@@ -64,15 +64,18 @@ Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 * [Get List of Transactions](#Get-List-of-Transactions)
 * [Get Transaction by Id](#Get-Transaction-by-Id)
 * [Register Transaction](#Register-Transaction)
+* [Get Specific Queued Transaction](#Get-Specific-Queued-Transaction)
+* [Get Queued Transactions](#Get-Queued-Transactions)
 * [Get Specific Unconfirmed Transaction](#Get-Specific-Unconfirmed-Transaction)
-* [Get Specific Unconfirmed Transactions](#Get-Specific-Unconfirmed-Transactions)
+* [Get Unconfirmed Transactions](#Get-Unconfirmed-Transactions)
+* [Get Count of Transactions](#Get-Count-of-Transactions)
 ***
 
 ### [ States](#States)
 
-/////////////////////////////////////////
+Endpoints intended to work with ADAMANT KVS
 
-* [Get States by id](#Get-States-by-id) 
+* [Get States](#Get-States) 
 ***
 
 ### [ Chats](#Chats)
@@ -1135,7 +1138,7 @@ Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 ## Get List of Transactions	
 
 ### Description
-To get list of all transactions registered at ADAMANT blockchain you need to send *GET* request to endpoint `/api/transactions`* without any parameters. As a success result you'll get list of transactions in such structure:
+To get list of all transactions registered at ADAMANT blockchain you need to send *GET* request to endpoint `/api/transactions` without any parameters. As a success result you'll get list of transactions in such structure:
 
 * `id` — id of transaction
 * `height` — block height where transaction forged
@@ -1251,9 +1254,11 @@ GET http://endless.adamant.im/api/transactions/get?id=12154642911137703318
 ## Register Transaction
 
 ### Description
+
 With help of endpoint `/api/transactions/process` you may also register new created transactionin at ADAMANT blockchaine. To make it you have to send *POST* request to endpoint with indicating object type `transaction` at body of request. As a success result you'll get id of transaction registered ad ADAMANT blockchain.
 
 ### Endpoint Format
+
 ```
 POST /api/transactions/process
 
@@ -1261,6 +1266,7 @@ body {"transaction":"created transaction"}
 ```
 
 ### Example
+
 ```
 POST http://endless.adamant.im/api/transactions/process
 ```
@@ -1292,10 +1298,87 @@ body
  transactionId: `5738662183517760803`
 }
 ```
+
+## Get Specific Queued Transactions
+
+### Description
+
+You may refer to specific transaction from queue by it's ID with help of *GET* request to endpoint `/api/transactions/queued/get` and setting specifed ID as parameter `id`. If this transaction still in queue you'll get it.
+
+### Endpoint Format
+```
+GET /api/transactions/queued/get
+```
+
+### Example
+```
+GET http://endless.adamant.im/api/queued/get
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 59979277,
+    "transactions": [{
+        "timestamp": 59979276,
+        "senderId": "U17362714543155685887",
+        "recipientId": "U17819800352812315500",
+        "type": 0,
+        "senderPublicKey": "632816f2c44a08f282e85532443d73286cadc6d9820d5d25c9d50d8e01c668e0",
+        "signature": "1db7e9111eaca790b73d51c32572739c46fcba3962aff55ca47ecf9a8c9fcb82c323de39ed60bc87d81a1245d43b5351b9dd44ad70128d78536250168b64c408",
+        "amount": 100000000,
+        "id": "16682447412632442981",
+        "fee": 50000000,
+        "relays": 1,
+        "receivedAt": "2019-07-28T21:54:36.543Z"
+    }],
+    "count": 1
+}
+```
+
+## Get Queued Transactions
+
+### Description
+
+If you need to get transactions which is in queue you may send *GET* request to endpoint `/api/transactions/queued` and get a list of such transactions.
+
+### Endpoint Format
+```
+GET /api/transactions/queued
+```
+
+### Example
+```
+GET http://endless.adamant.im/api/transactions/queued
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 59979277,
+    "transactions": [{
+        "timestamp": 59979276,
+        "senderId": "U17362714543155685887",
+        "recipientId": "U17819800352812315500",
+        "type": 0,
+        "senderPublicKey": "632816f2c44a08f282e85532443d73286cadc6d9820d5d25c9d50d8e01c668e0",
+        "signature": "1db7e9111eaca790b73d51c32572739c46fcba3962aff55ca47ecf9a8c9fcb82c323de39ed60bc87d81a1245d43b5351b9dd44ad70128d78536250168b64c408",
+        "amount": 100000000,
+        "id": "16682447412632442981",
+        "fee": 50000000,
+        "relays": 1,
+        "receivedAt": "2019-07-28T21:54:36.543Z"
+    }],
+    "count": 1
+}
+```
+
 ## Get Specific Unconfirmed Transaction
 
 ### Description
-///////////////
+You may refer to specific unconfirmed transaction by it's ID with help of *GET* request to endpoint `/api/transactions/unconfirmed/get` and setting specifed ID as parameter `id`. If this transaction still unconfirmed you'll get it.
 
 ### Endpoint Format
 ```
@@ -1316,7 +1399,7 @@ GET http://endless.adamant.im/api/transactions/unconfirmed/get?id=12154642911137
 }
 ```
 
-## Get Specific Unconfirmed Transactions	
+## Get Unconfirmed Transactions	
 
 ### Description
 To get a list of all unconfirmed transactions you can send *GET* request to endpoint `/api/transactions/unconfirmed`. As a result you'll get a list of transactions of ADAMANT blockchain and total count of unconfirmed transaction at moment.
@@ -1360,35 +1443,69 @@ GET http://endless.adamant.im/api/transactions/unconfirmed
 }
 ```
 
-***
-# States
-
-/////////////////////////////////////////////////////
-
-## Get States by id 	
+## Get Count of Transactions     
 
 ### Description
-To get [states](https://aips.adamant.im/AIPS/aip-3) of transactions.
 
-***
-**NOTE**  Read more about states in [AIP 3: Storing data in chain (KVS)](https://aips.adamant.im/AIPS/aip-3)
+To get a count of transactions with different states you can send *GET* request to endpoint `/api/transactions/count`. As a result you'll get count of transactions by such states as:
 
-***
+* `confirmed` 
+* `unconfirmed`
+* `queued`
+
 ### Endpoint Format
 ```
-GET /api/states/get?id={}
+GET /api/transactions/count
 ```
 
 ### Example
 ```
-GET http://endless.adamant.im/api/states/get?id=1
+GET http://endless.adamant.im/api/transactions/count
 ```
 
 ### Answer example
 ```
 {
     "success": true,
-    "nodeTimestamp": 58235046,
+    "nodeTimestamp": 59979539,
+    "confirmed": 256953,
+    "multisignature": 0,
+    "unconfirmed": 44,
+    "queued": 42
+}
+```
+
+***
+
+# States
+
+Endpoint intended to interact with transactions which include KVS.
+
+## Get States 	
+
+### Description
+
+If you need to interact with ADAMANT KVS you need to send request *GET* to endpoint `/api/states/get` without any parameters. As a result you'll get a list of transacions `type = 9` with asset type `state`. 
+
+***
+**NOTE**  Read more about states in [AIP 3: Storing data in chain (KVS)](https://aips.adamant.im/AIPS/aip-3) and [Storing Data in KVS](https://github.com/Adamant-im/adamant/wiki/Storing-Data-in-KVS)
+
+***
+### Endpoint Format
+```
+GET /api/states/get
+```
+
+### Example
+```
+GET http://endless.adamant.im/api/states/get
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 59968143,
     "transactions": [{
         "id": "10000732883313796652",
         "height": 8996592,
@@ -1409,30 +1526,6 @@ GET http://endless.adamant.im/api/states/get?id=1
         "asset": {
             "state": {
                 "value": "0x711e9d3aa5c8d7a157914be15e86ce4287bb19d3",
-                "key": "eth:address",
-                "type": 0
-            }
-        }
-    }, {
-        "id": "1000124719560163042",
-        "height": 7036589,
-        "blockId": "3011209184552940503",
-        "type": 9,
-        "timestamp": 42414373,
-        "senderPublicKey": "633a63c3a34578a41a30b3074950121cd3befc5f3a13bc4beb7d9e950e30061c",
-        "requesterPublicKey": null,
-        "senderId": "U3461022864428928223",
-        "recipientId": null,
-        "recipientPublicKey": null,
-        "amount": 0,
-        "fee": 100000,
-        "signature": "28c8533a600d091cb612e5f90ddd8ef559ee551a6f59e347fa7ac35be976d8e8db5cc0e93961963e357f3b945e1c0bf72579a0de8eaf851f4aca260d6ec8aa01",
-        "signSignature": null,
-        "signatures": [],
-        "confirmations": null,
-        "asset": {
-            "state": {
-                "value": "0x07d24792657f2C8dA34274b784a677abaCb939aB",
                 "key": "eth:address",
                 "type": 0
             }
