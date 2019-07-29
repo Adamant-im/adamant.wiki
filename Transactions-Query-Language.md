@@ -32,14 +32,6 @@ This parameters and filters are available for such endponts as:
 * [generatorPublicKey](#generatorPublicKey)
 * [height](#height)
 
-### [ Available parameters for States Filter](#Available-parameters-for-States-Filter)
-
-* [fromHeight](#-fromHeight)
-* [toHeight](#-toHeight)
-* [senderId](#-senderId)
-* [recipientId](#-recipientId)
-* [type](#-type)
-
 ### [ Available parameters for Chat Filter](#Available-parameters-for-Chat-Filter)
 
 * [fromHeight](#-fromHeight)
