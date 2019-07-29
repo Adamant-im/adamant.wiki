@@ -20,16 +20,16 @@ To get transactions by specified key you need to send *GET* request to endpoint 
 
 **[Keys of KVS at ADAMANT Blockchain](#Keys-of-KVS-at-ADAMANT-Blockchain)**
 
-* [ Storing other wallet address](#Storing-other-wallet-address)
-* [ Storing contact list](#Storing-contact-list)
+* [Storing other wallet address](#Storing-other-wallet-address)
+* [Storing contact list](#Storing-contact-list)
 
-**Types of behavior of KVS**
+**[Types of behavior of KVS](#Types-of-behavior-of-KVS)**
 
 ***
 
-## Keys of KVS at ADAMANT Blockchain
+# Keys of KVS at ADAMANT Blockchain
 
-### Storing other wallet address
+## Storing other wallet address
 
 This type of `key` helps to find ID of wallets of other coins saved at ADAMANT blockchain and linked with ADAMANT account. 
 
@@ -46,14 +46,14 @@ Available key types:
 * `doge:address` — Doge wallet address (DOGE)
 * `btc:address` — Bitcoin wallet address (BTC) 
 
-### Storing contact list
+## Storing contact list
 
 Key type `contact_list` intended to make ADAMANT apps more useful and comfortable for typical user. 
 
-#### Saving nicknames 
+### Saving nicknames 
 
 
-#### Saving confidation information 
+### Saving confidation information 
 
 At ADAMANT blockchain `value` of KVS with such `key` contains data about 
 "value": "{\"U7047165086065693428\":{\"displayName\":\"ADAMANT ICO\"},\"U15423595369615486571\":{\"displayName\":\"ADAMANT Bounty Wallet\"},\"U8782236344013228528\":{\"displayName\":\"\"}}",
