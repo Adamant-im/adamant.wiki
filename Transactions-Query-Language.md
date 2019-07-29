@@ -131,7 +131,7 @@ If you need to get list of transactions filtered by any parameter from several y
 ***
 **NOTE**
 * for endpoints `/api/transactions` and `/api/blocks` parameters joined by *&* will be combinated by logical `or`
-* for endpoints `/api/chat/get` and `/api/chatrooms` parameters joined by *&* will be combinated by logical `and`
+* for endpoints `/api/chat/get`, `/api/chatrooms` and `/api/states/get` parameters joined by *&* will be combinated by logical `and`
 ***
 
 ### Syntax:
@@ -211,7 +211,7 @@ If you need to get list of transactions filtered by all parameters from several 
 ***
 **NOTE**
 * for endpoints `/api/transactions` and `/api/blocks` construction *&and:* works like logical `and`
-* for endpoints `/api/chat/get` and `/api/chatrooms` construction *&and:* works like logical `or`
+* for endpoints `/api/chat/get`, `/api/chatrooms` and `/api/states/get` construction *&and:* works like logical `or`
 ***
 
 ### Syntax:
