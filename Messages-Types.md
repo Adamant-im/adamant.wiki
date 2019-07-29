@@ -72,7 +72,7 @@ Type of messages contains information about transfers at currency other of ADM. 
 
 ### Transfer types at ADAMANT blockchain
 
-For universal using ADAMANT transfer's type presents at format: `<name of coin>`+`"_transaction"`.
+For universal using ADAMANT transfer's types present at format: `<name of coin>`+`"_transaction"`.
 
 Available transfer types:
 
