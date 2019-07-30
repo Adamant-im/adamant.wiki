@@ -1,10 +1,8 @@
 To separate transactions by their purpose you can use types of transactions (field `type` at objet `transaction`). At ADAMANT blockchain using 7 variants of type:
 
 * [`0` — similar transaction for sending tokens](#Type-`0`:-Sending-tokens)
-* [`1` —  is for second signature](#Type-`1`:-Second-signature) !!!!
 * [`2` —  delegate registration](#Type-`1`:-Delegate-registration)
 * [`3` —  voting for delegate at ADAMANT's delegate system](#Type-`1`:-Voting)
-* [`4` —  is for multisignature](#Type-`1`:-Multisignature) !!!!
 * [`8` —  sending messages (including Rich content) and In-Chat token transfers](#Type-`1`:-Sending-messages)
 * [`9` —  storing data (KVS)](#Type-`1`:-Storing-data)
 
@@ -40,32 +38,6 @@ Such transaction discribes transafer of ADM token between ADAMANT's accounts at 
         "asset": {}
     }
 ``` 
-
-## Type `1`: Second signature
-
-/////
-
-### Example of transaction:
-
-```
-	{
-        "id": "3910824663512452535",
-        "height": 8356626,
-        "blockId": "3681894086339678180",
-        "type": 1,
-        "timestamp": 49055843,
-        "senderPublicKey": "973dd1c620d4c21afa43b1611d32b9a5ab242b548993f8eeff7ff850252a6647",
-        "senderId": "U5657332020691959008",
-        "recipientId": null,
-        "recipientPublicKey": null,
-        "amount": 0,
-        "fee": 500000000,
-        "signature": "922c85513cda78c5d9dd8b990309db5b9a8c023d80b930eb52a6132e035124c2898d6aefefc0b295582b12bc5c0f13e5ce14844edb2f5e9ed97c05d854f6b20d",
-        "signatures": [],
-        "confirmations": 2148399,
-        "asset": {}
-    }
-```
 
 ## Type `2`: Delegate registration
 
@@ -128,10 +100,6 @@ Transactions of this type intended to discribe voting activity of ADAMANT accoun
         "asset": {}
     }
 ```   
-
-## Type `4`: Multisignature
-
-////////
 
 ## Type `8`: Sending messages
 
