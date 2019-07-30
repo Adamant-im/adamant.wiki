@@ -37,12 +37,9 @@ For universal using ADAMANT key's types present at format: `<name of coin>`+`":a
 
 Available key types:
 
-* `eth:address` — Etherium wallet address (ETH)
+* `eth:address` — Etherium wallet address (ETH and ERC-20)
 * `lsk:address` — Lisk wallet address (LSK)
-* `bz:address` — Bit-Z wallet address (BZ)
-* `kcs:address` — Kuwallet address wallet address (KCS)
 * `dash:address` — Dash wallet address (DASH)
-* `bnb:address` — Binance wallet address (BNB)
 * `doge:address` — Doge wallet address (DOGE)
 * `btc:address` — Bitcoin wallet address (BTC) 
 
