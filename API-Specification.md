@@ -23,9 +23,9 @@ Endpoints useful in working with delegate system of ADAMANT blockchain.
 * [Get Delegates](#Get-Delegates)
 * [Search for Delegate](#Search-for-Delegates)
 * [Get Delegates Count](#Get-Delegates-Count)
-* [Get Voters](#Get-Voters)
 * [Get Forged Amount by Account](#Get-Forged-Amount-by-Account)
 * [Get Next Forgers](#Get-Next-Forgers)
+* [Get Voters](#Get-Voters)
 * [Get Vote Data for Account](#Get-Vote-Data-for-Account)
 ***
 
@@ -512,53 +512,13 @@ GET https://endless.adamant.im/api/delegates/count
 }
 ```
 
-## Get Voters
+## Get Delegate Stats
 
 ### Description
-You can get list of delegate's voters with help of endpoint `/api/delegates/voters`. To use it you need to send *GET* request to endpoint with delegate's [`publicKey`](#Get-Account-Public-Key) as a parameter. Success response will contain:
-
-* `username` — null or username of delegate in case it votes 
-* `address` — voter's ADAMANT address
-* `publicKey` — voter's ADAMANT public key
-* `balance` — ADM balance of voter's ADAMANT wallet
-
-### Endpoint Format
-```
-GET /api/delegates/voters?publicKey={publicKey}
-```
-
-### Example
-```
-GET https://endless.adamant.im/api/delegates/voters?publicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
-```
-
-### Answer example
-```
-{
-    "success": true,
-    "nodeTimestamp": 58049363,
-    "accounts": [{
-        "username": "leg",
-        "address": "U12609717384103730908",
-        "publicKey": "559418798f67a81b7f893aa8eab1218b9838a6b0bcd2bc8968c6d490ae0d5d77",
-        "balance": "506697"
-    }, {
-        "username": "thunder",
-        "address": "U3247657843720097949",
-        "publicKey": "fc7151dcc08bda712c075fbfc524e10828bbbaad56ac4001cd3f5a9b93b2ea27",
-        "balance": "507872"
-    },
-.....
-}
-```
-
-## Get Forged Amount by Account	
-
-### Description
-Forging activity of delegate you can get from endpoint `/api/delegates/forging/getForgedByAccount?generatorPublicKey` by using *GET* as a request method and pointing as detalisation parameter `generatorPublicKey` known delegate's [`publicKey`](#Get-Account-Public-Key). In case of success you'll get information about:
+Forging activity of delegate can be retrieved using endpoint `/api/delegates/forging/getForgedByAccount` with parameter `generatorPublicKey` representing delegate's [`publicKey`](#Get-Account-Public-Key). In case of success you'll get information:
 
 * `fees` — 
-* `rewards` — total sum of rewards made by delegate
+* `rewards` — total sum of rewards made by delegate. integer amount of 1/10^8 ADM tokens (1 ADM = 100000000)
 * `forged` — total sum of forged ADM
 
 ### Endpoint Format
@@ -613,6 +573,47 @@ GET https://endless.adamant.im/api/delegates/getNextForgers
     "delegates": ["677c6db63548c99674fed0571da522a6a9569d0c1da9669734a3625645519641", "150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6", "134a5de88c7da1ec71e75b5250d24168c6c6e3965ff16bd71497bd015d40ea6a", "15855ee1244a12560af0159ccd3ee1461b13819030724fe80566466f3ea5f467", "464f7e220592c144a317345d31db10c51affb144a921f2f24b2525360203f44f", "54428cfd871bb75a37a9f81614039008bc4d0811b38f721a38c37fb535af407b", "6bd642386a561027e52d5339f78d5985539ab069ada280b96d81ed9591581439", "6db519ac5ff7c62f91616bb742228450dd2d570be350b106c9b420f11df0894b", "c0c580c3fb89409f32181fef58935f286f0c1bbf61bd727084ed915b3a4bc95b", "331d76a735ae7a2a671774fae4bf19a095d366a2a51da25020edd4007f99541c"]
 }
 ```
+
+## Get Voters
+
+### Description
+You can get list of delegate's voters with help of endpoint `/api/delegates/voters`. To use it you need to send *GET* request to endpoint with delegate's [`publicKey`](#Get-Account-Public-Key) as a parameter. Success response will contain:
+
+* `username` — null or username of delegate in case it votes 
+* `address` — voter's ADAMANT address
+* `publicKey` — voter's ADAMANT public key
+* `balance` — ADM balance of voter's ADAMANT wallet
+
+### Endpoint Format
+```
+GET /api/delegates/voters?publicKey={publicKey}
+```
+
+### Example
+```
+GET https://endless.adamant.im/api/delegates/voters?publicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58049363,
+    "accounts": [{
+        "username": "leg",
+        "address": "U12609717384103730908",
+        "publicKey": "559418798f67a81b7f893aa8eab1218b9838a6b0bcd2bc8968c6d490ae0d5d77",
+        "balance": "506697"
+    }, {
+        "username": "thunder",
+        "address": "U3247657843720097949",
+        "publicKey": "fc7151dcc08bda712c075fbfc524e10828bbbaad56ac4001cd3f5a9b93b2ea27",
+        "balance": "507872"
+    },
+.....
+}
+```
+
 
 ## Get Vote Data for Account
 
