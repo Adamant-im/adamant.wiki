@@ -1,4 +1,4 @@
-### [ Account](#Account)
+### [Account](#Account)
 
 Endpoints intended to interact with ADAMANT accounts.
 
@@ -8,7 +8,7 @@ Endpoints intended to interact with ADAMANT accounts.
 * [Get Account Public Key](#Get-Account-Public-Key)
 ***
 
-### [ Blocks](#Blocks)
+### [Blocks](#Blocks)
 
 List of endpoints giving information of blocks in ADAMANT blockchain. 
 
@@ -18,7 +18,7 @@ List of endpoints giving information of blocks in ADAMANT blockchain.
 
 ### [Delegates and Voting](#Delegates)
 
-Endopoints useful in working with delegate system of ADAMANT blockchain.
+Endpoints useful in working with delegate system of ADAMANT blockchain.
 
 * [Get Vote Data Of An Account](#Get-Vote-Data-Of-An-Account)
 * [Get Delegates](#Get-Delegates)
@@ -29,7 +29,7 @@ Endopoints useful in working with delegate system of ADAMANT blockchain.
 * [Get Next Forgers](#Get-Next-Forgers)
 ***
 
-### [ Loader](#Loader)
+### [Loader](#Loader)
 
 /////////////////////////////////////////////////////
 
@@ -38,7 +38,7 @@ Endopoints useful in working with delegate system of ADAMANT blockchain.
 * [Get Block Receipt Status](#Get-Block-Receipt-Status)
 ***
 
-### [ Nodes and Blockchain](#Nodes-and-Blockchain)
+### [Nodes and Blockchain](#Nodes-and-Blockchain)
 
 List of endpoints needfull in work with ADAMANT chain in general.
 
@@ -57,7 +57,7 @@ List of endpoints needfull in work with ADAMANT chain in general.
 * [Get Blockchain Fees Schedule](#Get-Blockchain-Fees-Schedule)
 ***
 
-### [ Transactions](#Transactions)
+### [Transactions](#Transactions)
 
 Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 
@@ -297,7 +297,12 @@ GET https://endless.adamant.im/api/blocks/get?id=11114690216332606721
 
 ### Description
 
-If you need to get full list of [blocks](#blocks) of ADAMANT chain you can send request *GET* to endpoint `/api/blocks/` without any detalization. In case of success request you'll receive actual list of first 100 blocks of chain in JSON format.
+Get list of blocks in ADAMANT chain using endpoint `/api/blocks/`. Returns array of [blocks](#description-5) from newest to oldest.
+
+Available parameters:
+* `limit` — how much blocks to get, integer. Default is 100.
+* `offset` — height offset value for results, integer. Default is 0.
+* `generatorPublicKey` — delegate's public key of [ADAMANT address](#Account) who generated the block
 
 ### Endpoint Format
 ```
@@ -306,7 +311,7 @@ GET /api/blocks
 
 ### Example
 ```
-GET http://endless.adamant.im/api/blocks
+GET https://endless.adamant.im/api/blocks?limit=2
 ```
 
 ### Answer example
