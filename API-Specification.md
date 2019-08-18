@@ -71,14 +71,14 @@ Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 * [Get Count of Transactions](#Get-Count-of-Transactions)
 ***
 
-### [ States](#States)
+### [States](#States)
 
 Endpoints intended to work with ADAMANT KVS
 
 * [Get States](#Get-States) 
 ***
 
-### [ Chats](#Chats)
+### [Chats](#Chats)
 
 List of endpoints intended to work with chats and chatrooms in ADAMANT blockchain. 
 
@@ -94,12 +94,13 @@ Endpoints intended to interact with ADAMANT accounts.
 ## Get Account Information from Address
 
 ### Description
-One of the ways to get actual account's information in ADAMANT blockchain. In this way you need to send *GET* request on `/api/accounts` endpoint with `ADAMANT address` as parameter.
-As a response you'll get such data as:
+One of the ways to get actual account's information in ADAMANT blockchain. Send *GET* request to `/api/accounts` endpoint with ADAMANT's `address` as parameter.
+
+Response includes:
 
 * `address` — ADAMANT address starting with `U`, string
-* `unconfirmedBalance` — balance of ADAMANT account, which includes unconfirmed transactions
-* `balance` — actual confirmed balance of ADAMANT account
+* `balance` — actual confirmed balance of ADAMANT account. Integer amount of 1/10^8 ADM tokens (1 ADM = 100000000)
+* `unconfirmedBalance` — balance of ADAMANT account, which includes unconfirmed transactions, integer
 * `publicKey` — 256 bit public key of ADAMANT address in hex format, string
 
 ### Endpoint Format
@@ -109,7 +110,7 @@ GET /api/accounts?address={ADAMANT address}
 
 ### Example
 ```
-GET http://endless.adamant.im/api/accounts?address=U777355171330060015
+GET https://endless.adamant.im/api/accounts?address=U777355171330060015
 ```
 
 ### Answer example
@@ -134,7 +135,9 @@ GET http://endless.adamant.im/api/accounts?address=U777355171330060015
 ## Get Account Information by Public Key
 
 ### Description
-One of the ways to get actual account's information in ADAMANT blockchain. In this way you need to send *GET* request on `/api/accounts` endpoint with `public key` of [ADAMANT account](#Account) as parameter.
+One of the ways to get actual account's information in ADAMANT blockchain. Send *GET* request to `/api/accounts` endpoint with `publicKey` of ADAMANT account as parameter.
+
+Response is in the same format as [Get Account Information from Address](#get-account-information-from-address).
 
 ### Endpoint Format
 ```
@@ -143,7 +146,7 @@ GET /api/accounts?publicKey={publicKey}
 
 ### Example
 ```
-GET http://endless.adamant.im/api/accounts?publicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
+GET https://endless.adamant.im/api/accounts?publicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
 ```
 
 ### Answer example
@@ -164,10 +167,16 @@ GET http://endless.adamant.im/api/accounts?publicKey=a9407418dafb3c8aeee28f3263f
     }
 }
 ```
+
 ## Get Account Balance
 
 ### Description
-If you need to know only such specific information about ADAMANT account as balances, you can request endpoint `/api/accounts/getBalances` with known `ADAMANT address` by using method *GET*. In this way you'll get `balance` and `unconfirmedBalance` of account.
+Request endpoint `/api/accounts/getBalances` with known ADAMANT's `address` to get `balance` and `unconfirmedBalance` of account.
+
+Response includes:
+
+* `balance` — actual confirmed balance of ADAMANT account. Integer amount of 1/10^8 ADM tokens (1 ADM = 100000000)
+* `unconfirmedBalance` — balance of ADAMANT account, which includes unconfirmed transactions, integer
 
 ### Endpoint Format
 ```
@@ -176,7 +185,7 @@ GET /api/accounts/getBalance?address={ADAMANT address}
 
 ### Example
 ```
-GET http://endless.adamant.im/api/accounts/getBalance?address=U777355171330060015
+GET https://endless.adamant.im/api/accounts/getBalance?address=U777355171330060015
 ```
 
 ### Answer example
@@ -193,7 +202,11 @@ GET http://endless.adamant.im/api/accounts/getBalance?address=U77735517133006001
 
 ### Description
 
-If you need in `publicKey` of ADAMANT account you can get it from endpoint `/api/accounts/getPublicKey` with ponting `ADAMANT address` as parameter by using method GET.
+If you need `publicKey` of ADAMANT account, get it from endpoint `/api/accounts/getPublicKey` with known ADAMANT's `address` as parameter.
+
+Response includes:
+
+* `publicKey` — 256 bit public key of ADAMANT address in hex format, string
 
 ### Endpoint Format
 ```
@@ -202,7 +215,7 @@ GET /api/accounts/getPublicKey?address={ADAMANT address}
 
 ### Example
 ```
-GET http://endless.adamant.im/api/accounts/getPublicKey?address=U777355171330060015
+GET https://endless.adamant.im/api/accounts/getPublicKey?address=U777355171330060015
 ```
 
 ### Answer example
@@ -226,7 +239,7 @@ GET /api/accounts/delegates?address={ADAMANT address}
 
 ### Example
 ```
-GET http://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
+GET https://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
 ```
 
 ### Answer example
