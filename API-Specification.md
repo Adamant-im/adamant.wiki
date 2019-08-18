@@ -23,7 +23,7 @@ Endpoints useful in working with delegate system of ADAMANT blockchain.
 * [Get Delegates](#Get-Delegates)
 * [Search for Delegate](#Search-for-Delegates)
 * [Get Delegates Count](#Get-Delegates-Count)
-* [Get Forged Amount by Account](#Get-Forged-Amount-by-Account)
+* [Get Delegate Stats](#Get-Delegate-Stats)
 * [Get Next Forgers](#Get-Next-Forgers)
 * [Get Voters](#Get-Voters)
 * [Get Vote Data for Account](#Get-Vote-Data-for-Account)
@@ -517,9 +517,11 @@ GET https://endless.adamant.im/api/delegates/count
 ### Description
 Forging activity of delegate can be retrieved using endpoint `/api/delegates/forging/getForgedByAccount` with parameter `generatorPublicKey` representing delegate's [`publicKey`](#Get-Account-Public-Key). In case of success you'll get information:
 
-* `fees` — 
-* `rewards` — total sum of rewards made by delegate. integer amount of 1/10^8 ADM tokens (1 ADM = 100000000)
-* `forged` — total sum of forged ADM
+* `fees` — total sum of fees forged by delegate
+* `rewards` — total sum of rewards made by delegate
+* `forged` — total sum of forged tokens
+
+All values are of integer amount of 1/10^8 ADM tokens (1 ADM = 100000000).
 
 ### Endpoint Format
 ```
@@ -545,12 +547,15 @@ GET https://endless.adamant.im/api/delegates/forging/getForgedByAccount?generato
 ## Get Next Forgers
 
 ### Description
-/////////////////////////
+Endpoint `/api/delegates/getNextForgers` returns list of next forgers:
 
-* `currentBlock` — 
+* `currentBlock` — current blockchain height
 * `currentBlockSlot` — 
 * `currentSlot` — 
-* `delegates` — 
+* `delegates` — array of next forgers' public keys
+
+Available parameters:
+* `limit` — count to retrieve, integer
 
 ### Endpoint Format
 ```
@@ -577,12 +582,12 @@ GET https://endless.adamant.im/api/delegates/getNextForgers
 ## Get Voters
 
 ### Description
-You can get list of delegate's voters with help of endpoint `/api/delegates/voters`. To use it you need to send *GET* request to endpoint with delegate's [`publicKey`](#Get-Account-Public-Key) as a parameter. Success response will contain:
+Get list of delegate's voters using endpoint `/api/delegates/voters` with parameter `publicKey` representing delegate's [`publicKey`](#Get-Account-Public-Key). Success response will contain:
 
-* `username` — null or username of delegate in case it votes 
 * `address` — voter's ADAMANT address
 * `publicKey` — voter's ADAMANT public key
-* `balance` — ADM balance of voter's ADAMANT wallet
+* `username` — voter's delegate username. `null` if `address` is not a delegate.
+* `balance` — ADM balance of voter's ADAMANT wallet. Integer amount of 1/10^8 ADM tokens (1 ADM = 100000000).
 
 ### Endpoint Format
 ```
@@ -614,11 +619,11 @@ GET https://endless.adamant.im/api/delegates/voters?publicKey=a9407418dafb3c8aee
 }
 ```
 
-
 ## Get Vote Data for Account
 
 ### Description
-To get voting activity of ADAMANT account in delegate system you can use such endpoint as `/api/accounts/delegates`. In this case you need to send *GET* request with trasfer as a parameter the `ADAMANT address`. In response you'll get a list of [delegates](#Get-Delegates) for whom ADAMANT account votes for.
+To get current votes of specific ADAMANT account use `/api/accounts/delegates` endpoint with ADAMANT `address` parameter. 
+Returns a list of [delegates](#Get-Delegates) account votes for.
 
 ### Endpoint Format
 ```
