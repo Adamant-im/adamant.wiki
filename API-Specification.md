@@ -373,16 +373,16 @@ Available parameters:
 
 Each delegate is presented by:
 * `username` — unique delegate's nickname, string  
+* `rank` — current position in list of delegates
+* `rate` — current position in list of delegates
+* `approval` — share of votes of all votes at system 
 * `address` — delegate's [ADAMANT address](#Account)
-* `publicKey` — public key of delegate's [ADAMANT addresses](#Account)
-* `vote` — 
-* `votesWeight` — vote weight by number of votes ([Read more](https://medium.com/adamant-im/dpos-explained-simply-15a407ec7ebe) info about delegate system)
+* `publicKey` — public key of delegate's [ADAMANT account](#Account)
+* `vote` — vote weight (obsolete, not used)
+* `votesWeight` — vote weight (Fair Delegate System)
 * `producedblocks` — count of produced blocks
 * `missedblocks` — count of missed blocks
-* `rate` — current position at list of delegates
-* `rank` — current position at list of delegates
-* `approval` — share of votes of all votes at system 
-* `productivity` — productivity of delegate 
+* `productivity` — productivity/uptime of delegate. Will be 0 if delegate is not active now.
  
 ### Endpoint Format
 ```
@@ -391,39 +391,42 @@ GET /api/delegates
 
 ### Example
 ```
-GET http://endless.adamant.im/api/delegates 
+GET https://endless.adamant.im/api/delegates?offset=101&limit=2
 ```
 
 ### Answer example
 ```
 {
     "success": true,
-    "nodeTimestamp": 58048205,
-    "delegates": [{
-        "username": "windows",
-        "address": "U1467838112172792705",
-        "publicKey": "cc1ca549413b942029c4742a6e6ed69767c325f8d989f7e4b71ad82a164c2ada",
-        "vote": "244391227927171",
-        "votesWeight": "96003076762460",
-        "producedblocks": 41627,
-        "missedblocks": 459,
-        "rate": 1,
-        "rank": 1,
-        "approval": 0.94,
-        "productivity": 98.91
-    }, {
-        "username": "safe",
-        "address": "U11788972648641670458",
-        "publicKey": "7f4697859d3ff3a0196d1092b525a6565f427361406182d6a1f7500f16371a60",
-        "vote": "120080526776018",
-        "votesWeight": "78389592984272",
-        "producedblocks": 53516,
-        "missedblocks": 40,
-        "rate": 2,
-        "rank": 2,
-        "approval": 0.77,
-        "productivity": 99.93
-    },....],
+    "nodeTimestamp": 61762271,
+    "delegates": [
+        {
+            "username": "donald_trump",
+            "address": "U13367877040303579440",
+            "publicKey": "8d844340f42ab68a95c385620b9cda64537297cb78fc899d051058e3b7fdacc1",
+            "vote": "37577883802740",
+            "votesWeight": "37496691795141",
+            "producedblocks": 35722,
+            "missedblocks": 73,
+            "rate": 102,
+            "rank": 102,
+            "approval": 0.37,
+            "productivity": 0
+        },
+        {
+            "username": "bcboilermaker",
+            "address": "U8782236344013228528",
+            "publicKey": "f3fddc1ed168dff7d658bc93a13e8954b310367718d7c55d0635ffeb5e7b8636",
+            "vote": "110714610315343",
+            "votesWeight": "36198972216285",
+            "producedblocks": 53828,
+            "missedblocks": 741,
+            "rate": 103,
+            "rank": 103,
+            "approval": 0.35,
+            "productivity": 0
+        }
+    ],
     "totalCount": 254
 }
 ```
@@ -431,10 +434,14 @@ GET http://endless.adamant.im/api/delegates
 ## Search for Delegates	
 
 ### Description
-Alongside with traditional work with delegate's account as an [ADAMANT account](#Account) you can make a search for ADAMANT's delegate by parameter `username` (full or part). To use this opportunity you need to send *GET* request to endpoint `api/delegates/search` and set as a parameter `q` searching string. As a result you'll get list of delegates in [standart form](#Get-Delegates) plus fields:
+Search delegates by `username` (or part of) using endpoint `api/delegates/search` with parameter `q` for nickname. 
 
-* `voters_cnt` — count of ADAMANT accounts whom votes for delegate
-* `register_timestamp` — 
+Result includes [list of delegates](#Get-Delegates) with additional fields:
+
+* `voters_cnt` — count of accounts who vote for delegate
+* `register_timestamp` — epoch timestamp of when delegate registered
+
+Value `totalCount` is not returned.
 
 ### Endpoint Format
 ```
@@ -484,7 +491,7 @@ GET https://endless.adamant.im/api/delegates/search?q=ly
 ## Get Delegates Count
 
 ### Description
-You can get total count of delegates of ADAMANT's delegate system by sending *GET* request to endpoint `/api/delegates/count`. The success response will contain total count of registered delegates.
+Get total count of delegates in ADAMANT's delegate system with endpoint `/api/delegates/count`. The success response will contain `count` of registered delegates.
 
 ### Endpoint Format
 ```
