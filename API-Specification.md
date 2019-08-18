@@ -6,21 +6,21 @@ Endpoints intended to interact with ADAMANT accounts.
 * [Get Account Information by Public Key](#Get-Account-Information-by-Public-Key)
 * [Get Account Balance](#Get-Account-Balance)
 * [Get Account Public Key](#Get-Account-Public-Key)
-* [Get Vote Data Of An Account](#Get-Vote-Data-Of-An-Account)
 ***
 
 ### [ Blocks](#Blocks)
 
-List of endpoints giving information of blocks in ADAMANT chain. 
+List of endpoints giving information of blocks in ADAMANT blockchain. 
 
-* [Get Blocks](#Get-Blocks)
 * [Get Block by Id](#Get-Block-by-Id)
+* [Get Blocks](#Get-Blocks)
 ***
 
-### [ Delegates](#Delegates)
+### [Delegates and Voting](#Delegates)
 
 Endopoints useful in working with delegate system of ADAMANT blockchain.
 
+* [Get Vote Data Of An Account](#Get-Vote-Data-Of-An-Account)
 * [Get Delegates](#Get-Delegates)
 * [Search for Delegate](#Search-for-Delegates)
 * [Get Delegates Count](#Get-Delegates-Count)
@@ -227,55 +227,22 @@ GET https://endless.adamant.im/api/accounts/getPublicKey?address=U77735517133006
 }
 ```
 
-## Get Vote Data Of An Account
-
-### Description
-To get voting activity of ADAMANT account in delegate system you can use such endpoint as `/api/accounts/delegates`. In this case you need to send *GET* request with trasfer as a parameter the `ADAMANT address`. In response you'll get a list of [delegates](#Get-Delegates) for whom ADAMANT account votes for.
-
-### Endpoint Format
-```
-GET /api/accounts/delegates?address={ADAMANT address}
-```
-
-### Example
-```
-GET https://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
-```
-
-### Answer example
-```
-{
-    "success": true,
-    "nodeTimestamp": 58044952,
-    "delegates": [{
-        "username": "million",
-        "address": "U777355171330060015",
-        "publicKey": "a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34",
-        "vote": "164286404703970",
-        "votesWeight": "37611676759702",
-        "producedblocks": 100493,
-        "missedblocks": 297,
-        "rate": 85,
-        "rank": 85,
-        "approval": 0.37,
-        "productivity": 99.71
-    }]
-}
-```
 
 ***
 # Blocks
 
-List of endpoints giving information of blocks in ADAMANT chain. 
+List of endpoints giving information of blocks in ADAMANT blockchain. 
 
 ## Get Block by Id
 
 ### Description
-In case you need to know full information about special block of ADAMANT chain you may refer to endpoint `/api/blocks/` by using method *GET*. In this way you have to set `block's id` as parameter of request. In the event of success response you'll get such information of block as:
+Get full information about special block of ADAMANT chain using endpoint `/api/blocks/`. Pass block's `id` as a parameter.
+
+Block info includes:
 
 * `id` —  reversed first 8 bytes of SHA256 hash of signed block header
 * `version` — 
-* `timestamp` — 32 bit integer epoch timestamp (in seconds starting from Sep 02 2017 17:00:00 GMT+0000). Epoch of adding block in chain 
+* `timestamp` — block's 32 bit integer epoch timestamp (in seconds starting from Sep 02 2017 17:00:00 GMT+0000)
 * `height` — block's position in ADAMANT blockchain
 * `previousBlock` — id of previous block in ADAMANT blockchain relative to current
 * `numberOfTransactions` — 
@@ -297,31 +264,31 @@ GET /api/blocks/get?id={block's id}
 
 ### Example
 ```
-GET http://endless.adamant.im/api/blocks/get?id=17949007041508534651
+GET https://endless.adamant.im/api/blocks/get?id=11114690216332606721
 ```
 
 ### Answer example
 ```
 {
     "success": true,
-    "nodeTimestamp": 58046660,
+    "nodeTimestamp": 61747603,
     "block": {
-        "id": "17949007041508534651",
+        "id": "11114690216332606721",
         "version": 0,
-        "timestamp": 57207140,
-        "height": 9978144,
-        "previousBlock": "14447531306664390379",
-        "numberOfTransactions": 0,
-        "totalAmount": 0,
-        "totalFee": 0,
+        "timestamp": 61741820,
+        "height": 10873829,
+        "previousBlock": "11483763337863654141",
+        "numberOfTransactions": 1,
+        "totalAmount": 10000000,
+        "totalFee": 50000000,
         "reward": 45000000,
-        "payloadLength": 0,
-        "payloadHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "generatorPublicKey": "464f7e220592c144a317345d31db10c51affb144a921f2f24b2525360203f44f",
-        "generatorId": "U13474064063586865273",
-        "blockSignature": "b6be713a5e619204c68d7a1ae69219d0f81a025c866fb5e0e6a2b3d4cab54bfc3397204ff628f0d5a03e278533f16bf9eda90fe6d49d6d229cfadad693185d06",
-        "confirmations": 167038,
-        "totalForged": "45000000"
+        "payloadLength": 117,
+        "payloadHash": "f7c0fa338a3a848119cad999d8035ab3fcb3d274a4555e141ebeb86205e41345",
+        "generatorPublicKey": "134a5de88c7da1ec71e75b5250d24168c6c6e3965ff16bd71497bd015d40ea6a",
+        "generatorId": "U3238410389688281135",
+        "blockSignature": "18607b15417a6b0a56b4c74cacd713ad7a10df16ec3ab45a697fa72b6f811f9213d895b7e0fbca71cf74323d60148d0991668e5368386408f4d841496ed2280d",
+        "confirmations": 1093,
+        "totalForged": "95000000"
     }
 }
 ```
@@ -389,6 +356,42 @@ GET http://endless.adamant.im/api/blocks
 # Delegates
 
 Endopoints useful in working with delegate system of ADAMANT blockchain.
+
+## Get Vote Data Of An Account
+
+### Description
+To get voting activity of ADAMANT account in delegate system you can use such endpoint as `/api/accounts/delegates`. In this case you need to send *GET* request with trasfer as a parameter the `ADAMANT address`. In response you'll get a list of [delegates](#Get-Delegates) for whom ADAMANT account votes for.
+
+### Endpoint Format
+```
+GET /api/accounts/delegates?address={ADAMANT address}
+```
+
+### Example
+```
+GET https://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58044952,
+    "delegates": [{
+        "username": "million",
+        "address": "U777355171330060015",
+        "publicKey": "a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34",
+        "vote": "164286404703970",
+        "votesWeight": "37611676759702",
+        "producedblocks": 100493,
+        "missedblocks": 297,
+        "rate": 85,
+        "rank": 85,
+        "approval": 0.37,
+        "productivity": 99.71
+    }]
+}
+```
 
 ## Get Delegates	
 
