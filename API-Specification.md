@@ -362,16 +362,18 @@ GET https://endless.adamant.im/api/blocks?limit=3
 
 Endpoints useful in working with delegate system of ADAMANT blockchain — [Fair dPoS](https://medium.com/adamant-im/fair-delegate-system-in-dpos-568e5c3c86c8).
 
-
-
-## Get Delegates	
+## Get Delegates
 
 ### Description
-You can get list of [ADAMANT addresses](#Account) registered at ADAMANT's delegate system as delegate by sending *GET* request to endpoint `/api/blocks/` without any detalization. In case of success you'll get a list of 101 first delegates in JSON-formated and total count of delegates at final.
+Endpoint `/api/delegates` retrieves list of registered ADAMANT delegates with `totalCount` value.
 
-Each block of delegate presented by:
+Available parameters:
+* `limit` — how much delegates to retrieve, integer. Default is 101 (active delegates).
+* `offset` — offset value for results, integer. Default is 0.
+
+Each delegate is presented by:
 * `username` — unique delegate's nickname, string  
-* `address` — [ADAMANT addresses](#Account) registered at ADAMANT's delegate system as delegate
+* `address` — delegate's [ADAMANT address](#Account)
 * `publicKey` — public key of delegate's [ADAMANT addresses](#Account)
 * `vote` — 
 * `votesWeight` — vote weight by number of votes ([Read more](https://medium.com/adamant-im/dpos-explained-simply-15a407ec7ebe) info about delegate system)
