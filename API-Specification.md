@@ -40,7 +40,7 @@ Endpoints useful in working with delegate system of ADAMANT blockchain.
 
 ### [Nodes and Blockchain](#Nodes-and-Blockchain)
 
-List of endpoints needfull in work with ADAMANT chain in general.
+List of endpoints useful in work with ADAMANT chain in general.
 
 * [Get Nodes List](#Get-Nodes-List)
 * [Get Node Version](#Get-Node-Version)
@@ -742,21 +742,28 @@ GET http://endless.adamant.im/api/loader/status/ping
 
 List of endpoints useful in work with ADAMANT blockchain in general.
 
-## Get Nodes List
+## Get Peers List
 
 ### Description
-If you need to get list of all nodes connected to ADAMANT blockchain you can take it with help of *GET* request to endpoint `/api/peers`. As a result you'll have such information about each available node as:
+Get list of connected peer nodes using endpoint `/api/peers`. 
 
-* `ip` — ip address of remote machine were node running
-* `port` — 
-* `state` — 
-* `os` — operation system of remote machine were node running
-* `version` — actual version of node configuration 
-* `broadhash` — 
-* `height` — 
-* `clock` — 
-* `updated` — 
-* `nonce` — 
+Node's information includes:
+
+* `ip` — IPv4 address of node
+* `port` — port number of ADAMANT node. 36666 for mainnet or 36667 for testnet.
+* `state` — state of the peer. Available values: Connected (2), Disconnected, Banned
+* `os` — node's operation system
+* `version` — ADAMANT node software version
+* `broadhash` — broadhash on the peer node. Broadhash is established as an aggregated rolling hash of the past five blocks present in the database.
+* `height` — current node's blockchain height
+* `updated` — unix timestamp based in ms, when peer updated
+* `nonce` — unique Identifier for the peer. Random string.
+
+Available parameters:
+* `limit` — how much nodes to retrieve, integer
+* `offset` — offset value for results, integer
+* you can use `os`, `ip` and other parameters for filtering results
+
 
 ### Endpoint Format
 ```
@@ -765,7 +772,7 @@ GET /api/peers
 
 ### Example
 ```
-GET http://endless.adamant.im/api/peers
+GET https://endless.adamant.im/api/peers
 ```
 
 ### Answer example
@@ -803,11 +810,7 @@ GET http://endless.adamant.im/api/peers
 ## Get Node Version
 
 ### Description
-You can get actual version of node configuration by using *GET* request to endpoint `/api/peers/version`. As a success response you'll get information:
-
-* `version` — actual version of node configuration 
-* `build` — 
-* `commit` — 
+Endpoint `/api/peers/version` returns node's software information: `version`, `build` and `commit`.
 
 ### Endpoint Format
 ```
@@ -816,7 +819,7 @@ GET /api/peers/version
 
 ### Example
 ```
-GET http://endless.adamant.im/api/peers/version
+GET https://endless.adamant.im/api/peers/version
 ```
 
 ### Answer example
@@ -833,7 +836,7 @@ GET http://endless.adamant.im/api/peers/version
 ## Get Blockchain Broadhash
 
 ### Description
-///////////////
+Endpoint `/api/blocks/getBroadhash` returns `broadhash` on the node. Broadhash is established as an aggregated rolling hash of the past five blocks present in the database.
 
 ### Endpoint Format
 ```
@@ -842,7 +845,7 @@ GET /api/blocks/getBroadhash
 
 ### Example
 ```
-GET http://endless.adamant.im/api/blocks/getBroadhash
+GET https://endless.adamant.im/api/blocks/getBroadhash
 ```
 
 ### Answer example
@@ -857,7 +860,7 @@ GET http://endless.adamant.im/api/blocks/getBroadhash
 ## Get Blockchain Epoch
 
 ### Description
-/////////////////
+Endpoint `/api/blocks/getEpoch` returns time when blockchain epoch starts. Value `2017-09-02T17:00:00.000Z` is for ADAMANT mainnet.
 
 ### Endpoint Format
 ```
@@ -866,7 +869,7 @@ GET /api/blocks/getEpoch
 
 ### Example
 ```
-GET http://endless.adamant.im/api/blocks/getEpoch
+GET https://endless.adamant.im/api/blocks/getEpoch
 ```
 
 ### Answer example
@@ -881,7 +884,7 @@ GET http://endless.adamant.im/api/blocks/getEpoch
 ## Get Blockchain Height	
 
 ### Description
-To get position of last generated block in ADAMANT blockchain you get send *GET* request to endpoint `/api/blocks/getHeight` with any detalisation.
+Endpoint `/api/blocks/getHeight` returns current node's blockchain height.
 
 ### Endpoint Format
 ```
@@ -890,7 +893,7 @@ GET /api/blocks/getHeight
 
 ### Example
 ```
-GET http://endless.adamant.im/api/blocks/getHeight
+GET https://endless.adamant.im/api/blocks/getHeight
 ```
 
 ### Answer example
@@ -905,7 +908,7 @@ GET http://endless.adamant.im/api/blocks/getHeight
 ## Get Blockchain Fee
 
 ### Description
-//////////////////////////////
+Endpoint `/api/blocks/getFee` returns fee value for [`type 0` (direct transfer)](https://github.com/Adamant-im/adamant/wiki/Transactions-Types) transactions.
 
 ### Endpoint Format
 ```
@@ -914,7 +917,7 @@ GET /api/blocks/getFee
 
 ### Example
 ```
-GET http://endless.adamant.im/api/blocks/getFee
+GET https://endless.adamant.im/api/blocks/getFee
 ```
 
 ### Answer example
