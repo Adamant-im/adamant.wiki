@@ -20,13 +20,13 @@ List of endpoints giving information of blocks in ADAMANT blockchain.
 
 Endpoints useful in working with delegate system of ADAMANT blockchain.
 
-* [Get Vote Data Of An Account](#Get-Vote-Data-Of-An-Account)
 * [Get Delegates](#Get-Delegates)
 * [Search for Delegate](#Search-for-Delegates)
 * [Get Delegates Count](#Get-Delegates-Count)
 * [Get Voters](#Get-Voters)
 * [Get Forged Amount by Account](#Get-Forged-Amount-by-Account)
 * [Get Next Forgers](#Get-Next-Forgers)
+* [Get Vote Data for Account](#Get-Vote-Data-for-Account)
 ***
 
 ### [Loader](#Loader)
@@ -311,7 +311,7 @@ GET /api/blocks
 
 ### Example
 ```
-GET https://endless.adamant.im/api/blocks?limit=2
+GET https://endless.adamant.im/api/blocks?limit=3
 ```
 
 ### Answer example
@@ -360,43 +360,9 @@ GET https://endless.adamant.im/api/blocks?limit=2
 ***
 # Delegates
 
-Endopoints useful in working with delegate system of ADAMANT blockchain.
+Endpoints useful in working with delegate system of ADAMANT blockchain — [Fair dPoS](https://medium.com/adamant-im/fair-delegate-system-in-dpos-568e5c3c86c8).
 
-## Get Vote Data Of An Account
 
-### Description
-To get voting activity of ADAMANT account in delegate system you can use such endpoint as `/api/accounts/delegates`. In this case you need to send *GET* request with trasfer as a parameter the `ADAMANT address`. In response you'll get a list of [delegates](#Get-Delegates) for whom ADAMANT account votes for.
-
-### Endpoint Format
-```
-GET /api/accounts/delegates?address={ADAMANT address}
-```
-
-### Example
-```
-GET https://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
-```
-
-### Answer example
-```
-{
-    "success": true,
-    "nodeTimestamp": 58044952,
-    "delegates": [{
-        "username": "million",
-        "address": "U777355171330060015",
-        "publicKey": "a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34",
-        "vote": "164286404703970",
-        "votesWeight": "37611676759702",
-        "producedblocks": 100493,
-        "missedblocks": 297,
-        "rate": 85,
-        "rank": 85,
-        "approval": 0.37,
-        "productivity": 99.71
-    }]
-}
-```
 
 ## Get Delegates	
 
@@ -475,7 +441,7 @@ GET /api/delegates/search?q={searchCriteria}
 
 ### Example
 ```
-GET http://endless.adamant.im/api/delegates/search?q=ly
+GET https://endless.adamant.im/api/delegates/search?q=ly
 ```
 
 ### Answer example
@@ -525,7 +491,7 @@ GET /api/delegates/count
 
 ### Example
 ```
-GET http://endless.adamant.im/api/delegates/count
+GET https://endless.adamant.im/api/delegates/count
 ```
 
 ### Answer example
@@ -554,7 +520,7 @@ GET /api/delegates/voters?publicKey={publicKey}
 
 ### Example
 ```
-GET http://endless.adamant.im/api/delegates/voters?publicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
+GET https://endless.adamant.im/api/delegates/voters?publicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
 ```
 
 ### Answer example
@@ -593,7 +559,7 @@ GET /api/delegates/forging/getForgedByAccount?generatorPublicKey={generatorPubli
 
 ### Example
 ```
-GET http://endless.adamant.im/api/delegates/forging/getForgedByAccount?generatorPublicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
+GET https://endless.adamant.im/api/delegates/forging/getForgedByAccount?generatorPublicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
 ```
 
 ### Answer example
@@ -624,7 +590,7 @@ GET /api/delegates/getNextForgers
 
 ### Example
 ```
-GET http://endless.adamant.im/api/delegates/getNextForgers
+GET https://endless.adamant.im/api/delegates/getNextForgers
 ```
 
 ### Answer example
@@ -636,6 +602,42 @@ GET http://endless.adamant.im/api/delegates/getNextForgers
     "currentBlockSlot": 11610422,
     "currentSlot": 11610423,
     "delegates": ["677c6db63548c99674fed0571da522a6a9569d0c1da9669734a3625645519641", "150d638714f65845b50f1ff58f3da2c2baa3a1dc8bf59a9884c10da5a8e951c6", "134a5de88c7da1ec71e75b5250d24168c6c6e3965ff16bd71497bd015d40ea6a", "15855ee1244a12560af0159ccd3ee1461b13819030724fe80566466f3ea5f467", "464f7e220592c144a317345d31db10c51affb144a921f2f24b2525360203f44f", "54428cfd871bb75a37a9f81614039008bc4d0811b38f721a38c37fb535af407b", "6bd642386a561027e52d5339f78d5985539ab069ada280b96d81ed9591581439", "6db519ac5ff7c62f91616bb742228450dd2d570be350b106c9b420f11df0894b", "c0c580c3fb89409f32181fef58935f286f0c1bbf61bd727084ed915b3a4bc95b", "331d76a735ae7a2a671774fae4bf19a095d366a2a51da25020edd4007f99541c"]
+}
+```
+
+## Get Vote Data for Account
+
+### Description
+To get voting activity of ADAMANT account in delegate system you can use such endpoint as `/api/accounts/delegates`. In this case you need to send *GET* request with trasfer as a parameter the `ADAMANT address`. In response you'll get a list of [delegates](#Get-Delegates) for whom ADAMANT account votes for.
+
+### Endpoint Format
+```
+GET /api/accounts/delegates?address={ADAMANT address}
+```
+
+### Example
+```
+GET https://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58044952,
+    "delegates": [{
+        "username": "million",
+        "address": "U777355171330060015",
+        "publicKey": "a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34",
+        "vote": "164286404703970",
+        "votesWeight": "37611676759702",
+        "producedblocks": 100493,
+        "missedblocks": 297,
+        "rate": 85,
+        "rank": 85,
+        "approval": 0.37,
+        "productivity": 99.71
+    }]
 }
 ```
 
