@@ -240,22 +240,22 @@ Get full information about special block of ADAMANT chain using endpoint `/api/b
 
 Block info includes:
 
-* `id` —  reversed first 8 bytes of SHA256 hash of signed block header
+* `id` —  block's id: reversed first 8 bytes of SHA256 hash of signed block header
 * `version` — 
 * `timestamp` — block's 32 bit integer epoch timestamp (in seconds starting from Sep 02 2017 17:00:00 GMT+0000)
-* `height` — block's position in ADAMANT blockchain
-* `previousBlock` — id of previous block in ADAMANT blockchain relative to current
-* `numberOfTransactions` — 
-* `totalAmount` — 
-* `totalFee` — 
-* `reward` — reward for forging of block
+* `height` — block's height position in ADAMANT blockchain
+* `previousBlock` — `id` of previous block in ADAMANT blockchain relative to current
+* `numberOfTransactions` — number of transactions of all types, included in block
+* `totalAmount` — integer amount of 1/10^8 ADM tokens (1 ADM = 100000000), transferred within all of transactions in block
+* `totalFee` — integer amount of 1/10^8 ADM tokens (1 ADM = 100000000), payed (by account holders of all of transactions in block) to delegates to forge this block
+* `reward` — integer amount of 1/10^8 ADM tokens (1 ADM = 100000000), created by delegates to forge this block
+* `totalForged` — sum of `totalFee` and `reward`
 * `payloadLength` — 
 * `payloadHash` — 
-* `generatorPublicKey` — public key of [ADAMANT address](#Account) whom generated the block
-* `generatorId` — [ADAMANT address](#Account) whom generated the block
+* `generatorPublicKey` — delegate's public key of [ADAMANT address](#Account) who generated the block
+* `generatorId` — delegate's [ADAMANT address](#Account) who generated the block
 * `blockSignature` — 
-* `confirmations` — count of confirmations
-* `totalForged` — 
+* `confirmations` — count of network confirmations — how much blocks generated after this block on current node's height
 
 ### Endpoint Format
 ```
