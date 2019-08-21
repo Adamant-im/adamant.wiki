@@ -4,7 +4,7 @@ Though you can connect any ADAMANT node with API enabled, it is recommended to [
 
 * Support decentralization. More nodes—stronger network
 * Robust performance. With your own node requests will be processed faster.
-* High reliability. You can control API availability by yourself. If you are building service with 100% uptime rate, run 3 or more ADAMANT nodes and implement Health check in your application
+* High reliability. You can control API availability by yourself. If you are building service with ~100% uptime rate, run 3 or more ADAMANT nodes and implement Health check in your application, like [JS API](https://github.com/Adamant-im/adamant-api-jsclient/blob/master/helpers/healthCheck.js) does.
 
-ADAMANT has only secure API, and you cannot transfer passphrase to node to make any action with the wallet. Instead, ADAMANT node requires signed transaction to make any action.
+ADAMANT has only secure API, and you cannot transfer passphrase to node to make any action with the wallet. Instead, ADAMANT node requires signed transaction to make any action. That is why no matter if you connect to locally installed node or remote one.
 
