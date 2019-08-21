@@ -29,20 +29,14 @@ Endpoints useful in working with delegate system of ADAMANT blockchain.
 * [Get Vote Data for Account](#Get-Vote-Data-for-Account)
 ***
 
-### [Loader](#Loader)
-
-/////////////////////////////////////////////////////
-
-* [Get Loading Status](#Get-Loading-Status)
-* [Get Synchronization Status](#Get-Synchronization-Status)
-* [Get Block Receipt Status](#Get-Block-Receipt-Status)
-***
-
 ### [Nodes and Blockchain](#Nodes-and-Blockchain)
 
 List of endpoints useful in work with ADAMANT chain in general.
 
 * [Get Peers List](#Get-Peers-List)
+* [Get Loading Status](#Get-Loading-Status)
+* [Get Synchronization Status](#Get-Synchronization-Status)
+* [Get Ping Status](#Get-Ping-Status)
 * [Get Node Version](#Get-Node-Version)
 * [Get Blockchain Broadhash](#Get-Blockchain-Broadhash) 
 * [Get Blockchain Epoch](#Get-Blockchain-Epoch) 
@@ -658,87 +652,6 @@ GET https://endless.adamant.im/api/accounts/delegates?address=U77735517133006001
 ```
 
 ***
-# Loader
-
-/////////////////////////////////////////////////////
-
-## Get Loading Status
-
-### Description
-To get loading status
-
-### Endpoint Format
-```
-GET /api/loader/status
-```
-
-### Example
-```
-GET http://endless.adamant.im/api/loader/status
-```
-
-### Answer example
-```
-{
-    "success": true,
-    "nodeTimestamp": 58052355,
-    "loaded": true,
-    "now": 10144343,
-    "blocksCount": 0
-}
-```
-
-## Get Synchronization Status
-
-### Description
-To get synchronization status
-
-### Endpoint Format
-```
-GET /api/loader/status/sync
-```
-
-### Example
-```
-GET http://endless.adamant.im/api/loader/status/sync
-```
-
-### Answer example
-```
-{
-    "success": true,
-    "nodeTimestamp": 58052432,
-    "syncing": false,
-    "blocks": 0,
-    "height": 10146332,
-    "broadhash": "09f2f5614cf7209979dc1df2dd92d16aade904dae6c9b68bccaeb234647b3c18",
-    "consensus": 94.32
-}
-```
-
-## Get Block Receipt Status
-
-### Description
-Ping
-
-### Endpoint Format
-```
-GET /api/loader/status/ping
-```
-
-### Example
-```
-GET http://endless.adamant.im/api/loader/status/ping
-```
-
-### Answer example
-```
-{
-    "success": true
-}
-```
-
-***
 # Nodes and Blockchain
 
 List of endpoints useful in work with ADAMANT blockchain in general.
@@ -764,7 +677,6 @@ Available parameters:
 * `limit` — how much nodes to retrieve, integer
 * `offset` — offset value for results, integer
 * you can use `os`, `ip` and other parameters for filtering results
-
 
 ### Endpoint Format
 ```
@@ -805,6 +717,88 @@ GET https://endless.adamant.im/api/peers
         "nonce": "YngSDjA5MeUNk2iZ"
     },
 ...]
+}
+```
+
+## Get Loading Status
+
+### Description
+Endpoint `/api/loader/status` returns information on node's loading process.
+
+### Endpoint Format
+```
+GET /api/loader/status
+```
+
+### Example
+```
+GET https://endless.adamant.im/api/loader/status
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58052355,
+    "loaded": true,
+    "now": 10144343,
+    "blocksCount": 0
+}
+```
+
+## Get Synchronization Status
+
+### Description
+Endpoint `/api/loader/status/sync` returns information on node's sync process with other peers:
+
+* `syncing` — if node is still in sync process
+* `blocks` — 
+* `height` — current node's blockchain height
+* `broadhash` — broadhash on the peer node. Broadhash is established as an aggregated rolling hash of the past five blocks present in the database.
+* `consensus`— consensus percentage with other nodes
+
+### Endpoint Format
+```
+GET /api/loader/status/sync
+```
+
+### Example
+```
+GET https://endless.adamant.im/api/loader/status/sync
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58052432,
+    "syncing": false,
+    "blocks": 0,
+    "height": 10146332,
+    "broadhash": "09f2f5614cf7209979dc1df2dd92d16aade904dae6c9b68bccaeb234647b3c18",
+    "consensus": 94.32
+}
+```
+
+## Get Ping Status
+
+### Description
+Ping `/api/loader/status/ping` to check if node is alive.
+
+### Endpoint Format
+```
+GET /api/loader/status/ping
+```
+
+### Example
+```
+GET https://endless.adamant.im/api/loader/status/ping
+```
+
+### Answer example
+```
+{
+    "success": true
 }
 ```
 
