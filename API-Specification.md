@@ -241,20 +241,21 @@ Get full information about special block of ADAMANT chain using endpoint `/api/b
 Block info includes:
 
 * `id` —  block's id: reversed first 8 bytes of SHA256 hash of signed block header
-* `version` — 
+* `version` — versioning for future upgrades of the ADAMANT protocol
 * `timestamp` — block's 32 bit integer epoch timestamp (in seconds starting from Sep 02 2017 17:00:00 GMT+0000)
-* `height` — block's height position in ADAMANT blockchain
+* `height` — block's height position in ADAMANT blockchain. The height of the networks represents the number of blocks,
+that have been forged on the network since Genesis Block.
 * `previousBlock` — `id` of previous block in ADAMANT blockchain relative to current
 * `numberOfTransactions` — number of transactions of all types, included in block
 * `totalAmount` — integer amount of 1/10^8 ADM tokens (1 ADM = 100000000), transferred within all of transactions in block
 * `totalFee` — integer amount of 1/10^8 ADM tokens (1 ADM = 100000000), payed (by account holders of all of transactions in block) to delegates to forge this block
 * `reward` — integer amount of 1/10^8 ADM tokens (1 ADM = 100000000), created by delegates to forge this block
 * `totalForged` — sum of `totalFee` and `reward`
-* `payloadLength` — 
-* `payloadHash` — 
+* `payloadLength` — bytesize of the payload hash
+* `payloadHash` — hash of the payload of the block. The payload of a block is comprised of the transactions the block contains. For each type of transaction exists a different maximum size for the payload.
 * `generatorPublicKey` — delegate's public key of [ADAMANT address](#Account) who generated the block
 * `generatorId` — delegate's [ADAMANT address](#Account) who generated the block
-* `blockSignature` — 
+* `blockSignature` — derived from a SHA-256 hash of the block header, that is signed by the private key of the delegate who forged the block
 * `confirmations` — count of network confirmations — how much blocks generated after this block on current node's height
 
 ### Endpoint Format
