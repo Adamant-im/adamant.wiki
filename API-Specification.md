@@ -48,13 +48,13 @@ List of endpoints useful in work with ADAMANT chain in general.
 * [Get Blockchain Epoch](#Get-Blockchain-Epoch) 
 * [Get Blockchain Height](#Get-Blockchain-Height)
 * [Get Blockchain Fee](#Get-Blockchain-Fee)
+* [Get Blockchain Fees](#Get-Blockchain-Fees)
 * [Get Blockchain Nethash](#Get-Blockchain-Nethash)
 * [Get Blockchain Milestone](#Get-Blockchain-Milestone)
 * [Get Blockchain Reward](#Get-Blockchain-Reward)
 * [Get Total Supply of ADAMANT Tokens](#Get-Total-Supply-of-ADAMANT-Tokens)
 * [Get ADAMANT Blockchain Network Info](#Get-ADAMANT-Blockchain-Network-Info)
 * [Get Blockchain and Network Status](#Get-Blockchain-and-Network-Status)
-* [Get Blockchain Fees Schedule](#Get-Blockchain-Fees-Schedule)
 ***
 
 ### [Transactions](#Transactions)
@@ -908,7 +908,7 @@ GET https://endless.adamant.im/api/blocks/getHeight
 ## Get Blockchain Fee
 
 ### Description
-Endpoint `/api/blocks/getFee` returns fee value for [`type 0` (direct transfer)](https://github.com/Adamant-im/adamant/wiki/Transactions-Types) transactions.
+Endpoint `/api/blocks/getFee` returns current fee value for [`type 0` (token transfer)](https://github.com/Adamant-im/adamant/wiki/Transactions-Types) transactions. Integer amount of 1/10^8 ADM tokens (1 ADM = 100000000).
 
 ### Endpoint Format
 ```
@@ -926,6 +926,50 @@ GET https://endless.adamant.im/api/blocks/getFee
     "success": true,
     "nodeTimestamp": 58046803,
     "fee": 50000000
+}
+```
+
+## Get Blockchain Fees
+
+### Description
+Endpoint `/api/blocks/getFees` returns current fee values for different [transaction types](https://github.com/Adamant-im/adamant/wiki/Transactions-Types):
+
+* `send` — token transfer, type 0
+* `vote` — voting for delegate, type 3
+* `delegate` — registration of a new delegate, type 2
+* `old_chat_message` — sending a message (not used for now)
+* `chat_message` — sending a message, type 8
+* `state_store` — storing data in KVS, type 9
+* `profile_update` — not used for now
+* `avatar_upload` — not used for now
+
+All values are integer amount of 1/10^8 ADM tokens (1 ADM = 100000000).
+
+### Endpoint Format
+```
+GET /api/blocks/getFees
+```
+
+### Example
+```
+GET http://endless.adamant.im/api/blocks/getFees
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58046908,
+    "fees": {
+        "send": 50000000,
+        "vote": 5000000000,
+        "delegate": 300000000000,
+        "old_chat_message": 500000,
+        "chat_message": 100000,
+        "state_store": 100000,
+        "profile_update": 5000000,
+        "avatar_upload": 10000000
+    }
 }
 ```
 
@@ -1068,7 +1112,7 @@ GET https://endless.adamant.im/api/blocks/getStatus
 ## Get Blockchain and Network Status
 
 ### Description
-Integrative endpoint `/api/blocks/status` returns both ADAMANT blockchain network information and Node information with a single request. Result includes [`network:`](#Get-ADAMANT-Blockchain-Network-Info), [`version:`](#Get-Node-Version) and `wsClient` info.
+Integrative endpoint `/api/blocks/status` returns both ADAMANT blockchain network information and Node information with a single request. Result includes [`network`](#Get-ADAMANT-Blockchain-Network-Info), [`version`](#Get-Node-Version) and `wsClient` info.
 
 `wsClient` describes if node allows socket connections and port to connect.
    
@@ -1109,47 +1153,6 @@ GET https://endless.adamant.im/api/node/status
 }
 ```
 
-## Get Blockchain Fees Schedule	
-
-### Description
-In case you need to know all determined fees in ADAMANT blockchain you may request to endpoint `/api/blocks/getFees` with *GET* method. In success response you'll get:
-
-* `send` — 
-* `vote` — fee for voting for delegate
-* `delegate` — fee for registration ADAMANT account as a delegate at ADAMANT's delegate system
-* `old_chat_message` — 
-* `chat_message` — 
-* `state_store` — 
-* `profile_update` — 
-* `avatar_upload` — 
-
-### Endpoint Format
-```
-GET /api/blocks/getFees
-```
-
-### Example
-```
-GET http://endless.adamant.im/api/blocks/getFees
-```
-
-### Answer example
-```
-{
-    "success": true,
-    "nodeTimestamp": 58046908,
-    "fees": {
-        "send": 50000000,
-        "vote": 5000000000,
-        "delegate": 300000000000,
-        "old_chat_message": 500000,
-        "chat_message": 100000,
-        "state_store": 100000,
-        "profile_update": 5000000,
-        "avatar_upload": 10000000
-    }
-}
-```
 
 ***
 # Transactions
