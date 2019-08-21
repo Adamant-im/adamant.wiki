@@ -42,7 +42,7 @@ Endpoints useful in working with delegate system of ADAMANT blockchain.
 
 List of endpoints useful in work with ADAMANT chain in general.
 
-* [Get Nodes List](#Get-Nodes-List)
+* [Get Peers List](#Get-Peers-List)
 * [Get Node Version](#Get-Node-Version)
 * [Get Blockchain Broadhash](#Get-Blockchain-Broadhash) 
 * [Get Blockchain Epoch](#Get-Blockchain-Epoch) 
@@ -1080,7 +1080,7 @@ Integrative endpoint `/api/blocks/getStatus` returns ADAMANT blockchain network 
 * [`fee`](#Get-Blockchain-Fee)
 * [`milestone`](#Get-Blockchain-Milestone)
 * [`nethash`](#Get-Blockchain-Nethash)
-* [`reward`](#Get-Blockchain-Reward-Schedule)
+* [`reward`](#Get-Blockchain-Reward)
 * [`supply`](#Get-Total-Supply-of-ADAMANT-Tokens)
 
 ### Endpoint Format
