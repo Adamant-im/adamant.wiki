@@ -48,12 +48,12 @@ List of endpoints useful in work with ADAMANT chain in general.
 * [Get Blockchain Epoch](#Get-Blockchain-Epoch) 
 * [Get Blockchain Height](#Get-Blockchain-Height)
 * [Get Blockchain Fee](#Get-Blockchain-Fee)
-* [Get Blockchain Milestone](#Get-Blockchain-Milestone)
 * [Get Blockchain Nethash](#Get-Blockchain-Nethash)
-* [Get Blockchain Reward Schedule](#Get-Blockchain-Reward-Schedule)
+* [Get Blockchain Milestone](#Get-Blockchain-Milestone)
+* [Get Blockchain Reward](#Get-Blockchain-Reward)
 * [Get Total Supply of ADAMANT Tokens](#Get-Total-Supply-of-ADAMANT-Tokens)
-* [Get network status of ADAMANT Blockchain](#Get-network-status-of-ADAMANT-Blockchain)
-* [Get Node Information](#Get-Node-Information)
+* [Get ADAMANT Blockchain Network Info](#Get-ADAMANT-Blockchain-Network-Info)
+* [Get Blockchain and Network Status](#Get-Blockchain-and-Network-Status)
 * [Get Blockchain Fees Schedule](#Get-Blockchain-Fees-Schedule)
 ***
 
@@ -929,34 +929,10 @@ GET https://endless.adamant.im/api/blocks/getFee
 }
 ```
 
-## Get Blockchain Milestone
-
-### Description
-///////////////////
-
-### Endpoint Format
-```
-GET /api/blocks/getMilestone
-```
-
-### Example
-```
-GET http://endless.adamant.im/api/blocks/getMilestone
-```
-
-### Answer example
-```
-{
-    "success": true,
-    "nodeTimestamp": 58047777,
-    "milestone": 1
-}
-```
-
 ## Get Blockchain Nethash	
 
 ### Description
-///////////////////////
+Endpoint `/api/blocks/getNethash` describes the network. The nethash describes e.g. the Mainnet or the Testnet, that the node is connecting to.
 
 ### Endpoint Format
 ```
@@ -965,7 +941,7 @@ GET /api/blocks/getNethash
 
 ### Example
 ```
-GET http://endless.adamant.im/api/blocks/getNethash
+GET https://endless.adamant.im/api/blocks/getNethash
 ```
 
 ### Answer example
@@ -977,10 +953,34 @@ GET http://endless.adamant.im/api/blocks/getNethash
 }
 ```
 
-## Get Blockchain Reward Schedule	
+## Get Blockchain Milestone
 
 ### Description
-////////////////
+Endpoint `/api/blocks/getMilestone` returns `milestone` — current slot height, which determines reward a delegate will get for forging a block.
+
+### Endpoint Format
+```
+GET /api/blocks/getMilestone
+```
+
+### Example
+```
+GET https://endless.adamant.im/api/blocks/getMilestone
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 58047777,
+    "milestone": 1
+}
+```
+
+## Get Blockchain Reward
+
+### Description
+Endpoint `/api/blocks/getReward` returns `reward` — the reward a delegate will get for forging a block. Integer amount of 1/10^8 ADM tokens (1 ADM = 100000000). Depends on the slot height. 
 
 ### Endpoint Format
 ```
@@ -989,7 +989,7 @@ GET /api/blocks/getReward
 
 ### Example
 ```
-GET http://endless.adamant.im/api/blocks/getReward
+GET https://endless.adamant.im/api/blocks/getReward
 ```
 
 ### Answer example
@@ -1004,7 +1004,7 @@ GET http://endless.adamant.im/api/blocks/getReward
 ## Get Total Supply of ADAMANT Tokens	
 
 ### Description
-/////////////////////
+Endpoint `/api/blocks/getSupply` returns total current supply of ADM tokens in network. Integer amount of 1/10^8 ADM tokens (1 ADM = 100000000). Total supply increases with every new forged block.
 
 ### Endpoint Format
 ```
@@ -1013,7 +1013,7 @@ GET /api/blocks/getSupply
 
 ### Example
 ```
-GET http://endless.adamant.im/api/blocks/getSupply
+GET https://endless.adamant.im/api/blocks/getSupply
 ```
 
 ### Answer example
@@ -1025,10 +1025,10 @@ GET http://endless.adamant.im/api/blocks/getSupply
 }
 ```
 
-## Get network status of ADAMANT Blockchain
+## Get ADAMANT Blockchain Network Info
 
 ### Description
-To get necessary network information of ADAMANT blockchain at moment you neet to send *GET* request to endpoint `/api/blocks/getStatus`. As a success result you'll get such information as: 
+Integrative endpoint `/api/blocks/getStatus` returns ADAMANT blockchain network information with a single request: 
 
 * [`broadhash`](#Get-Blockchain-Broadhash)
 * [`epoch`](#Get-Blockchain-Epoch)
@@ -1046,7 +1046,7 @@ GET /api/blocks/getStatus
 
 ### Example
 ```
-GET http://endless.adamant.im/api/blocks/getStatus
+GET https://endless.adamant.im/api/blocks/getStatus
 ```
 
 ### Answer example
@@ -1065,33 +1065,13 @@ GET http://endless.adamant.im/api/blocks/getStatus
 }
 ```
 
-## Get Node information
+## Get Blockchain and Network Status
 
 ### Description
-Full available informastion of ADAMANT node can be obtained with help of *GET* request to endpoint `/api/node/status`. The successes response will be presented in such way:
+Integrative endpoint `/api/blocks/status` returns both ADAMANT blockchain network information and Node information with a single request. Result includes [`network:`](#Get-ADAMANT-Blockchain-Network-Info), [`version:`](#Get-Node-Version) and `wsClient` info.
 
-* [`network:`](#Get-network-status-of-ADAMANT-Blockchain) 
- 
-     * `broadhash`
-     * `epoch`
-     * `height`
-     * `fee`
-     * `milestone`
-     * `nethash`
-     * `reward`
-     * `supply`
-
-* [`version:`](#Get-Node-Version)
+`wsClient` describes if node allows socket connections and port to connect.
    
-     * `version`
-     * `build`
-     * `commit`
-   
-* `wsClient:`
-   
-     * `enabled`
-     * `port`
-  
 ### Endpoint Format
 ```
 GET /api/node/status
