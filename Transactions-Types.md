@@ -1,10 +1,10 @@
 To separate transactions by their purpose you can use types of transactions (field `type` at objet `transaction`). At ADAMANT blockchain using 7 variants of type:
 
 * [`0` — similar transaction for sending tokens](#Type-0-Sending-tokens)
-* [`2` —  delegate registration](#Type-1-Delegate-registration)
-* [`3` —  voting for delegate at ADAMANT's delegate system](#Type-1-Voting)
-* [`8` —  sending messages (including Rich content) and In-Chat token transfers](#Type-1-Sending-messages)
-* [`9` —  storing data (KVS)](#Type-1-Storing-data)
+* [`2` —  delegate registration](#Type-2-Delegate-registration)
+* [`3` —  voting for delegate at ADAMANT's delegate system](#Type-3-Voting)
+* [`8` —  sending messages (including Rich content) and In-Chat token transfers](#Type-8-Sending-messages)
+* [`9` —  storing data (KVS)](#Type-9-Storing-data)
 
 To interact with transactions you may use [endpont `/ap/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Transactions) 
 
