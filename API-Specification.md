@@ -303,6 +303,7 @@ Available parameters:
 * `limit` — how much blocks to get, integer. Default is 100.
 * `offset` — height offset value for results, integer. Default is 0.
 * `generatorPublicKey` — delegate's public key of [ADAMANT address](#Account) who generated the block
+* `height` — get block of specific node's height 
 
 ### Endpoint Format
 ```
@@ -1159,25 +1160,30 @@ GET https://endless.adamant.im/api/node/status
 
 Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 
+Every action in ADAMANT, a blockchain messenger, is a transaction — f. e., sending tokens, voting for delegate, storing contact list, or sending a message. See [[Transactions Types]].
+
+Transactions can by fetched with filtering and options using [[Transactions Query Language]].
+
 ## Get List of Transactions	
 
 ### Description
-To get list of all transactions registered at ADAMANT blockchain you need to send *GET* request to endpoint `/api/transactions` without any parameters. As a success result you'll get list of transactions in such structure:
+To get list of all transactions registered at ADAMANT blockchain use endpoint `/api/transactions`. Result includes list of transactions with structure:
 
 * `id` — id of transaction
 * `height` — block height where transaction forged
 * `blockId` — block id where transaction forged
-* `type` — type of transaction
-* `timestamp` —  transaction timestamp. Nodes do not accept transactions stamped in future
+* `type` — type of transaction. See [[Transactions Types]].
+* `timestamp` —  transaction timestamp, 32 bit integer epoch timestamp (in seconds starting from Sep 02 2017 17:00:00 GMT+0000). Nodes do not accept transactions stamped in future. 
+* `block_timestamp` —  transaction's block timestamp. It is up to client how to interpret this field. It is recommended to take in account of both `timestamp` and `block_timestamp` fields when determine trasaction timestamp.
 * `senderPublicKey` — public key of sender
-* `senderId` —  ADAMANT address of sender
-* `recipientId` — ADAMANT address of recipient. Default is null. Mandatory for chats and transfers (0,8)
+* `senderId` —  [ADAMANT address](#Account-1) of sender
+* `recipientId` — ADAMANT address of recipient
 * `recipientPublicKey` — public key of recipient
-* `amount` — amount to transfer. For non-transfer transactions must be 0
+* `amount` — amount to transfer in 64 bit integer, 8 decimal points (100000000 equals to 1 ADM). For non-transfer transactions must be 0
 * `fee` — fee for operation. Depends on type of transaction
 * `signature` — transaction signature
-* `confirmations` — count of confirmations of transaction
-* `asset` —  transaction data specific for different transaction types. Used also in signature calculation. If omitted, it is set to empty object {}
+* `confirmations` — count of network confirmations — how much blocks generated after this block on current node's height
+* `asset` —  transaction data specific for different transaction types. Used also in signature calculation.
 
 **NOTE**: Read more about transaction structure in [AIP 10: General transaction structure for API calls](https://aips.adamant.im/AIPS/aip-10)
 
@@ -1188,47 +1194,51 @@ GET /api/transactions
 
 ### Example
 ```
-GET http://endless.adamant.im/api/transactions
+GET https://endless.adamant.im/api/transactions?minAmount=100000000000001&and:fromHeight=2190516&limit=2
 ```
 
 ### Answer example
 ```
 {
-    "success": true,
-    "nodeTimestamp": 58053292,
-    "transactions": [{
-        "id": "11264366001074550121",
-        "height": 561543,
-        "blockId": "3429158289885484258",
-        "type": 8,
-        "timestamp": 9637477,
-        "senderPublicKey": "e7ae4e65030e6c8a2ab0202cef44505e745d6a94188dddacce90cdf856ffe793",
-        "senderId": "U739223418543140447",
-        "recipientId": "U3940220104803358724",
-        "recipientPublicKey": "6553dcbf93e49c3c9c884a2ad4a7c05ded457d7ea6849778e36d41bd8fd8692e",
-        "amount": 0,
-        "fee": 500000,
-        "signature": "17e464997cb06b4f85003d3be56b8075ed1cc7dd2f1896a6ce5212d58f8f038cd83ef556609ed1cd35af8c9f3e96f958c89cce5f7b3ad9d2f16dd7132cf2320f",
-        "signatures": [],
-        "confirmations": 9584962,
-        "asset": {}
-    }, {
-        "id": "12326120508964052977",
-        "height": 561543,
-        "blockId": "3429158289885484258",
-        "type": 8,
-        "timestamp": 9637485,
-        "senderPublicKey": "e7ae4e65030e6c8a2ab0202cef44505e745d6a94188dddacce90cdf856ffe793",
-        "senderId": "U739223418543140447",
-        "recipientId": "U3940220104803358724",
-        "recipientPublicKey": "6553dcbf93e49c3c9c884a2ad4a7c05ded457d7ea6849778e36d41bd8fd8692e",
-        "amount": 0,
-        "fee": 500000,
-        "signature": "19c18c35323a3c479008ecd019bd7f6d73b2aefb654a5be1c23e81b60c7e285e84b808254296826a0a57758c09354b08fc09bf996c2316372e314d7363b2c90a",
-        "signatures": [],
-        "confirmations": 9584962,
-        "asset": {}
-    },...]
+  "success": true,
+  "nodeTimestamp": 63072434,
+  "transactions": [
+    {
+      "id": "12674161732466026451",
+      "height": 9217458,
+      "blockId": "15250178013526556630",
+      "type": 0,
+      "timestamp": 53390435,
+      "senderPublicKey": "5facff4040e58f795937b320d71f17b7dabd02b266e830e8221cc33c6c72b2fe",
+      "senderId": "U7104359262951567572",
+      "recipientId": "U16378809570766386158",
+      "recipientPublicKey": "622eee1e4be29239226c69f6b816f61d49175f8914a338aa8407e0b731c8cb3d",
+      "amount": 117829200000000,
+      "fee": 50000000,
+      "signature": "ae25757c4acd0d84463bc34d684020945372d3ab6a39472645b563b7cd9b49df7d58ef39b25424a8804fee8a593c03d5bc7d4ad7adb84eb9dd138847f6633d0a",
+      "signatures": [],
+      "confirmations": 1916351,
+      "asset": {}
+    },
+    {
+      "id": "5182589884055252311",
+      "height": 2190516,
+      "blockId": "2522070628907701171",
+      "type": 0,
+      "timestamp": 17961832,
+      "senderPublicKey": "1e214309cc659646ecf1d90fa37be23fe76854a76e3b4da9e4d6b65a718baf8b",
+      "senderId": "U7047165086065693428",
+      "recipientId": "U16513612069499070964",
+      "recipientPublicKey": "be21e72ecda26b04cd0eef3c3939f24268e464b880300e571be5b26c56e244ab",
+      "amount": 283050000000000,
+      "fee": 50000000,
+      "signature": "46d285c139b5303c0f615e4d934d4f977881190e872ab0e7e92395e9122447e34b2bd69a21ca2cb6752685e02e0e019d27e4af9ff1bddb48b1ffd589f724b106",
+      "signatures": [],
+      "confirmations": 8943293,
+      "asset": {}
+    }
+  ],
+  "count": "6"
 }
 ```
 
