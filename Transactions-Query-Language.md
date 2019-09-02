@@ -20,9 +20,9 @@ Filters available for endponts:
 * [`/api/chatrooms`]():  
 * [`/api/states/get`](): `fromHeight`, `toHeight`, `senderId`, `key`, `type`
 
-You can use `limit`, `offset`, `orderBy` and `withoutDirectTransfers` options: [Available options].
+You can use `limit`, `offset`, `orderBy` and `withoutDirectTransfers` options: [#Available options].
 
-Filters and options can be joined: [Combine filters and options].
+Filters and options can be joined: [#Combine filters and options].
 
 
 
