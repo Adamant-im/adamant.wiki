@@ -57,18 +57,16 @@ Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 
 * [Get List of Transactions](#Get-List-of-Transactions)
 * [Get Transaction by Id](#Get-Transaction-by-Id)
-* [Register Transaction](#Register-Transaction)
-* [Get Specific Queued Transaction](#Get-Specific-Queued-Transaction)
 * [Get Queued Transactions](#Get-Queued-Transactions)
-* [Get Specific Unconfirmed Transaction](#Get-Specific-Unconfirmed-Transaction)
+* [Get Specific Queued Transaction](#Get-Specific-Queued-Transaction)
 * [Get Unconfirmed Transactions](#Get-Unconfirmed-Transactions)
+* [Get Specific Unconfirmed Transaction](#Get-Specific-Unconfirmed-Transaction)
 * [Get Count of Transactions](#Get-Count-of-Transactions)
+* [Register Transaction](#Register-Transaction)
 
 See also:
 * [[Transactions Query Language]]
 * [[Transactions Types]]
-
-
 
 ***
 
@@ -1181,10 +1179,7 @@ To get list of all transactions registered at ADAMANT blockchain you need to sen
 * `confirmations` — count of confirmations of transaction
 * `asset` —  transaction data specific for different transaction types. Used also in signature calculation. If omitted, it is set to empty object {}
 
-***
-**NOTE**  Read more about transaction structure in [AIP 10: General transaction structure for API calls](https://aips.adamant.im/AIPS/aip-10)
-
-***
+**NOTE**: Read more about transaction structure in [AIP 10: General transaction structure for API calls](https://aips.adamant.im/AIPS/aip-10)
 
 ### Endpoint Format
 ```
@@ -1277,91 +1272,8 @@ GET http://endless.adamant.im/api/transactions/get?id=12154642911137703318
 }
 ```
 
-## Register Transaction
 
-### Description
 
-With help of endpoint `/api/transactions/process` you may also register new created transactionin at ADAMANT blockchaine. To make it you have to send *POST* request to endpoint with indicating object type `transaction` at body of request. As a success result you'll get id of transaction registered ad ADAMANT blockchain.
-
-### Endpoint Format
-
-```
-POST /api/transactions/process
-
-body {"transaction":"created transaction"}
-```
-
-### Example
-
-```
-POST http://endless.adamant.im/api/transactions/process
-```
-
-body
-```
-{
-"transaction": {
-
-        "blockId": "8129239473038365848",
-        "type": 0,
-        "senderPublicKey": "d5c917f41b6ed556c24f4395ddf553596b48cc8f6ef87e0a71ab787473011ea0",
-        "senderId": "U10666556853857590034",
-        "recipientId": "U1712900685758064077",
-        "recipientPublicKey": "18d20f84222efd56fadf6293a30a7f83ed1645d8e7a8bdc0ae14cffe02b222f3",
-        "amount": 100000000,
-        "signature": "476dde1fd809e25459ecb91aace505bcc6d6a9c0f0b0a33e45f71b074bbb23df01ed774c8e012894c2ac42293f8136548c4ec8f732aed7e5c576cb9050338103",
-        "signatures": [],
-        "asset": {}
-    }
-}
-```
-
-### Answer example
-```
-{
- success: true,
- nodeTimestamp: 38796752,
- transactionId: `5738662183517760803`
-}
-```
-
-## Get Specific Queued Transactions
-
-### Description
-
-You may refer to specific transaction from queue by it's ID with help of *GET* request to endpoint `/api/transactions/queued/get` and setting specifed ID as parameter `id`. If this transaction still in queue you'll get it.
-
-### Endpoint Format
-```
-GET /api/transactions/queued/get
-```
-
-### Example
-```
-GET http://endless.adamant.im/api/queued/get
-```
-
-### Answer example
-```
-{
-    "success": true,
-    "nodeTimestamp": 59979277,
-    "transactions": [{
-        "timestamp": 59979276,
-        "senderId": "U17362714543155685887",
-        "recipientId": "U17819800352812315500",
-        "type": 0,
-        "senderPublicKey": "632816f2c44a08f282e85532443d73286cadc6d9820d5d25c9d50d8e01c668e0",
-        "signature": "1db7e9111eaca790b73d51c32572739c46fcba3962aff55ca47ecf9a8c9fcb82c323de39ed60bc87d81a1245d43b5351b9dd44ad70128d78536250168b64c408",
-        "amount": 100000000,
-        "id": "16682447412632442981",
-        "fee": 50000000,
-        "relays": 1,
-        "receivedAt": "2019-07-28T21:54:36.543Z"
-    }],
-    "count": 1
-}
-```
 
 ## Get Queued Transactions
 
@@ -1401,29 +1313,45 @@ GET http://endless.adamant.im/api/transactions/queued
 }
 ```
 
-## Get Specific Unconfirmed Transaction
+## Get Specific Queued Transaction
 
 ### Description
-You may refer to specific unconfirmed transaction by it's ID with help of *GET* request to endpoint `/api/transactions/unconfirmed/get` and setting specifed ID as parameter `id`. If this transaction still unconfirmed you'll get it.
+
+You may refer to specific transaction from queue by it's ID with help of *GET* request to endpoint `/api/transactions/queued/get` and setting specifed ID as parameter `id`. If this transaction still in queue you'll get it.
 
 ### Endpoint Format
 ```
-GET /api/transactions/unconfirmed/get?id={id}
+GET /api/transactions/queued/get
 ```
 
 ### Example
 ```
-GET http://endless.adamant.im/api/transactions/unconfirmed/get?id=12154642911137703318
+GET http://endless.adamant.im/api/queued/get
 ```
 
 ### Answer example
 ```
 {
-    "success": false,
-    "nodeTimestamp": 58053631,
-    "error": "Transaction not found"
+    "success": true,
+    "nodeTimestamp": 59979277,
+    "transactions": [{
+        "timestamp": 59979276,
+        "senderId": "U17362714543155685887",
+        "recipientId": "U17819800352812315500",
+        "type": 0,
+        "senderPublicKey": "632816f2c44a08f282e85532443d73286cadc6d9820d5d25c9d50d8e01c668e0",
+        "signature": "1db7e9111eaca790b73d51c32572739c46fcba3962aff55ca47ecf9a8c9fcb82c323de39ed60bc87d81a1245d43b5351b9dd44ad70128d78536250168b64c408",
+        "amount": 100000000,
+        "id": "16682447412632442981",
+        "fee": 50000000,
+        "relays": 1,
+        "receivedAt": "2019-07-28T21:54:36.543Z"
+    }],
+    "count": 1
 }
 ```
+
+
 
 ## Get Unconfirmed Transactions	
 
@@ -1469,6 +1397,31 @@ GET http://endless.adamant.im/api/transactions/unconfirmed
 }
 ```
 
+## Get Specific Unconfirmed Transaction
+
+### Description
+You may refer to specific unconfirmed transaction by it's ID with help of *GET* request to endpoint `/api/transactions/unconfirmed/get` and setting specifed ID as parameter `id`. If this transaction still unconfirmed you'll get it.
+
+### Endpoint Format
+```
+GET /api/transactions/unconfirmed/get?id={id}
+```
+
+### Example
+```
+GET http://endless.adamant.im/api/transactions/unconfirmed/get?id=12154642911137703318
+```
+
+### Answer example
+```
+{
+    "success": false,
+    "nodeTimestamp": 58053631,
+    "error": "Transaction not found"
+}
+```
+
+
 ## Get Count of Transactions     
 
 ### Description
@@ -1498,6 +1451,54 @@ GET http://endless.adamant.im/api/transactions/count
     "multisignature": 0,
     "unconfirmed": 44,
     "queued": 42
+}
+```
+
+## Register Transaction
+
+### Description
+
+With help of endpoint `/api/transactions/process` you may also register new created transactionin at ADAMANT blockchaine. To make it you have to send *POST* request to endpoint with indicating object type `transaction` at body of request. As a success result you'll get id of transaction registered ad ADAMANT blockchain.
+
+### Endpoint Format
+
+```
+POST /api/transactions/process
+
+body {"transaction":"created transaction"}
+```
+
+### Example
+
+```
+POST http://endless.adamant.im/api/transactions/process
+```
+
+body
+```
+{
+"transaction": {
+
+        "blockId": "8129239473038365848",
+        "type": 0,
+        "senderPublicKey": "d5c917f41b6ed556c24f4395ddf553596b48cc8f6ef87e0a71ab787473011ea0",
+        "senderId": "U10666556853857590034",
+        "recipientId": "U1712900685758064077",
+        "recipientPublicKey": "18d20f84222efd56fadf6293a30a7f83ed1645d8e7a8bdc0ae14cffe02b222f3",
+        "amount": 100000000,
+        "signature": "476dde1fd809e25459ecb91aace505bcc6d6a9c0f0b0a33e45f71b074bbb23df01ed774c8e012894c2ac42293f8136548c4ec8f732aed7e5c576cb9050338103",
+        "signatures": [],
+        "asset": {}
+    }
+}
+```
+
+### Answer example
+```
+{
+ success: true,
+ nodeTimestamp: 38796752,
+ transactionId: `5738662183517760803`
 }
 ```
 
