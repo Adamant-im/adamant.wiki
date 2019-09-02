@@ -1,4 +1,4 @@
-### [Account](#Account)
+### [Account](#Account-1)
 
 Endpoints intended to interact with ADAMANT accounts.
 
@@ -8,7 +8,7 @@ Endpoints intended to interact with ADAMANT accounts.
 * [Get Account Public Key](#Get-Account-Public-Key)
 ***
 
-### [Blocks](#Blocks)
+### [Blocks](#Blocks-1)
 
 List of endpoints giving information of blocks in ADAMANT blockchain. 
 
@@ -16,7 +16,7 @@ List of endpoints giving information of blocks in ADAMANT blockchain.
 * [Get Blocks](#Get-Blocks)
 ***
 
-### [Delegates and Voting](#Delegates)
+### [Delegates and Voting](#Delegates-and-voting-1)
 
 Endpoints useful in working with delegate system of ADAMANT blockchain.
 
@@ -29,7 +29,7 @@ Endpoints useful in working with delegate system of ADAMANT blockchain.
 * [Get Vote Data for Account](#Get-Vote-Data-for-Account)
 ***
 
-### [Nodes and Blockchain](#Nodes-and-Blockchain)
+### [Nodes and Blockchain](#Nodes-and-Blockchain-1)
 
 List of endpoints useful in work with ADAMANT chain in general.
 
@@ -51,7 +51,7 @@ List of endpoints useful in work with ADAMANT chain in general.
 * [Get Blockchain and Network Status](#Get-Blockchain-and-Network-Status)
 ***
 
-### [Transactions](#Transactions)
+### [Transactions](#Transactions-1)
 
 Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 
@@ -70,14 +70,14 @@ See also:
 
 ***
 
-### [States](#States)
+### [States](#States-1)
 
 Endpoints intended to work with ADAMANT KVS
 
 * [Get States](#Get-States) 
 ***
 
-### [Chats](#Chats)
+### [Chats](#Chats-1)
 
 List of endpoints intended to work with chats and chatrooms in ADAMANT blockchain. 
 
