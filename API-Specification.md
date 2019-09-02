@@ -358,7 +358,7 @@ GET https://endless.adamant.im/api/blocks?limit=3
 ```
 
 ***
-# Delegates
+# Delegates and Voting
 
 Endpoints useful in working with delegate system of ADAMANT blockchain — [Fair dPoS](https://medium.com/adamant-im/fair-delegate-system-in-dpos-568e5c3c86c8).
 
