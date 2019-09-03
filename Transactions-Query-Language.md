@@ -20,11 +20,82 @@ Filters available for endponts:
 * [`/api/chatrooms`]():  
 * [`/api/states/get`](): `fromHeight`, `toHeight`, `senderId`, `key`, `type`
 
-You can use `limit`, `offset`, `orderBy` and `withoutDirectTransfers` options: [#Available-options].
+You can use `limit`, `offset`, `orderBy` and `withoutDirectTransfers` [options](#Available-options).
 
-Filters and options can be joined: [#Combine-filters-and-options].
+Filters and options can be joined: [Combine filters and options](#Combine-filters-and-options).
 
 
+# Available filter parameters
+
+## `blockId`
+
+Get transactions in specific block.
+
+Example: `http://endless.adamant.im/api/transactions?blockId=7917597195203393333`
+
+## `fromHeight`
+
+Get transactions starting from block with specific height.
+
+Example: `http://endless.adamant.im/api/transactions?fromHeight=10336065`
+
+## `toHeight`
+
+Get transactions till block with specific height.
+
+Example: `http://endless.adamant.im/api/transactions?toHeight=11`
+ 
+## `minAmount`
+
+Get transactions with amount not less than specified Integer value of 1/10^8 tokens (1 ADM = 100000000).
+
+Example: `http://endless.adamant.im/api/transactions?minAmount=1000000000000001`
+
+## `maxAmount`
+
+Get transactions with amount not more than specified Integer value of 1/10^8 tokens (1 ADM = 100000000).
+
+Example: `http://endless.adamant.im/api/transactions?maxAmount=50000000`
+
+## `senderId`
+
+Get transactions sent from specified ADAMANT address.
+
+Example: `https://endless.adamant.im/api/transactions?senderId=U15423595369615486571`
+
+## `recipientId`
+
+Get transactions received by specified ADAMANT address.
+
+Example: `https://endless.adamant.im/api/transactions?recipientId=U15423595369615486571`
+
+## `inId`
+
+Get transactions sent from or received to specified ADAMANT address.
+
+Example: `http://endless.adamant.im/api/transactions?inId=U100739400829575109`
+
+## `type`
+
+Parameter meaning depends on enpoint:
+
+* `/api/transactions`: Get transactions of specified type. See [[Transactions Types]]. If type is not set, all types of transactions will be returned.
+* `/api/chats/get` and `/api/chatrooms`: Get messages of specified type. See  [ADAMANT messages types](https://github.com/Adamant-im/adamant/wiki/Messages-Types). If type is not set, all types of messages will be returned.
+* `/api/states/get`: Get KVS records of incremental or full re-write of previous values. Default is 0. See [AIP 11: Behavior for KVS data](https://aips.adamant.im/AIPS/aip-11).
+
+Example: `https://endless.adamant.im/api/transactions?type=8`
+
+Example: `https://endless.adamant.im/api/chats/get?type=2`
+
+Example: `https://endless.adamant.im/api/chatrooms/U17362714543155685887/U17819800352812315500?type=2`
+
+## `key`
+
+Refers to `/api/states/get` endpoint.
+
+Get transactions of specified KVS key. See [AIP 3: Storing data in chain (KVS)](https://aips.adamant.im/AIPS/aip-3).
+
+Example: `https://endless.adamant.im/api/states/get?key=eth:address`
 
 # Available options
 
@@ -77,126 +148,5 @@ Get transactions where height greater than 1336065 or blockId = 7917597195203393
 https://endless.adamant.im/api/transactions?fromHeight=1336065&and:senderId=U15423595369615486571&limit=2&orderBy=timestamp:asc
 ```
 
-Get transactions where height greater than 1336065 and senderId = U15423595369615486571, order by timestamp ascending and limit results by 2 transactions
-
-
-
-# Available filter parameters
-
-## `blockId`
-
-**Purpose:** get all transactions in specific block
-
-**Type:** String
-
-**Example:** `http://endless.adamant.im/api/transactions?blockId=7917597195203393333`
-
-## `fromHeight`
-
-**Purpose:** to show transactions starting from block with height
-
-**Type:** Integer
-
-**Example:** `http://endless.adamant.im/api/transactions?fromHeight=10336065`
-
-## `toHeight`
-
-**Purpose:** to show transactions ending at block with height
-
-**Type:** Integer
-
-**Example:** `http://endless.adamant.im/api/transactions?toHeight=11`
- 
-## `minAmount`
-
-**Purpose:** to show transactions with amount not less than specified
-
-**Type:** Integer value of 1/10^8 tokens (1 ADM = 100000000).
-
-**Example:** `http://endless.adamant.im/api/transactions?minAmount=1000000000000001`
-
-## `maxAmount`
-
-**Purpose:** to show transactions with amount not more than specified.
-
-**Type:** Integer value of 1/10^8 tokens (1 ADM = 100000000).
-
-**Example:** `http://endless.adamant.im/api/transactions?maxAmount=50000000`
-
-## `senderId`
-
-**Purpose:** to show transactions sent from specified address
-
-**Type:** String.
-
-**Example:** `http://endless.adamant.im/api/transactions?senderId=U15423595369615486571`
-
-## `recipientId`
-
-**Purpose:** to show transactions sent to specified address
-
-**Type:** String.
-
-**Example:** `http://endless.adamant.im/api/transactions?recipientId=U15423595369615486571`
-
-## `inId`
-
-**Purpose:** to show transactions sent to or from specified address
-
-**Type:** String.
-
-**Example:** `http://endless.adamant.im/api/transactions?inId=U100739400829575109`
-
-## `type`
-
-**Purpose:** to show transactions with specified type or 
-
-**Type:** Number.
-
-***
-**NOTE** If type is not set, query will choose all types of transactions. You can learn more about [ADAMANT transaction types in API-10](https://aips.adamant.im/AIPS/aip-10).
-
-***
-
-**Example:** `http://endless.adamant.im/api/transactions?type=8`
-
-
-***
-**NOTE** If type is not set, query will choose all types of messages. Learn more about [ADAMANT messages types](https://github.com/Adamant-im/adamant/wiki/Messages-Types).
-
-***
-
-**Example #1:** `http://endless.adamant.im/api/chats/get?type=2`
-
-**Example #2:** `https://endless.adamant.im/api/chatrooms/U17362714543155685887/U17819800352812315500?type=2`
-
-
-## Available parameters for States Filter
-
-### `key`
-
-**Purpose:** to show transactions with specified key of KVS
-
-**Type:** String
-
-**Example:** `http://endless.adamant.im/api/states/get?key=eth:address`
-
-### `  type`
-
-**Purpose:** to show transactions with specified type of state (KVS)
-
-**Type:** Integer
-
-**Example:** `http://endless.adamant.im/api/states/get?type=0`
-
-### `  senderId`
-
-**Purpose:** to show transactions with `asset = state` sent from specified address
-
-**Type:** String.
-
-**Example:** `http://endless.adamant.im/api/states/get?senderId=U5517006347330072401`
-
-
-
+Get transactions where height greater than 1336065 and senderId = U15423595369615486571, order by timestamp ascending and limit results by 2 transactions.
 
