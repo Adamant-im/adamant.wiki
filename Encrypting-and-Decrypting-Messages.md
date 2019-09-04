@@ -4,54 +4,8 @@ A message is locally encrypted on user’s device (using the Curve25519, Salsa20
 The encrypted message is transferred through a randomly selected node to the blockchain.
 
 
-/**
- * Creates hash based on transaction bytes.
- * @implements {getBytes}
- * @implements {crypto.createHash}
- * @param {transaction} trs
- * @return {hash} sha256 crypto hash
- */
-adamant.getHash = function (trs) {
-  return crypto.createHash('sha256').update(this.getBytes(trs)).digest()
-}
-
-/**
- * Calls `getBytes` based on trs type (see privateTypes)
- * @see privateTypes
- * @implements {ByteBuffer}
- * @param {transaction} trs
- * @param {boolean} skipSignature
- * @param {boolean} skipSecondSignature
- * @return {!Array} Contents as an ArrayBuffer.
- * @throws {error} If buffer fails.
- */
-
-adamant.getBytes = function (transaction) {
-  var skipSignature = false
-  var skipSecondSignature = true
-  var assetSize = 0
-  var assetBytes = null
-
-  ...
-  return Buffer.from(buffer)
-}
 
 
-adamant.transactionSign = function (trs, keypair) {
-  var hash = this.getHash(trs)
-  return this.sign(hash, keypair).toString('hex')
-}
-
-/**
- * Creates a signature based on a hash and a keypair.
- * @implements {sodium}
- * @param {hash} hash
- * @param {keypair} keypair
- * @return {signature} signature
- */
-adamant.sign = function (hash, keypair) {
-  return sodium.crypto_sign_detached(hash, Buffer.from(keypair.privateKey, 'hex'))
-}
 
 /**
  * Encodes a text message for sending to ADM

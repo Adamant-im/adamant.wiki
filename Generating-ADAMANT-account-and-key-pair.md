@@ -1,4 +1,4 @@
-All transactions in ADAMANT blockchain are signed by their senders, [ADAMANT accounts](https://github.com/Adamant-im/adamant/wiki/API-Specification#Account-1) with publicKey and privateKey — a key pair, and can be validated with publicKey only.
+All transactions in ADAMANT blockchain are [signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions) by their senders, [ADAMANT accounts](https://github.com/Adamant-im/adamant/wiki/API-Specification#Account-1) with publicKey and privateKey — a key pair, and can be validated with publicKey only.
 
 # Key pair
 
@@ -18,7 +18,7 @@ ADAMANT accounts **must be generated locally** within the application, and then 
 
 [[images/account_flow.png]]
 
-# 1. A random Seed is being generated and a unique Passphrase based on this Seed value
+## 1. A random Seed is being generated and a unique Passphrase based on this Seed value
 
 ADAMANT passPhrase is a mnemonic phrase compatible with [BIP-39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki).
 
@@ -29,7 +29,7 @@ import Mnemonic from 'bitcore-mnemonic'
 this.passphrase = new Mnemonic(Mnemonic.Words.ENGLISH).toString()
 ```
 
-# 2. A keypair is generated using SHA-256 hash of passPharse
+## 2. A keypair is generated using SHA-256 hash of passPharse
 
 Example: 
 
@@ -55,7 +55,9 @@ adamant.makeKeypair = function (hash) {
 }
 ```
 
-# 3. A user’s ADM Wallet Address is generated from the publicKey's SHA-256 hash
+## 3. A user’s ADM Wallet Address is generated from the publicKey's SHA-256 hash
+
+An ADAMANT address or the wallet ID is derived from the public key. The public key is hashed using SHA-256, at which point the first 8 bytes of the hash are reversed. The account ID is the numerical representation of those 8 bytes, with the leading ’U’ character. ADAMANT address is a part of [ADAMANT account](https://github.com/Adamant-im/adamant/wiki/API-Specification#Account-1).
 
 Example: 
 
