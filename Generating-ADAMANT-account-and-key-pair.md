@@ -7,7 +7,7 @@ ADAMANT accounts **must be generated locally** within the application, and then 
 
 []
 
-1. A random Seed is being generated and a unique Passphrase based on this Seed value
+# 1. A random Seed is being generated and a unique Passphrase based on this Seed value
 
 ADAMANT passPhrase is a mnemonic phrase compatible with [BIP-39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki).
 
@@ -18,7 +18,7 @@ import Mnemonic from 'bitcore-mnemonic'
 this.passphrase = new Mnemonic(Mnemonic.Words.ENGLISH).toString()
 ```
 
-2. A keypair is generated using SHA-256 hash of passPharse
+# 2. A keypair is generated using SHA-256 hash of passPharse
 
 Example: 
 
@@ -44,7 +44,9 @@ adamant.makeKeypair = function (hash) {
 }
 ```
 
-3. A user’s ADM Wallet Address is generated from the publicKey's SHA-256 hash
+# 3. A user’s ADM Wallet Address is generated from the publicKey's SHA-256 hash
+
+Example: 
 
 ``` js
 import crypto from 'crypto'
