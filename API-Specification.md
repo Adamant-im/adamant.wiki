@@ -63,7 +63,7 @@ Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 * [Get Unconfirmed Transactions](#Get-Unconfirmed-Transactions)
 * [Get Specific Unconfirmed Transaction](#Get-Specific-Unconfirmed-Transaction)
 * [Get Count of Transactions](#Get-Count-of-Transactions)
-* [Register Transaction](#Register-Transaction)
+* [Register Token Transfer Transaction](#Register-Token-Transfer-Transaction)
 
 See also:
 * [[Transactions Query Language]]
@@ -235,8 +235,6 @@ To create an ADAMANT account, you must [generate passPhrase and key pair locally
 
 * `publicKey` — 256 bit public key of ADAMANT address in hex format, string
 
-Put `Content-Type: application/json; charset=utf-8` in request header.
-
 Response contains [ADAMANT account info](#Get-Account-Information-from-Address).
 
 **NOTE**: Created account only known to the node where this account was created. To become available, account must have any transaction. Read more: [Chats and uninitialized accounts in ADAMANT](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd).
@@ -253,6 +251,7 @@ POST https://clown.adamant.im/api/accounts/new
 {"publicKey":"bee368cc0ce2974adcbcc97e649ac18a031492a579034abed5f77d667001d450"}
 
 ```
+
 Curl command: 
 ```
 curl 'https://clown.adamant.im/api/accounts/new' -X POST \
@@ -277,7 +276,6 @@ curl 'https://clown.adamant.im/api/accounts/new' -X POST \
     }
 }
 ```
-
 
 ***
 # Blocks
@@ -1235,7 +1233,7 @@ To get list of all transactions registered at ADAMANT blockchain use endpoint `/
 * `fee` — fee for operation. Depends on type of transaction
 * `signature` — transaction signature
 * `confirmations` — count of network confirmations — how much blocks generated after this block on current node's height
-* `asset` —  transaction data specific for different transaction/message types. See [ADAMANT messages types](https://github.com/Adamant-im/adamant/wiki/Messages-Types) and [[Storing Data in KVS]]. Used also in signature calculation.
+* `asset` —  transaction data specific for different transaction/message types. See [ADAMANT messages types](https://github.com/Adamant-im/adamant/wiki/Messages-Types) and [[Storing Data in KVS]]. Used also in [signature calculation](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
 
 **NOTE**: Read more about transaction structure in [AIP 10: General transaction structure for API calls](https://aips.adamant.im/AIPS/aip-10)
 
@@ -1529,41 +1527,39 @@ GET https://endless.adamant.im/api/transactions/count
 }
 ```
 
-## Register Transaction
+## Register Token Transfer Transaction
 
 ### Description
 
-With help of endpoint `/api/transactions/process` you may also register new created transactionin at ADAMANT blockchaine. To make it you have to send *POST* request to endpoint with indicating object type `transaction` at body of request. As a success result you'll get id of transaction registered ad ADAMANT blockchain.
+Use endpoint `/api/transactions/process` to broadcast transactions of [type 0 — Token transfer](https://github.com/Adamant-im/adamant/wiki/Transactions-Types). Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
+
+- `type` is set to `0`
+- `asset` is empty
+
+Transaction must be [formed and signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
+
+As a success result you'll get id of transaction registered in ADAMANT blockchain.
 
 ### Endpoint Format
 
 ```
 POST /api/transactions/process
-
-body {"transaction":"created transaction"}
 ```
 
 ### Example
 
 ```
 POST https://endless.adamant.im/api/transactions/process
-```
 
-body
-```
 {
-"transaction": {
-
-        "blockId": "8129239473038365848",
+    "transaction": {
         "type": 0,
-        "senderPublicKey": "d5c917f41b6ed556c24f4395ddf553596b48cc8f6ef87e0a71ab787473011ea0",
-        "senderId": "U10666556853857590034",
-        "recipientId": "U1712900685758064077",
-        "recipientPublicKey": "18d20f84222efd56fadf6293a30a7f83ed1645d8e7a8bdc0ae14cffe02b222f3",
         "amount": 100000000,
-        "signature": "476dde1fd809e25459ecb91aace505bcc6d6a9c0f0b0a33e45f71b074bbb23df01ed774c8e012894c2ac42293f8136548c4ec8f732aed7e5c576cb9050338103",
-        "signatures": [],
-        "asset": {}
+        "senderId": "U14236667426471084862",
+        "senderPublicKey": "8cd9631f9f634a361ea3b85cbd0df882633e39e7d26d7bc615bbcf75e41524ef",
+        "recipientId": "U16655734187932477074",
+        "timestamp": 63228852,
+        "signature": "b3982d603be8f0246fa663e9f012bf28b198cd28f82473db1eb4a342d890f7a2a2c1845db8d256bb5bce1e64a9425822a91e10bf960a2e0b55e20b4841e4ae0b"
     }
 }
 ```
@@ -1571,9 +1567,9 @@ body
 ### Answer example
 ```
 {
- success: true,
- nodeTimestamp: 38796752,
- transactionId: `5738662183517760803`
+    "success": true,
+    "nodeTimestamp": 63228852,
+    "transactionId": "6146865104403680934"
 }
 ```
 

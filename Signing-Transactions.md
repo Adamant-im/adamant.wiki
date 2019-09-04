@@ -23,6 +23,8 @@ Finally, a transaction signature must be included to transaction object before i
 
 # Signing a transaction
 
+A transaction **must be signed locally** in application and then broadcasted to the network.
+
 Implementation example of transaction signing can be found in [ADAMANT Web Application](https://github.com/Adamant-im/adamant-im/blob/master/src/lib/adamant.js). Below are some parts of the code and explanation.
 
 ## 1. Generating transaction's data block
@@ -40,6 +42,7 @@ Implementation example of transaction signing can be found in [ADAMANT Web Appli
  */
 
 adamant.getBytes = function (transaction) {
+
   ...
 
   switch (transaction.type) {
@@ -71,7 +74,8 @@ adamant.getBytes = function (transaction) {
   bb.writeInt(transaction.timestamp)
 
   ...
-    bb.flip()
+
+  bb.flip()
   var arrayBuffer = new Uint8Array(bb.toArrayBuffer())
   var buffer = []
 
@@ -100,7 +104,7 @@ adamant.getHash = function (trs) {
 ```
 
 
-## 3. Calcuating transaction's signature
+## 3. Calculating transaction's signature
 
 ``` js
 
@@ -121,3 +125,8 @@ adamant.sign = function (hash, keypair) {
 }
 ```
 
+# Broadcasting a transaction
+
+When transaction is formed and signed, it can be broadcasted to the network using [correspondent POST endpoint](https://github.com/Adamant-im/adamant/wiki/API-Specification).
+
+Put `Content-Type: application/json; charset=utf-8` in request header.

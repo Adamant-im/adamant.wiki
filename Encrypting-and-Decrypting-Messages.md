@@ -1,9 +1,6 @@
 
 
 A message is locally encrypted on user’s device (using the Curve25519, Salsa20, and Poly1305 cipher algorithms)
-The encrypted message is transferred through a randomly selected node to the blockchain.
-
-
 
 
 
