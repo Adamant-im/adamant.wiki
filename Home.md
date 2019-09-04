@@ -11,6 +11,7 @@ To use ADAMANT node direct API, you should have [node with API enabled](https://
 * [[Transactions Types]]
 * [[Messages Types]]
 * [[Generating ADAMANT account and key pair]]
+* [[Signing Transactions]]
 * [[Encrypting and Decrypting Messages]]
 * [[Working with Contact List]]
 * [[Storing Data in KVS]]
