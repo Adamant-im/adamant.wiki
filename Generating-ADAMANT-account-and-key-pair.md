@@ -5,7 +5,7 @@ Transactions are signed with publicKey and privateKey of tx sender — a keypair
 
 ADAMANT accounts **must be generated locally** within the application, and then publicKey to be [published on ADAMANT node](https://github.com/Adamant-im/adamant/wiki/API-Specification#Create-new-account). Account generation scheme:
 
-[]
+[[images/account_flow.png]]
 
 # 1. A random Seed is being generated and a unique Passphrase based on this Seed value
 
