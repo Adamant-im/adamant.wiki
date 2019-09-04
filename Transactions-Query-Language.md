@@ -17,13 +17,12 @@ Filters available for endponts:
 
 * [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Transactions-1): `blockId`, `fromHeight`, `toHeight`, `minAmount`, `maxAmount`, `senderId`, `recipientId`, `inId`, `type`
 * [`/api/chats/get`](): `fromHeight`, `toHeight`, `senderId`, `recipientId`, `inId`, `type`
-* [`/api/chatrooms`]():  
+* [`/api/chatrooms`](): `type`
 * [`/api/states/get`](): `fromHeight`, `toHeight`, `senderId`, `key`, `type`
 
 You can use `limit`, `offset`, `orderBy` and `withoutDirectTransfers` [options](#Available-options).
 
 Filters and options can be joined: [Combine filters and options](#Combine-filters-and-options).
-
 
 # Available filter parameters
 
@@ -80,7 +79,7 @@ Example: `http://endless.adamant.im/api/transactions?inId=U100739400829575109`
 Parameter meaning depends on enpoint:
 
 * `/api/transactions`: Get transactions of specified type. See [[Transactions Types]]. If type is not set, all types of transactions will be returned.
-* `/api/chats/get` and `/api/chatrooms`: Get messages of specified type. See  [ADAMANT messages types](https://github.com/Adamant-im/adamant/wiki/Messages-Types). If type is not set, all types of messages will be returned.
+* `/api/chats/get` and `/api/chatrooms`: Get messages of specified type. See [ADAMANT messages types](https://github.com/Adamant-im/adamant/wiki/Messages-Types). If type is not set, all types of messages will be returned.
 * `/api/states/get`: Get KVS records of incremental or full re-write of previous values. Default is 0. See [AIP 11: Behavior for KVS data](https://aips.adamant.im/AIPS/aip-11).
 
 Example: `https://endless.adamant.im/api/transactions?type=8`
@@ -99,7 +98,7 @@ Example: `https://endless.adamant.im/api/states/get?key=eth:address`
 
 # Available options
 
-Options can be joined. 
+Options can be combined. 
 
 ## `limit`
 
@@ -133,7 +132,7 @@ You can filter by single parameter, or by multiple parameters. Default condition
 
 * `/api/transactions`: default is `or`; to set `and` use `and:`
 * `/api/chats/get`: default is `and`
-* `/api/chatrooms`:
+* `/api/chatrooms`: default is `and`
 * `/api/states/get`: default is `and`
 
 Options always joined with `and` condition.
@@ -142,11 +141,10 @@ Examples:
 ```
 https://endless.adamant.im/api/transactions?fromHeight=1336065&blockId=7917597195203393333
 ```
-Get transactions where height greater than 1336065 or blockId = 7917597195203393333
+Get transactions where height greater than 1336065 or blockId = 7917597195203393333.
 
 ```
 https://endless.adamant.im/api/transactions?fromHeight=1336065&and:senderId=U15423595369615486571&limit=2&orderBy=timestamp:asc
 ```
 
 Get transactions where height greater than 1336065 and senderId = U15423595369615486571, order by timestamp ascending and limit results by 2 transactions.
-

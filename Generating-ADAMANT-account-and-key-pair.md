@@ -60,5 +60,3 @@ adamant.getAddressFromPublicKey = function (publicKey) {
   return 'U' + bignum.fromBuffer(temp).toString()
 }
 ```
-
-

@@ -6,6 +6,7 @@ Endpoints intended to interact with ADAMANT accounts.
 * [Get Account Information by Public Key](#Get-Account-Information-by-Public-Key)
 * [Get Account Balance](#Get-Account-Balance)
 * [Get Account Public Key](#Get-Account-Public-Key)
+* [Create New Account](#Create-new-account)
 ***
 
 ### [Blocks](#Blocks-1)
@@ -223,6 +224,57 @@ GET https://endless.adamant.im/api/accounts/getPublicKey?address=U77735517133006
     "success": true,
     "nodeTimestamp": 58043820,
     "publicKey": "a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34"
+}
+```
+
+## Create New Account
+
+### Description
+
+To create an ADAMANT account, you must [generate passPhrase and key pair locally](https://github.com/Adamant-im/adamant/wiki/Generating-ADAMANT-account-and-key-pair) in your application. After that, send _POST_ request to `/api/accounts/new` endpoint with payload of JSON object which includes:
+
+* `publicKey` — 256 bit public key of ADAMANT address in hex format, string
+
+Put `Content-Type: application/json; charset=utf-8` in request header.
+
+Response contains [ADAMANT account info](#Get-Account-Information-from-Address).
+
+**NOTE**: Created account only known to the node where this account was created. To become available, account must have any transaction. Read more: [Chats and uninitialized accounts in ADAMANT](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd).
+
+### Endpoint Format
+```
+POST /api/accounts/new
+```
+
+### Example
+```
+POST https://clown.adamant.im/api/accounts/new
+
+{"publicKey":"bee368cc0ce2974adcbcc97e649ac18a031492a579034abed5f77d667001d450"}
+
+```
+Curl command: 
+```
+curl 'https://clown.adamant.im/api/accounts/new' -X POST \
+  -d 'publicKey=bee368cc0ce2974adcbcc97e649ac18a031492a579034abed5f77d667001d450'
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 63205623,
+    "account": {
+        "address": "U4697606961271319613",
+        "unconfirmedBalance": "0",
+        "balance": "0",
+        "publicKey": "bee368cc0ce2974adcbcc97e649ac18a031492a579034abed5f77d667001d450",
+        "unconfirmedSignature": 0,
+        "secondSignature": 0,
+        "secondPublicKey": null,
+        "multisignatures": null,
+        "u_multisignatures": null
+    }
 }
 ```
 
@@ -1183,7 +1235,7 @@ To get list of all transactions registered at ADAMANT blockchain use endpoint `/
 * `fee` — fee for operation. Depends on type of transaction
 * `signature` — transaction signature
 * `confirmations` — count of network confirmations — how much blocks generated after this block on current node's height
-* `asset` —  transaction data specific for different transaction types. Used also in signature calculation.
+* `asset` —  transaction data specific for different transaction/message types. See [ADAMANT messages types](https://github.com/Adamant-im/adamant/wiki/Messages-Types) and [[Storing Data in KVS]]. Used also in signature calculation.
 
 **NOTE**: Read more about transaction structure in [AIP 10: General transaction structure for API calls](https://aips.adamant.im/AIPS/aip-10)
 
@@ -1245,7 +1297,7 @@ GET https://endless.adamant.im/api/transactions?minAmount=100000000000001&and:fr
 ## Get Transaction by Id
 
 ### Description
-If you need to get information from some specific [transaction](#Get-List-of-Transactions) you can refer to endoint `/api/transactions/get` with *GET* request and indication `id of transaction` as a parameter.
+Get information about specific transaction using endoint `/api/transactions/get` with tranaction `id` as a parameter.
 
 ### Endpoint Format
 ```
@@ -1254,7 +1306,7 @@ GET api/transactions/get?id={id}
 
 ### Example
 ```
-GET http://endless.adamant.im/api/transactions/get?id=12154642911137703318
+GET https://endless.adamant.im/api/transactions/get?id=12154642911137703318
 ```
 
 ### Answer example
@@ -1282,14 +1334,11 @@ GET http://endless.adamant.im/api/transactions/get?id=12154642911137703318
 }
 ```
 
-
-
-
 ## Get Queued Transactions
 
 ### Description
 
-If you need to get transactions which is in queue you may send *GET* request to endpoint `/api/transactions/queued` and get a list of such transactions.
+Get transactions which are in node's queue with endpoint `/api/transactions/queued`. As such transactions not included in blockchain yet, they have no `blockId` and `height` fields, but have additional `receivedAt` filed.
 
 ### Endpoint Format
 ```
@@ -1298,7 +1347,7 @@ GET /api/transactions/queued
 
 ### Example
 ```
-GET http://endless.adamant.im/api/transactions/queued
+GET https://endless.adamant.im/api/transactions/queued
 ```
 
 ### Answer example
@@ -1327,16 +1376,16 @@ GET http://endless.adamant.im/api/transactions/queued
 
 ### Description
 
-You may refer to specific transaction from queue by it's ID with help of *GET* request to endpoint `/api/transactions/queued/get` and setting specifed ID as parameter `id`. If this transaction still in queue you'll get it.
+Get specific transaction from node's queue by its `id` using endpoint `/api/transactions/queued/get`.
 
 ### Endpoint Format
 ```
-GET /api/transactions/queued/get
+GET /api/transactions/queued/get?id={id}
 ```
 
 ### Example
 ```
-GET http://endless.adamant.im/api/queued/get
+GET https://endless.adamant.im/api/queued/get?id=16682447412632442981
 ```
 
 ### Answer example
@@ -1361,12 +1410,10 @@ GET http://endless.adamant.im/api/queued/get
 }
 ```
 
-
-
 ## Get Unconfirmed Transactions	
 
 ### Description
-To get a list of all unconfirmed transactions you can send *GET* request to endpoint `/api/transactions/unconfirmed`. As a result you'll get a list of transactions of ADAMANT blockchain and total count of unconfirmed transaction at moment.
+Get transactions which unconfirmed yet with endpoint `/api/transactions/unconfirmed`. As such transactions not included in blockchain yet, they have no `blockId` and `height` fields, but have additional `receivedAt` filed.
 
 ### Endpoint Format
 ```
@@ -1375,7 +1422,7 @@ GET /api/transactions/unconfirmed
 
 ### Example
 ```
-GET http://endless.adamant.im/api/transactions/unconfirmed
+GET https://endless.adamant.im/api/transactions/unconfirmed
 ```
 
 ### Answer example
@@ -1410,7 +1457,7 @@ GET http://endless.adamant.im/api/transactions/unconfirmed
 ## Get Specific Unconfirmed Transaction
 
 ### Description
-You may refer to specific unconfirmed transaction by it's ID with help of *GET* request to endpoint `/api/transactions/unconfirmed/get` and setting specifed ID as parameter `id`. If this transaction still unconfirmed you'll get it.
+Get specific unconfirmed transaction by its `id` using endpoint `/api/transactions/unconfirmed/get`.
 
 ### Endpoint Format
 ```
@@ -1419,24 +1466,42 @@ GET /api/transactions/unconfirmed/get?id={id}
 
 ### Example
 ```
-GET http://endless.adamant.im/api/transactions/unconfirmed/get?id=12154642911137703318
+GET https://endless.adamant.im/api/transactions/unconfirmed/get?id=8958126469643732641
 ```
 
 ### Answer example
 ```
 {
-    "success": false,
-    "nodeTimestamp": 58053631,
-    "error": "Transaction not found"
+    "success": true,
+    "nodeTimestamp": 63137669,
+    "transaction": {
+        "type": 8,
+        "amount": 0,
+        "senderId": "U15677078342684640219",
+        "senderPublicKey": "e16e624fd0a5123294b448c21f30a07a0435533c693b146b14e66830e4e20404",
+        "asset": {
+            "chat": {
+                "message": "75582d940f2c4093929c99a6c1911b4753",
+                "own_message": "58dceaa227b3fb1dd1c7d3fbf3eb5db6aeb6a03cb7e2ec91",
+                "type": 1
+            }
+        },
+        "recipientId": "U16655734187932477074",
+        "timestamp": 63137661,
+        "signature": "e25f1aba994c7f07c03099edcbe0ada19df371ddf1a829dae8dee36ab809ce8a438111bf65056c813e9dc832a890a081ba1cd295d37e509f62f042149e62e30d",
+        "id": "8958126469643732641",
+        "fee": 100000,
+        "relays": 1,
+        "receivedAt": "2019-09-03T11:14:22.638Z"
+    }
 }
 ```
-
 
 ## Get Count of Transactions     
 
 ### Description
 
-To get a count of transactions with different states you can send *GET* request to endpoint `/api/transactions/count`. As a result you'll get count of transactions by such states as:
+Get count of transactions with different states using endpoint `/api/transactions/count`. As a result you'll receive:
 
 * `confirmed` 
 * `unconfirmed`
@@ -1449,7 +1514,7 @@ GET /api/transactions/count
 
 ### Example
 ```
-GET http://endless.adamant.im/api/transactions/count
+GET https://endless.adamant.im/api/transactions/count
 ```
 
 ### Answer example
@@ -1481,7 +1546,7 @@ body {"transaction":"created transaction"}
 ### Example
 
 ```
-POST http://endless.adamant.im/api/transactions/process
+POST https://endless.adamant.im/api/transactions/process
 ```
 
 body
@@ -1823,4 +1888,3 @@ GET https://endless.adamant.im/api/chatrooms/U8916295525136600565/U2707535059340
     "count": "12"
 }
 ```
-
