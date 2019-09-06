@@ -18,7 +18,7 @@ Filters available for endponts:
 * [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Transactions-1): `blockId`, `fromHeight`, `toHeight`, `minAmount`, `maxAmount`, `senderId`, `recipientId`, `inId`, `type`
 * [`/api/chats/get`](): `fromHeight`, `toHeight`, `senderId`, `recipientId`, `inId`, `type`
 * [`/api/chatrooms`](): `type`
-* [`/api/states/get`](): `fromHeight`, `toHeight`, `senderId`, `key`, `type`
+* [`/api/states/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-States): `fromHeight`, `toHeight`, `senderId`, `key`, `type`
 
 You can use `limit`, `offset`, `orderBy` and `withoutDirectTransfers` [options](#Available-options).
 
@@ -94,7 +94,7 @@ Refers to `/api/states/get` endpoint.
 
 Get transactions of specified KVS key. See [AIP 3: Storing data in chain (KVS)](https://aips.adamant.im/AIPS/aip-3).
 
-Example: `https://endless.adamant.im/api/states/get?key=eth:address`
+Example: `https://endless.adamant.im/api/states/get?key=eth:address&senderId=U14236667426471084862&orderBy=timestamp:desc`
 
 # Available options
 

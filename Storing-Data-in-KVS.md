@@ -4,8 +4,12 @@ Accoding to ADAMANT'S API specifications all transactions with `type = 9` interp
 * `value` — data
 * `type` — type of behavior
 
-***
 **NOTE** Read more about ADAMANT KVS at [AIP 3: Storing data in chain (KVS)](https://aips.adamant.im/AIPS/aip-3)
+
+Related information:
+
+* [What is ‘Key-Value Store’ in ADAMANT and How is it used to Store Contact Names?](https://medium.com/adamant-im/what-is-key-value-store-in-adamant-and-how-is-it-used-to-store-contact-names-4ee5f82ab77f)
+* [AIP 3: Storing data in chain (KVS)](https://aips.adamant.im/AIPS/aip-3)
 
 ***
 

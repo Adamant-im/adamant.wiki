@@ -28,6 +28,7 @@ Endpoints useful in working with delegate system of ADAMANT blockchain.
 * [Get Next Forgers](#Get-Next-Forgers)
 * [Get Voters](#Get-Voters)
 * [Get Vote Data for Account](#Get-Vote-Data-for-Account)
+* [Register Vote for Delegate Transaction](#Register-Vote-for-Delegate-Transaction)
 ***
 
 ### [Nodes and Blockchain](#Nodes-and-Blockchain-1)
@@ -71,11 +72,16 @@ See also:
 
 ***
 
-### [States](#States-1)
+### [States: Key-Value Storage (KVS)](#States-1)
 
-Endpoints intended to work with ADAMANT KVS
+Endpoints intended to store data in ADAMANT Key-Value Storage (KVS).
 
-* [Get States](#Get-States) 
+* [Get States](#Get-States)
+
+See also:
+* [[Storing Data in KVS]]
+* [[Working with Contact List]]
+
 ***
 
 ### [Chats](#Chats-1)
@@ -704,6 +710,77 @@ GET https://endless.adamant.im/api/accounts/delegates?address=U77735517133006001
         "approval": 0.37,
         "productivity": 99.71
     }]
+}
+```
+
+## Register Vote for Delegate Transaction
+
+### Description
+
+Use endpoint `/api/accounts/delegates` to broadcast transactions of [type 3 — Vote for Delegate](https://github.com/Adamant-im/adamant/wiki/Transactions-Types). Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
+
+- `type` is set to `3`
+- `senderId` = `recepientId`, ADAMANT address of account who votes
+- `asset` includes array with publicKeys. For upvote, add leading `+` to delegate's publicKey. For downvote, add leading `-` to delegate's publicKey.
+
+Transaction must be [formed and signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
+
+As a success result you'll get transaction registered in ADAMANT blockchain.
+
+### Endpoint Format
+
+```
+POST /api/accounts/delegates
+```
+
+### Example
+
+Vote for `b3d0c0b99f64d0960324089eb678e90d8bcbb3dd8c73ee748e026f8b9a5b5468` delegate and downvote for `9ef1f6212ae871716cfa2d04e3dc5339e8fe75f89818be21ee1d75004983e2a8`:
+
+```
+POST https://endless.adamant.im/api/accounts/delegates
+
+{
+    "asset": {
+        "votes": [
+            "+b3d0c0b99f64d0960324089eb678e90d8bcbb3dd8c73ee748e026f8b9a5b5468",
+            "-9ef1f6212ae871716cfa2d04e3dc5339e8fe75f89818be21ee1d75004983e2a8"
+        ]
+    },
+    "recipientId": "U14236667426471084862",
+    "amount": 0,
+    "type": 3,
+    "senderId": "U14236667426471084862",
+    "senderPublicKey": "8cd9631f9f634a361ea3b85cbd0df882633e39e7d26d7bc615bbcf75e41524ef",
+    "timestamp": 63394407,
+    "signature": "7f4f5d240fc66da1cbdb3fe291d6fcec006848236355aebe346fcd1e3ba500caeac1ed0af6f3d7f912a889a1bbedc1d7bab17b6ebd36386b81df78189ddf7c07"
+}
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 63394408,
+    "transaction": {
+        "asset": {
+            "votes": [
+                "+b3d0c0b99f64d0960324089eb678e90d8bcbb3dd8c73ee748e026f8b9a5b5468",
+                "-9ef1f6212ae871716cfa2d04e3dc5339e8fe75f89818be21ee1d75004983e2a8"
+            ]
+        },
+        "recipientId": "U14236667426471084862",
+        "amount": 0,
+        "type": 3,
+        "senderId": "U14236667426471084862",
+        "senderPublicKey": "8cd9631f9f634a361ea3b85cbd0df882633e39e7d26d7bc615bbcf75e41524ef",
+        "timestamp": 63394407,
+        "signature": "7f4f5d240fc66da1cbdb3fe291d6fcec006848236355aebe346fcd1e3ba500caeac1ed0af6f3d7f912a889a1bbedc1d7bab17b6ebd36386b81df78189ddf7c07",
+        "id": "13616514419605573351",
+        "fee": 5000000000,
+        "relays": 1,
+        "receivedAt": "2019-09-06T10:33:28.054Z"
+    }
 }
 ```
 
@@ -1575,20 +1652,26 @@ POST https://endless.adamant.im/api/transactions/process
 
 ***
 
-# States
+# States: Key-Value Storage (KVS)
 
-Endpoint intended to interact with transactions which include KVS.
+Endpoints intended to store data in ADAMANT Key-Value Storage (KVS).
+
+See also:
+* [[Storing Data in KVS]]
+* [[Working with Contact List]]
 
 ## Get States 	
 
 ### Description
 
-If you need to interact with ADAMANT KVS you need to send request *GET* to endpoint `/api/states/get` without any parameters. As a result you'll get a list of transacions `type = 9` with asset type `state`. 
+Use endpoint `/api/states/get` to fetch data from KVS. For filtering and options see [[Transactions Query Language]].
 
-***
-**NOTE**  Read more about states in [AIP 3: Storing data in chain (KVS)](https://aips.adamant.im/AIPS/aip-3) and [Storing Data in KVS](https://github.com/Adamant-im/adamant/wiki/Storing-Data-in-KVS)
+As a result you'll get a list of transacions of `type = 9` with KVS data, stored in `asset`.`state` fields. Structure of `state`:
 
-***
+`key` describes contents of KVS record. 
+value is data for key. Mandatory, type depends on contents.
+type points how to process KVS records for this key. It may be incremental or full re-write of previous values. Must be described in future AIPs. Integer, mandatory. Default 0.
+
 ### Endpoint Format
 ```
 GET /api/states/get
@@ -1596,39 +1679,42 @@ GET /api/states/get
 
 ### Example
 ```
-GET http://endless.adamant.im/api/states/get
+GET https://endless.adamant.im/api/states/get?key=eth:address&senderId=U14236667426471084862&orderBy=timestamp:desc
 ```
 
 ### Answer example
 ```
 {
     "success": true,
-    "nodeTimestamp": 59968143,
-    "transactions": [{
-        "id": "10000732883313796652",
-        "height": 8996592,
-        "blockId": "15189131937583810572",
-        "type": 9,
-        "timestamp": 52282069,
-        "senderPublicKey": "d1235b2a443801af4ee8b95d8b02d3fc706020250903ac69b973de7ec7c628c5",
-        "requesterPublicKey": null,
-        "senderId": "U2276335094778207396",
-        "recipientId": null,
-        "recipientPublicKey": null,
-        "amount": 0,
-        "fee": 100000,
-        "signature": "8db4b6379ea0b1de3ac19642d84c896b95c1c7cb1aa40b8fecfbbb7f007546d542b23cbdee7d30c5bd2c359711eda2b8c8d0c1db9c7ceb641aa1954e64859503",
-        "signSignature": null,
-        "signatures": [],
-        "confirmations": null,
-        "asset": {
-            "state": {
-                "value": "0x711e9d3aa5c8d7a157914be15e86ce4287bb19d3",
-                "key": "eth:address",
-                "type": 0
+    "nodeTimestamp": 63404309,
+    "transactions": [
+        {
+            "id": "13920471299012339255",
+            "height": 6361977,
+            "blockId": "14557933175886918347",
+            "type": 9,
+            "timestamp": 39015780,
+            "senderPublicKey": "8cd9631f9f634a361ea3b85cbd0df882633e39e7d26d7bc615bbcf75e41524ef",
+            "requesterPublicKey": null,
+            "senderId": "U14236667426471084862",
+            "recipientId": null,
+            "recipientPublicKey": null,
+            "amount": 0,
+            "fee": 100000,
+            "signature": "56ac1fe17631e16197cd76398f300ab331a79469af18403d0b0f22156d03843bf2917f46e368d72dd91962eaacc91736e2f696d41738d6b573f92bdcaf335505",
+            "signSignature": null,
+            "signatures": [],
+            "confirmations": null,
+            "asset": {
+                "state": {
+                    "value": "0x84609a38fedbcd02b657233340e6a8cb09db61a8",
+                    "key": "eth:address",
+                    "type": 0
+                }
             }
         }
-    },...]
+    ],
+    "count": "1"
 }
 ```
 
