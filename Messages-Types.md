@@ -1,33 +1,59 @@
-Accoding to ADAMANT'S API specifications all transactions with `type = 8` interpret as chat messages and must contain `asset` type `chat` with such fields as:
+Chat is essential ADAMANT [transaction type](https://github.com/Adamant-im/adamant/wiki/Transactions-Types). 
 
-* `message` — encrypted message (string)
-* `own_message` — ???? (string)
-* `type` — type of message (integer)
+Chats can be fetched using Chatrooms or Chat transactions. Chatrooms is a convenient endpoint for building messenger app, while Chat transaction is useful for creating bots.
 
-To get messages of all types you may send *GET* request to endpoint `/api/chats/get`. 
+Read more about Chatrooms in [AIP 14: Chatrooms API](https://aips.adamant.im/AIPS/aip-14).
 
-To get messages by specified type you need to send *GET* request to endpoint `/api/chats/get` with pointed (one or several) `type` of message as a parameter.
+# Chat Transactions
 
-***
-**NOTE** Read more about parameters and filters of chats at page [Transactions Query Language](https://github.com/Adamant-im/adamant/wiki/Transactions-Query-Language)
+Chat [transaction](https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-List-of-Transactions) is of type `8` and 
+contains `asset` field with `chat` object:
 
-***
+* `message` — [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages) message
+* `own_message` — nonce
+* `type` — type of chat message
 
-* [ Basic Encrypted Messages (message type=1)](#Basic-Encrypted-Messages)
-* [ Rich Content Messages (message type=2)](#Rich-Content-Messages)
-* [ Signal Messages (message type=3)](#Signal-Messages)
+Chat transaction example:
 
-***
+```
+{
+    "transaction": {
+        "type": 8,
+        "amount": 0,
+        "senderId": "U12499126640447739963",
+        "senderPublicKey": "e9cafb1e7b403c4cf247c94f73ee4cada367fcc130cb3888219a0ba0633230b6",
+        "asset": {
+            "chat": {
+                "message": "cb682accceef92d7cddaaddb787d1184ab5428",
+                "own_message": "e7d8f90ddf7d70efe359c3e4ecfb5ed3802297b248eacbd6",
+                "type": 1
+            }
+        },
+        "recipientId": "U15677078342684640219",
+        "timestamp": 63228087,
+        "signature": "c998be1c44e49be24cbcad71ee5cd4394832302086da259fa819bc38fc29ffe11094ab2b0e9ff301612f52cf5528e1fa9467fc26e6c26ace0f6f1dd39e4df20f"
+    }
+}
+```
+
+# Messages Types
+
+* [Basic Encrypted Messages](#Basic-Encrypted-Messages)
+* [Rich Content Messages](#Rich-Content-Messages)
+** [Crypto Transfer Messages](#Crypto-Transfer-Messages)
+* [Signal Messages](#Signal-Messages)
 
 ## Basic Encrypted Messages
 
-**[AIP 4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4)** 
+Basic Encrypted Message is a simple [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages)  message transaction which includes `message` and `own_message`. Type of message is `1`. 
 
-**Message type**= 1
+Along with sending a message, Basic Encrypted Message can be used to transfer ADM tokens. Add integer `amount` of 1/10^8 ADM tokens (1 ADM = 100000000) in transaction object to make a token transfer. In this case `message` field will be used as a comment for ADM transfer. 
 
-Presents basic [encrypted](#https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages) message of chat. This type of messages interpret by ADAMANT's messenger app as simple chat's message. At this way information from field `message` [decrypted](#https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages) and displayed in the corresponding chat.
+Note, transaction fee for Basic Encrypted Message with token trasfer is the same as for [Token Transfer Transactions type 0](https://github.com/Adamant-im/adamant/wiki/Transactions-Types), 0.5 ADM.
 
-### Example of transaction with decrypted message:
+For additional information refer to [AIP 4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4).
+
+Example:
 
 ```
 	{
@@ -59,53 +85,82 @@ Presents basic [encrypted](#https://github.com/Adamant-im/adamant/wiki/Encryptin
 
 ## Rich Content Messages
 
-**[AIP 5: Rich Content Messages](https://aips.adamant.im/AIPS/aip-5)** 
+Rich Content Message is a special content message transaction that should be processed by client applications. Type of message is `2`.
 
-**Message type**= 2
-
-Type of messages contains information about transfers at currency other of ADM. In this way field `message` at `asset` `chat` will be presented by JSON-object with mandatory field `type`. At ADAMANT blockchain such object consists of:
-
-* `comments` — encrypted message from comment's field at ADAMANT's messenger apps.
-* `hash` — 
-* `amount` — count of transfer
-* `type` — type of transfer (mandatory) 
-
-### Transfer types at ADAMANT blockchain
-
-For universal using ADAMANT transfer's types present at format: `<name of coin>`+`"_transaction"`.
-
-Available transfer types:
-
-* `eth_transaction` — Etherium coin (ETH)
-* `lsk_transaction` — Lisk coin (LSK)
-* `bz_transaction` — Bit-Z coin (BZ)
-* `kcs_transaction` — KuCoin coin (KCS)
-* `dash_transaction` — Dash coin (DASH)
-* `bnb_transaction` — Binance coin (BNB)
-* `doge_transaction` — Doge coin (DOGE)
-* `btc_transaction` — Bitcoin (BTC)
-
-***
-**NOTE** Transfer of ADM throught the ADAMANT's messenger apps will have `type = 1` message with count of transfer at *transaction's* field `amount`
-
-***  
-
-### Example of transaction with decrypted message:
+Field `message` of Rich Content Message should contain [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages) JSON of Rich Text:
 
 ```
+{
+    type: "RICH_MESSAGE_TYPE",
+    text_fallback: "OPTIONAL_FALLBACK_FOR_CLIENTS_NOT_SUPPORTING_THIS_MESSAGE_TYPE"
+}
+```
 
+Where `type` is string value, describing how to handle Rich Text. For example see [Crypto Transfer Messages](#Crypto-Transfer-Messages). Optional field `text_fallback` can be added to show explanation text on client apps that don’t support this `type`. Rich Text JSON may have any other fields, only `type` field is required.
+
+For additional information refer to [AIP 5: Rich Content Messages](https://aips.adamant.im/AIPS/aip-5).
+
+Example:
+
+{
+    "transaction": {
+        "type": 8,
+        "amount": 0,
+        "senderId": "U15677078342684640219",
+        "senderPublicKey": "e16e624fd0a5123294b448c21f30a07a0435533c693b146b14e66830e4e20404",
+        "asset": {
+            "chat": {
+                "message": "70cbd07ff2ceaf0fc38a01ef9...",
+                "own_message": "e98794eaedf47e...",
+                "type": 2
+            }
+        },
+        "recipientId": "U7972131227889954319",
+        "timestamp": 46116887,
+        "signature": "8fc2a54604109a6fcdccec2..."
+    }
+}
+
+### Crypto Transfer Messages
+
+Crypto Transfer Message is a kind of [Rich Content Message](#Rich-Content-Messages) designed for displaying In-Chat crypto transfers. Crypto Transfer Message refers to transferring non-ADM tranactions. ADM transfers are processed in other ways:
+
+* For transferring ADM without comments, see [Token Transfer Transactions type 0](https://github.com/Adamant-im/adamant/wiki/Transactions-Types)
+* For transferring ADM with a comment, see [Basic Encrypted Messages](#Basic-Encrypted-Messages) where `amount` > 0
+
+General way of making In-Chat non-ADM transfer:
+
+1 Send Crypto Transfer Message in ADM network
+1 Send external token transaction in its own network
+1 Watch for external token transaction in its own network and update its status. It is a client app responsibility to validate external token transactions.
+
+Field `message` of Crypto Transfer Message should contain [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages) JSON incuding:
+
+* `type` — represents token’s network and looks like `<coin>_transaction`. Examples: `eth_transaction`, `lsk_transaction`, `dash_transaction`, `doge_transaction`, `btc_transaction`. Client apps should process `type` case insensetive, e.g., `ETH_transaction` = `eth_transaction`. Mandatory.
+* `amount` — transferred value in tokens of its network. Decimal separator is `.`. String, mandatory.
+* `comments` — optional, and may include comment for this transfer, shown to both recepient and sender.
+* `hash` — transaction id in token’s network. Used to check transaction status. Mandatory.
+* `text_fallback` can be added to show explanation text messages on client apps that doesn’t support specified type.
+
+For additional information refer to [AIP 12: Non-ADM crypto transfer messages](https://aips.adamant.im/AIPS/aip-12).
+
+Example of `message` object before encryption:
+
+```
+{
+	type: "eth_transaction"
+	text_fallback: "Ether transactions are not supported by application yet"
+	amount: "0.002"
+	comments: "I like to send it, send it"
+	hash: "0xfa46d2b3c99878f1f9863fcbdb0bc27d220d7065c6528543cbb83ced84487deb"
+}
 ```
 
 ## Signal Messages
 
-**[AIP 6: Signal Messages](https://aips.adamant.im/AIPS/aip-6)** 
+Signal Message is a special message transaction that should be hidden by client applications, but processed by services (f. e. registarion on Push Notification service). Type of message is `3`.
 
-**Message type**= 3
+Signal Messages must be [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages) same way as [Basic Encrypted Messages](#Basic-Encrypted-Messages).
 
-This type of message intended to sent some service information for chats and chatrooms. At ADAMANT's messenger apps such messages wont be shown as a chat's message, but will be interpret as f.e. signal message at push notification at iOS.  
+For additional information refer to [AIP 6: Signal Messages](https://aips.adamant.im/AIPS/aip-6).
 
-### Example of transaction with decrypted message:
-
-```
-
-```

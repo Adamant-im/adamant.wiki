@@ -3,6 +3,14 @@
 A message is locally encrypted on user’s device (using the Curve25519, Salsa20, and Poly1305 cipher algorithms)
 
 
+If a value needs to be encrypted, the following logic is to be applied:
+
+Wrap the value into JSON: { "payload": <your value> }
+Convert the above JSON to string; prefix and suffix the stringified JSON with a random string (alphanumeric ASCII-chars recommended; do not use { or })
+Encrypt the resulting string using NaCL.secretbox. Secret key is a SHA-256 hash of the ADAMANT private key.
+Resulting nonce and encrypted message are wrapped into JSON: { "message": <encrypted message>, "nonce": <nonce> }, which is then saved into the KVS.
+
+
 
 /**
  * Encodes a text message for sending to ADM
