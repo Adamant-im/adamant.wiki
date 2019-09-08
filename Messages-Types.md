@@ -40,7 +40,7 @@ Chat transaction example:
 
 * [Basic Encrypted Messages](#Basic-Encrypted-Messages)
 * [Rich Content Messages](#Rich-Content-Messages)
-** [Crypto Transfer Messages](#Crypto-Transfer-Messages)
+  * [Crypto Transfer Messages](#Crypto-Transfer-Messages)
 * [Signal Messages](#Signal-Messages)
 
 ## Basic Encrypted Messages
@@ -164,3 +164,8 @@ Signal Messages must be [encrypted](https://github.com/Adamant-im/adamant/wiki/E
 
 For additional information refer to [AIP 6: Signal Messages](https://aips.adamant.im/AIPS/aip-6).
 
+# Sending and fetching messages
+
+To fetch messages from ADAMANT blockcahin, use [Chats and Chatrooms](https://github.com/Adamant-im/adamant/wiki/API-Specification#chats-and-chatrooms-1) endpoints.
+
+To send a new message, use [`/api/chats/process`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-chat-message-transaction) endpoint.

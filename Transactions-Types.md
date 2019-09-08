@@ -1,23 +1,29 @@
-To separate transactions by their purpose you can use types of transactions (field `type` at objet `transaction`). At ADAMANT blockchain using 7 variants of type:
+Any transaction in ADAMANT has its `type` and purpose. Though all transactions have [general structure](https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-List-of-Transactions), there are some particularities between `types`.
 
-* [`0` — similar transaction for sending tokens](#Type-0-Sending-tokens)
-* [`2` —  delegate registration](#Type-2-Delegate-registration)
-* [`3` —  voting for delegate at ADAMANT's delegate system](#Type-3-Voting)
-* [`8` —  sending messages (including Rich content) and In-Chat token transfers](#Type-8-Sending-messages)
-* [`9` —  storing data (KVS)](#Type-9-Storing-data)
+# Transaction Types
 
-To interact with transactions you may use [endpont `/ap/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Transactions) 
+ADAMANT's transaction types currently in use:
 
-***
-**NOTE** Read more about ADAMANT's transaction structure at [AIP 10: General transaction structure for API calls](https://aips.adamant.im/AIPS/aip-10)
+* [0 — Token Transfer Transaction](#Type-0-Sending-tokens)
+* [2 — Delegate Registration Transaction](#Type-2-Delegate-registration)
+* [3 — Vote for delegate Transaction](#Type-3-Voting)
+* [8 — Chat/Message Transaction](#Type-8-Sending-messages)
+* [9 — Store data in KVS Transaction](#Type-9-Storing-data)
 
-***
+Read more about ADAMANT's transaction structure and types in [AIP 10: General transaction structure for API calls](https://aips.adamant.im/AIPS/aip-10).
 
-## Type `0`: Sending tokens
+## Type 0: Token Transfer Transaction
 
-Such transaction discribes transafer of ADM token between ADAMANT's accounts at blockchain. At this way field `asset` will be empty.
+Token Transfer Transaction is for transferring ADM tokens between accounts.
 
-### Example of transaction:
+* `type` = 0
+* `amount` — set amount to be transferred in 1/10^8 ADM tokens (1 ADM = 100000000)
+* `fee` = 50000000 (0.5 ADM)
+* `asset` = none
+
+To get `type 0` transactions, use [/api/transactions](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-list-of-transactions) endpoint. To post new transaction, use [/api/transactions/process](https://github.com/Adamant-im/adamant/wiki/API-Specification#Register-Token-Transfer-Transaction) endpoint.
+
+Example:
 
 ```
 	{
@@ -39,17 +45,20 @@ Such transaction discribes transafer of ADM token between ADAMANT's accounts at 
     }
 ``` 
 
-## Type `2`: Delegate registration
+## Type 2: Delegate Registration Transaction
 
-Type of transaction whith helps to indicate ADAMANT accounts signed as delegats at delegat's system of ADAMANT. This transactions will have such spicified field's value as:
+Delegate Registration Transaction creates a new delegete in ADAMANT's blockchain. See also: [How to Become an ADAMANT Delegate](https://medium.com/adamant-im/how-to-become-an-adamant-delegate-745f01d032f).
 
-* `recipientId` = NULL
-* `recipientPublicKey` = NULL
+* `type` = 2
+* `recipientId` = null
+* `recipientPublicKey` = null
 * `amount` = 0
-* `fee` = 300000000000 (fee for registration at ADAMANT delegate system))
-* `asset` = NONE
+* `fee` = 300000000000 (3000 ADM)
+* `asset` = none
 
-### Example of transaction:
+To get `type 2` transactions, see [Delegates and Voting](https://github.com/Adamant-im/adamant/wiki/API-Specification#delegates-and-voting) endpoints. To post new transaction, use [/api/accounts/delegates](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-vote-for-delegate-transaction) endpoint.
+
+Example:
 
 ```
 	{
@@ -71,15 +80,21 @@ Type of transaction whith helps to indicate ADAMANT accounts signed as delegats 
     }
 ```   
 
-## Type `3`: Voting
+## Type 3: Vote for delegate Transaction
 
-Transactions of this type intended to discribe voting activity of ADAMANT account. Specificity of such transactions is that `recipientId` and `senderId` (`senderPublicKey` and `recipientPublicKey`) contains same ADAMANT address (public key). Other spicified field's values are:
+Vote for delegate Transaction used to vote or downvote for delegates. See also: [How to vote for ADAMANT delegates](https://medium.com/adamant-im/how-to-vote-for-adamant-delegates-2b415e694f72).
 
+Transactions of this type intended to discribe voting activity of ADAMANT account. Specificity of such transactions is that ) contains same ADAMANT address (public key). Other spicified field's values are:
+
+* `type` = 3
 * `amount` = 0
-* `fee` = 5000000000 (fee for voting at ADAMANT delegate system)
-* `asset` = NONE
+* `fee` = 5000000000 (50 ADM)
+* `asset` — set publicKeys for upvote and downvote
 
-### Example of transaction:
+To get `type 3` transactions, see [Delegates and Voting](https://github.com/Adamant-im/adamant/wiki/API-Specification#delegates-and-voting) endpoints. To post new transaction, use [/api/accounts/delegates](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-vote-for-delegate-transaction) endpoint.
+
+
+Example:
 
 ```
 	{
@@ -101,16 +116,20 @@ Transactions of this type intended to discribe voting activity of ADAMANT accoun
     }
 ```   
 
-## Type `8`: Sending messages
+## Type 8: Chat/Message Transaction
 
-Transactions of such type contains at `asset` fielt JSON-objet type `chat` with encripted message inside.
+Chat or Message Transactions are used to send messages, rich text and signals between accounts. `Type 8` transactions contains `asset.chat` JSON objects with encrypted content. For understanding message transactions structure and message types, see [[Messages Types]] section.
 
-***
-**NOTE** Get more information about messages at ADAMANT blockchain at [Messages Types page](https://github.com/Adamant-im/adamant/wiki/Messages-Types)
+* `type` = 8
+* `amount` — set `0` for message or integer amount for ADM token transfer with comment
+* `fee` = 100000 (0.001 ADM) per 255 unencrypted symbols for message or 50000000 (0.5 ADM) for ADM token transfer with comment
+* `asset` — set `chat` JSON with encypted message content
 
-***
+Note: Nodes accept maximum encrypted text length of 20480 hex symbols, so approximate maximum unencrypted text length is about 13000 utf-8 symbols.
 
-### Example of transaction:
+To fetch messages from ADAMANT blockcahin, use [Chats and Chatrooms](https://github.com/Adamant-im/adamant/wiki/API-Specification#chats-and-chatrooms-1) endpoints. To send a new message, use [`/api/chats/process`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-chat-message-transaction) endpoint.
+
+Example:
 
 ```
 	{
@@ -140,43 +159,39 @@ Transactions of such type contains at `asset` fielt JSON-objet type `chat` with 
    	}
 ```   
 
-## Type `9`: Storing data
+## Type 9: Store data in KVS Transaction
 
-Transactions of such type contains at `asset` fielt JSON-objet type `key` with encripted information inside (ADAMANT KVS).
+Key-Value Storage (KVS) is a special type of transactions for storing private (encrypted) or public (plain value) data in ADAMANT's blockchain. For understanding KVS, see [[Storing Data in KVS]] section.
 
-***
-**NOTE** Get more information about key value storing at [Storing Data in KVS](https://github.com/Adamant-im/adamant/wiki/Storing-Data-in-KVS)
+* `type` = 9
+* `amount` = 0
+* `fee` = 100000 (0.001 ADM) per 255 unencrypted symbols
+* `asset` — set `state` JSON with content
 
-***
-
-### Example of transaction:
+Example:
 
 ```
-	{
-        "id": "9175562912139726777",
-        "height": 10288885,
-        "blockId": "10475460465898092643",
-        "type": 8,
-        "timestamp": 58773228,
-        "senderPublicKey": "2ac5eef60303003c90f662d89e60570d8661c8ba569e667296f5c7c97a0413ee",
-        "requesterPublicKey": null,
-        "senderId": "U8916295525136600565",
-        "recipientId": "U2707535059340134112",
-        "recipientPublicKey": "5a3c1da429ae925422892e69dc4f0ab6d7ac00cef229d2d992242dcfeca27b91",
+{
+    "success": true,
+    "nodeTimestamp": 63569962,
+    "transaction": {
+        "id": "11325216963059857859",
+        "height": 3377231,
+        "blockId": "14121859709526400688",
+        "type": 9,
+        "timestamp": 23943500,
+        "senderPublicKey": "ac903ab58135cd5f0613a929d876953214d224034b73c33e63bc153d669447f4",
+        "senderId": "U5517006347330072401",
+        "recipientId": null,
+        "recipientPublicKey": null,
         "amount": 0,
         "fee": 100000,
-        "signature": "287dc2554025d8074d674d50ec785d530588e2b828f2d3f29687a4f05c8afc623e185896abc739ea2af8db199ec6e31c57426937343ff5ec154341cee8f72f0a",
-        "signSignature": null,
+        "signature": "4c3bcca1f6c921cef7ce07f4e641f668c5c0660bb6432335d5e2117c7a4d8378b352e7fa4fac3126bd7228f5b9ac5d57100bb161da02f7efc16df9f7e602b10d",
         "signatures": [],
-        "confirmations": null,
-        "asset": {
-            "chat": {
-                "message": "9ae819297240f00bdc3627133c2e41efd27b022fcd0d011dfdda0941ba08399697f3e3bb5c46a43aff714ae1bac616b84617ce446d808523a14f278e5d88909837848e7aa69d9d4f9a95baae56df6ad4c274248d3d01a2cfccae51367dfab265a055d5ce991af654ee418839f94885876638863d172226b0369cd488c5727e6b1a42ba46fed014c1bf586dd2cab3afe7f10cb54864c099a680d5963778c9c4052df305497edc43082a7d60193650c331c6db9c9d9c0c8bbc004e53ac56586331453164b984c57a495810d709c9b984e4f367888d8a8ce1b26f528c1abdec08747e",
-                "own_message": "6802a9e744aa3ba570d7e48fce5fe0f49184d0ce38ea40f7",
-                "type": 1
-            }
-   		}
-   	}
+        "confirmations": 7853315,
+        "asset": {}
+    }
+}
 ```
 
 

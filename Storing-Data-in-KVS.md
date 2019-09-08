@@ -1,4 +1,4 @@
-ADAMANT's Key-Value Storage (KVS) is a special [type of trasactions](https://github.com/Adamant-im/adamant/wiki/Transactions-Types#Type-9-Storing-data) for storing private (encrypted) or public (plain value) data in ADAMANT's blockchain. Examples are [contact list](https://github.com/Adamant-im/adamant/wiki/Working-with-Contact-List) for private data and Ether address for public data.
+ADAMANT's Key-Value Storage (KVS) is a special [type of transactions](https://github.com/Adamant-im/adamant/wiki/Transactions-Types#Type-9-Storing-data) for storing private (encrypted) or public (plain value) data in ADAMANT's blockchain. Examples are [contact list](https://github.com/Adamant-im/adamant/wiki/Working-with-Contact-List) for private data and Ether address for public data.
 
 Related information:
 
@@ -90,9 +90,9 @@ Describes how to store `value` for `key`, incremental (1) or full re-write (0) o
 
 # Storing and fetching KVS data
 
-To fetch KVS data from ADAMANT blockcahin, use `/api/states/get` endpoint.
+To fetch KVS data from ADAMANT blockcahin, use [`/api/states/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-states) endpoint.
 
-To store KVS data in ADAMANT blockcahin, use `/api/states/store` endpoint.
+To store KVS data in ADAMANT blockcahin, use [`/api/states/store`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-store-in-kvs-transaction) endpoint.
 
 
 
