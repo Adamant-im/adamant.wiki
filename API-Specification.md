@@ -1703,7 +1703,7 @@ Use endpoint `/api/states/store` to broadcast transactions of [type 9 — Store 
 - `type` is set to `9`
 - `asset` is filled with `key`, `value` and `type`
 
-If needed, `asset` can be [encrypted](). See [[Storing Data in KVS]].
+If needed, `asset` can be [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages#encrypting-a-kvs-records). See [[Storing Data in KVS]].
 
 Transaction must be [formed and signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
 

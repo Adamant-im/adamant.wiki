@@ -16,8 +16,8 @@ Available filters (may be specific to endpoint):
 Filters available for endponts:
 
 * [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Transactions-1): `blockId`, `fromHeight`, `toHeight`, `minAmount`, `maxAmount`, `senderId`, `recipientId`, `inId`, `type`, `returnAsset`
-* [`/api/chats/get`](): `fromHeight`, `toHeight`, `senderId`, `recipientId`, `inId`, `type`
-* [`/api/chatrooms`](): `type`
+* [`/api/chats/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-chat-transactions): `fromHeight`, `toHeight`, `senderId`, `recipientId`, `inId`, `type`
+* [`/api/chatrooms`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-list-of-chats): `type`
 * [`/api/states/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-States): `fromHeight`, `toHeight`, `senderId`, `key`, `type`
 
 You can use `limit`, `offset`, `orderBy`, `returnAsset` and `withoutDirectTransfers` [options](#Available-options).

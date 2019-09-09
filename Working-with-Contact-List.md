@@ -1,24 +1,41 @@
-bla
+Contact list is a specific case of [KVS record](https://github.com/Adamant-im/adamant/wiki/Storing-Data-in-KVS) in ADAMANT blockchain. Read more in in [AIP 7: Contacts List](https://aips.adamant.im/AIPS/aip-7).
 
+# Storing Contact list
 
-## Storing contact list
+Contacts list is stored as a JSON object in the ADAMANT KVS. This object must be [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages#encrypting-a-kvs-records) and passed as `value` with `key` = `contact_list`.
 
-Key type `contact_list` intended to make ADAMANT apps more useful and comfortable for typical user. 
+The keys of the above JSON are ADAMANT UIDs, values are objects with aliases are stored in the `displayName` property. Example of `value` object for storing Contact list:
 
-***
-**NOTE** Get information about ADAMANT contact list at [AIP 7: Contacts List](https://aips.adamant.im/AIPS/aip-7)
+{
+    "U9821606738809290000": {
+        "displayName": "John Doe"
+    },
+    "U9821606738809290001": {
+        "displayName": "Jane Doe"
+    }
+}
 
+Other properties besides `displayName` may be added to values to store various contact details.
 
-### Saving nicknames
+Example of transaction to store a contact list:
 
-At ADAMANT KVS users can give nicknames to the ADAMANT accounts they chat with. At such case ADAMANT messanger create or upload transaction `type = 9` with `asset` = `state` and parameters:
-`key` — `contact_list`
-`value` — JSON-object with list of data at format: {`ADAMANT address`:`displayName`:{`nickname`}}
-`type` — 0 (at ADAMANT blockchain)
-
-### Saving confidation information 
-
-Key `contact_list` also suits to save some other (different) information. At this way such information must be encrepted and presents at field `value` at format: 
-
-* `message` — encrypted data
-* `nonce` — encrypted nonce
+```
+{
+    "transaction": {
+        "type": 9,
+        "amount": 0,
+        "senderId": "U15677078342684640219",
+        "senderPublicKey": "e16e624fd0...",
+        "asset":{
+            "state":{
+            "key": "contact_list",
+            "value":"{
+                \"message\": \"6df8c172feef228d930130...\",
+                \"nonce\": \"f6c7b76d55db945bb026cd221d5...\"}",
+            "type": 0}
+            },
+        "timestamp": 45603645,
+        "signature": "dbafce549f1..."
+    }
+}
+```

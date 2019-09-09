@@ -77,7 +77,7 @@ adamant.decodeMessage = function (msg, senderPublicKey, privateKey, nonce) {
 }
 ```
 
-# Encrypting a KVS records
+# Encrypting a KVS record
 
 If `value` needs to be encrypted, the following flow applied:
 
