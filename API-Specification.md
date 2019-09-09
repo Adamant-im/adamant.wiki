@@ -71,7 +71,7 @@ List of endpoints useful in work with ADAMANT chain in general.
 * [Get Blockchain and Network Status](#Get-Blockchain-and-Network-Status)
 ***
 
-### [States: Key-Value Storage (KVS)](#States-1)
+### [States: Key-Value Storage (KVS)](#states-key-value-storage-kvs-1)
 
 Endpoints intended to store data in ADAMANT Key-Value Storage (KVS).
 
