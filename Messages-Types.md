@@ -9,7 +9,7 @@ Read more about Chatrooms in [AIP 14: Chatrooms API](https://aips.adamant.im/AIP
 Chat [transaction](https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-List-of-Transactions) is of type `8` and 
 contains `asset` field with `chat` object:
 
-* `message` — [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages) message
+* `message` — [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages#encrypting-a-message) message
 * `own_message` — nonce
 * `type` — type of chat message
 

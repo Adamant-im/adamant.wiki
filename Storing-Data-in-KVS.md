@@ -10,9 +10,9 @@ Related information:
 KVS [transaction](https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-List-of-Transactions) is of type `9` and 
 contains `asset` field with `state` object:
 
-* [`key`](KVS-keys) — describes contents of KVS record
-* [`value`](KVS-data) — is data for key. Can be private (encrypted) or public (plain value).
-* [`type`](KVS-store-types) — incremental data or full re-write of previous values. 
+* [`key`](#KVS-keys) — describes contents of KVS record
+* [`value`](#KVS-data) — is data for key. Can be private (encrypted) or public (plain value).
+* [`type`](#KVS-store-types) — incremental data or full re-write of previous values. 
 
 Example transaction that writes public Ether address for U11977883563659338220:
 

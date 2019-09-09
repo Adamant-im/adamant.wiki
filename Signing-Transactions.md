@@ -127,6 +127,6 @@ adamant.sign = function (hash, keypair) {
 
 # Broadcasting a transaction
 
-When transaction is formed and signed, it can be broadcasted to the network using [correspondent POST endpoint](https://github.com/Adamant-im/adamant/wiki/API-Specification).
+When transaction is formed and signed, it can be broadcasted to the network using [POST endpoint](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-transaction).
 
 Put `Content-Type: application/json; charset=utf-8` in request header.
