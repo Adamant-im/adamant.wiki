@@ -103,7 +103,6 @@ List of endpoints intended to work with chats and chatrooms in ADAMANT blockchai
 See also:
 * [Chats and Messages Types](https://github.com/Adamant-im/adamant/wiki/Messages-Types)
 
-
 ***
 
 # Account
@@ -1396,19 +1395,20 @@ GET api/transactions/get?id={id}
 
 ### Example
 ```
-GET https://endless.adamant.im/api/transactions/get?id=12154642911137703318
+GET https://ahead.adamant.im/api/transactions/get?id=12154642911137703318&returnAsset=1
 ```
 
 ### Answer example
 ```
 {
     "success": true,
-    "nodeTimestamp": 58053524,
+    "nodeTimestamp": 63652999,
     "transaction": {
         "id": "12154642911137703318",
         "height": 3245671,
         "blockId": "13885000778367150465",
         "type": 8,
+        "block_timestamp": 23284520,
         "timestamp": 23284514,
         "senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
         "senderId": "U15423595369615486571",
@@ -1418,8 +1418,14 @@ GET https://endless.adamant.im/api/transactions/get?id=12154642911137703318
         "fee": 100000,
         "signature": "8c846fbd41b84635283096bb5833745886760776a433bb050505aaf045efb0f97ce69cd9f108dc4e58392bb507848e1e75d6ea203e7c7904881c44d0f61e2901",
         "signatures": [],
-        "confirmations": 6900880,
-        "asset": {}
+        "confirmations": 8001268,
+        "asset": {
+            "chat": {
+                "message": "6ef39d1034b368bd731c7bcbaa820f0e501bbfb1d1b15e2ffa4bd8421836fe87be10e32342e183d3",
+                "own_message": "a23419efa40a9e340741325d0f5db508959c330af51e37fe",
+                "type": 1
+            }
+        }
     }
 }
 ```
@@ -1914,58 +1920,73 @@ GET /api/chatrooms/{ADAMANT_address}/{ADAMANT_address}
 
 ### Example
 ```
-GET https://endless.adamant.im/api/chatrooms/U8916295525136600565/U2707535059340134112
+GET https://endless.adamant.im/api/chatrooms/U8916295525136600565/U2707535059340134112?limit=2
 ```
 
 ### Answer example
 ```
 {
     "success": true,
-    "nodeTimestamp": 58848327,
-    "messages": [{
-        "id": "8155501380173522589",
-        "height": 10288884,
-        "blockId": "4595637117757620800",
-        "type": 0,
-        "timestamp": 58773230,
-        "senderPublicKey": "2ac5eef60303003c90f662d89e60570d8661c8ba569e667296f5c7c97a0413ee",
-        "requesterPublicKey": null,
-        "senderId": "U8916295525136600565",
-        "recipientId": "U2707535059340134112",
-        "recipientPublicKey": "5a3c1da429ae925422892e69dc4f0ab6d7ac00cef229d2d992242dcfeca27b91",
-        "amount": 1750000000,
-        "fee": 50000000,
-        "signature": "abf7966546cd99efaa81a126c96f4f38bc9d5969c20440bd7e64fe3f20cfc72a3fef39470d0cccf273f76e2861c79415789366991781f29ab7a82ff1e96b420d",
-        "signSignature": null,
-        "signatures": [],
-        "confirmations": null,
-        "asset": {}
-    }, {
-        "id": "9175562912139726777",
-        "height": 10288885,
-        "blockId": "10475460465898092643",
-        "type": 8,
-        "timestamp": 58773228,
-        "senderPublicKey": "2ac5eef60303003c90f662d89e60570d8661c8ba569e667296f5c7c97a0413ee",
-        "requesterPublicKey": null,
-        "senderId": "U8916295525136600565",
-        "recipientId": "U2707535059340134112",
-        "recipientPublicKey": "5a3c1da429ae925422892e69dc4f0ab6d7ac00cef229d2d992242dcfeca27b91",
-        "amount": 0,
-        "fee": 100000,
-        "signature": "287dc2554025d8074d674d50ec785d530588e2b828f2d3f29687a4f05c8afc623e185896abc739ea2af8db199ec6e31c57426937343ff5ec154341cee8f72f0a",
-        "signSignature": null,
-        "signatures": [],
-        "confirmations": null,
-        "asset": {
-            "chat": {
-                "message": "9ae819297240f00bdc3627133c2e41efd27b022fcd0d011dfdda0941ba08399697f3e3bb5c46a43aff714ae1bac616b84617ce446d808523a14f278e5d88909837848e7aa69d9d4f9a95baae56df6ad4c274248d3d01a2cfccae51367dfab265a055d5ce991af654ee418839f94885876638863d172226b0369cd488c5727e6b1a42ba46fed014c1bf586dd2cab3afe7f10cb54864c099a680d5963778c9c4052df305497edc43082a7d60193650c331c6db9c9d9c0c8bbc004e53ac56586331453164b984c57a495810d709c9b984e4f367888d8a8ce1b26f528c1abdec08747e",
-                "own_message": "6802a9e744aa3ba570d7e48fce5fe0f49184d0ce38ea40f7",
-                "type": 1
+    "nodeTimestamp": 63653142,
+    "messages": [
+        {
+            "id": "8155501380173522589",
+            "height": 10288884,
+            "blockId": "4595637117757620800",
+            "type": 0,
+            "block_timestamp": 58773240,
+            "timestamp": 58773230,
+            "senderPublicKey": "2ac5eef60303003c90f662d89e60570d8661c8ba569e667296f5c7c97a0413ee",
+            "requesterPublicKey": null,
+            "senderId": "U8916295525136600565",
+            "recipientId": "U2707535059340134112",
+            "recipientPublicKey": "5a3c1da429ae925422892e69dc4f0ab6d7ac00cef229d2d992242dcfeca27b91",
+            "amount": 1750000000,
+            "fee": 50000000,
+            "signature": "abf7966546cd99efaa81a...",
+            "signSignature": null,
+            "signatures": [],
+            "confirmations": null,
+            "asset": {}
+        },
+        {
+            "id": "9175562912139726777",
+            "height": 10288885,
+            "blockId": "10475460465898092643",
+            "type": 8,
+            "block_timestamp": 58773245,
+            "timestamp": 58773228,
+            "senderPublicKey": "2ac5eef60303003c90f662d89e60570d8661c8ba569e667296f5c7c97a0413ee",
+            "requesterPublicKey": null,
+            "senderId": "U8916295525136600565",
+            "recipientId": "U2707535059340134112",
+            "recipientPublicKey": "5a3c1da429ae925422892e69dc4f0ab6d7ac00cef229d2d992242dcfeca27b91",
+            "amount": 0,
+            "fee": 100000,
+            "signature": "287dc2554025d8074d...",
+            "signSignature": null,
+            "signatures": [],
+            "confirmations": null,
+            "asset": {
+                "chat": {
+                    "message": "9ae819297240f00b...",
+                    "own_message": "6802a9e744aa3ba570d7e48fce5fe0f49184d0ce38ea40f7",
+                    "type": 1
+                }
             }
         }
-    },...],
-    "count": "12"
+    ],
+    "participants": [
+        {
+            "address": "U8916295525136600565",
+            "publicKey": "2ac5eef60303003c90f662d89e60570d8661c8ba569e667296f5c7c97a0413ee"
+        },
+        {
+            "address": "U2707535059340134112",
+            "publicKey": "5a3c1da429ae925422892e69dc4f0ab6d7ac00cef229d2d992242dcfeca27b91"
+        }
+    ],
+    "count": "7"
 }
 ```
 
@@ -1993,13 +2014,14 @@ GET https://endless.adamant.im/api/chats/get?senderId=U14236667426471084862&type
 ```
 {
     "success": true,
-    "nodeTimestamp": 63419654,
+    "nodeTimestamp": 63653208,
     "transactions": [
         {
             "id": "18398086748267364739",
             "height": 9108352,
             "blockId": "8710389658301166851",
             "type": 8,
+            "block_timestamp": 52843040,
             "timestamp": 52842993,
             "senderPublicKey": "8cd9631f9f634a361ea3b85cbd0df882633e39e7d26d7bc615bbcf75e41524ef",
             "requesterPublicKey": null,
@@ -2008,13 +2030,13 @@ GET https://endless.adamant.im/api/chats/get?senderId=U14236667426471084862&type
             "recipientPublicKey": null,
             "amount": 0,
             "fee": 100000,
-            "signature": "f559262305b34faa486418d9309c5a9892bf814a994c29cb432f7623f0ac64861b02c8ddd7b53893215225b24269e2e4db12665c569bf3a0f34c0191f679f50b",
+            "signature": "f559262305b34faa48...",
             "signSignature": null,
             "signatures": [],
             "confirmations": null,
             "asset": {
                 "chat": {
-                    "message": "61321be1e782c01a6876cb73503f83b1ecb278867f4fe9c66ef696677871c7a0a0a93393821db2f18a1450c1dcafe1283f370d0816c28885d41e73102b531496c429d6afeb8f4a9332e34b5c734fbd5d576d01ea09729ccc6b7b345149b2cd38b7db40ff8a7c5532cb043be65d6652e19c54622f9988a4cc477583b23410105911e1118fa43c364328adca6285494131db5d69e791fd6623003f382b3a4fca977e14057be9a5dd4f62149d5a9c7d340fdf9f5eac42d1dfdb757ca055473f860a050f7650d5cf60a3e4935fe7032dd67b29f32e439f6a27d33c52f297867c94cbc5ff9386",
+                    "message": "61321be1e7...",
                     "own_message": "875836287f50328027f6bbddbec9c2c020692da371c70d04",
                     "type": 3
                 }
@@ -2025,6 +2047,7 @@ GET https://endless.adamant.im/api/chats/get?senderId=U14236667426471084862&type
             "height": 10473512,
             "blockId": "16237611910269371025",
             "type": 8,
+            "block_timestamp": 59706995,
             "timestamp": 59706978,
             "senderPublicKey": "8cd9631f9f634a361ea3b85cbd0df882633e39e7d26d7bc615bbcf75e41524ef",
             "requesterPublicKey": null,
@@ -2033,13 +2056,13 @@ GET https://endless.adamant.im/api/chats/get?senderId=U14236667426471084862&type
             "recipientPublicKey": null,
             "amount": 0,
             "fee": 100000,
-            "signature": "ce19bfd3a00b97e6ff0581f2f84bb69d58566d0de4f8dbb89364f918c069747f82f2a33a2fd9eedd8f1242c4e6e9c89907eb4ea9e3d7ee3cd5ca01b2b4149a0b",
+            "signature": "ce19bfd3a00b97e6...",
             "signSignature": null,
             "signatures": [],
             "confirmations": null,
             "asset": {
                 "chat": {
-                    "message": "be0b5367c7c646fc7d34aafdd39332460b3ff7045438b3fe0a57e694a73eaeef0a0b39f59ef2b9b620a821ca53cd5bd082f715eae2df059d957d654cd3ce316438be040927f1168154b56069087818b9cb6d927adac597271d1cdf3744072eee5209466a4fe3dff3d0e59c1ac080c46a4549b0cdf3475d4a9cfdba1f40121f7bd675cd118f126e3e971741b6160b1acba7657f6704d657ced3a7d04147f5777b39c9ee9f490f709b66ca46cce3e47c729da276801acf0761858b602adaaded6be1198250c33aad16c10a4cc8aecff2e4f0fd7bbf4c9b9040c62c40173b3af0a16d",
+                    "message": "be0b5367c7c646fc7d3...",
                     "own_message": "5682385d31ec3814d6c45b7196a9407f38d6c235e87dec84",
                     "type": 3
                 }
@@ -2051,3 +2074,53 @@ GET https://endless.adamant.im/api/chats/get?senderId=U14236667426471084862&type
 ```
 
 ## Register Chat Message Transaction
+
+### Description
+
+Use endpoint `/api/chats/process` to broadcast transactions of [type 8 — Сhat/Message](https://github.com/Adamant-im/adamant/wiki/Transactions-Types#type-8-chatmessage-transaction).
+
+Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where `asset.chat` includes encrypted `message`, nonce `own_message` and message `type`.
+
+`message` contents depends on its [`type`](https://github.com/Adamant-im/adamant/wiki/Messages-Types), must be [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages), and then transaction must be [formed and signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
+
+As a success result you'll get id of transaction registered in ADAMANT blockchain.
+
+### Endpoint Format
+
+```
+POST /api/chats/process
+```
+
+### Example
+
+```
+POST https://endless.adamant.im/api/chats/process
+
+{
+    "transaction": {
+        "type": 8,
+        "amount": 0,
+        "senderId": "U13246415250845952364",
+        "senderPublicKey": "a448d99d5da6907dd022c62723f30971f4c1b5b79441da7f5e67f39d545f755e",
+        "asset": {
+            "chat": {
+                "message": "f96383619244c7e06f39f592b55cc551acc72710",
+                "own_message": "d0801b9a647fd1469883f918ec616241c79d6f6f7914ddb0",
+                "type": 1
+            }
+        },
+        "recipientId": "U15677078342684640219",
+        "timestamp": 63652706,
+        "signature": "9d35f06fa5b80df650bc4bdfac25974fecacb53de67d25b485f674102f77205ac1e161b13ddad98f1dd7ae0016cceaa254f401c0ee359e45e982e32b1e4fcf0b"
+    }
+}
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 63652705,
+    "transactionId": "2515012750420367858"
+}
+```

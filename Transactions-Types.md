@@ -4,11 +4,11 @@ Any transaction in ADAMANT has its `type` and purpose. Though all transactions h
 
 ADAMANT's transaction types currently in use:
 
-* [0 — Token Transfer Transaction](#Type-0-Sending-tokens)
-* [2 — Delegate Registration Transaction](#Type-2-Delegate-registration)
-* [3 — Vote for delegate Transaction](#Type-3-Voting)
-* [8 — Chat/Message Transaction](#Type-8-Sending-messages)
-* [9 — Store data in KVS Transaction](#Type-9-Storing-data)
+* [0 — Token Transfer Transaction](#type-0-token-transfer-transaction)
+* [2 — Delegate Registration Transaction](#type-2-delegate-registration-transaction)
+* [3 — Vote for delegate Transaction](#type-3-vote-for-delegate-transaction)
+* [8 — Chat/Message Transaction](#type-8-chatmessage-transaction)
+* [9 — Store data in KVS Transaction](#type-9-store-data-in-kvs-transaction)
 
 Read more about ADAMANT's transaction structure and types in [AIP 10: General transaction structure for API calls](https://aips.adamant.im/AIPS/aip-10).
 
@@ -26,11 +26,15 @@ To get `type 0` transactions, use [/api/transactions](https://github.com/Adamant
 Example:
 
 ```
-	{
+{
+    "success": true,
+    "nodeTimestamp": 63653372,
+    "transaction": {
         "id": "18403419073955198807",
         "height": 3246897,
         "blockId": "1696318970118109075",
         "type": 0,
+        "block_timestamp": 23290655,
         "timestamp": 23290649,
         "senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
         "senderId": "U15423595369615486571",
@@ -40,9 +44,10 @@ Example:
         "fee": 50000000,
         "signature": "c325f8c9d727f42b37451c80d247a3306cfa79f49eb4beae18c5e5ab11be29dc4a137959522b363bf82a5fb0bb91c96001be41ec465a5b68295fe184b673100d",
         "signatures": [],
-        "confirmations": 7258092,
+        "confirmations": 8000117,
         "asset": {}
     }
+}
 ``` 
 
 ## Type 2: Delegate Registration Transaction
