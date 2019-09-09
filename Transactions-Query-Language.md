@@ -102,7 +102,7 @@ Options can be combined.
 
 ## `limit`
 
-Limits returned items count. Default is 100 for transactions and 25 for chatrooms. 
+Limits returned items count. Default is 100 for transactions and 25 for Chatrooms. 
 
 Example: `https://endless.adamant.im/api/transactions?limit=2`
 
