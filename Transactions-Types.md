@@ -54,14 +54,17 @@ Delegate Registration Transaction creates a new delegete in ADAMANT's blockchain
 * `recipientPublicKey` = null
 * `amount` = 0
 * `fee` = 300000000000 (3000 ADM)
-* `asset` = none
+* `asset` — set delegat's info
 
 To get `type 2` transactions, see [Delegates and Voting](https://github.com/Adamant-im/adamant/wiki/API-Specification#delegates-and-voting) endpoints. To post new transaction, use [/api/accounts/delegates](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-vote-for-delegate-transaction) endpoint.
 
 Example:
 
 ```
-	{
+{
+    "success": true,
+    "nodeTimestamp": 63646785,
+    "transaction": {
         "id": "9970337616987571803",
         "height": 9130911,
         "blockId": "2640582970042287242",
@@ -75,9 +78,16 @@ Example:
         "fee": 300000000000,
         "signature": "07180f9934394af1223f607dffb6d4a27229ecadbef5dd1a8bc32f27f8778915ecbe1af052b8bb4e38dc1fb8d62207956e257ad63ec10cd590f4f1ca6f12720a",
         "signatures": [],
-        "confirmations": 1373678,
-        "asset": {}
+        "confirmations": 2114803,
+        "asset": {
+            "delegate": {
+                "username": "mawi",
+                "publicKey": "6b99151b0e79146a40ab7f6f065e9e2f354fe1e64af8bc35bfa7f5fa5f510ee3",
+                "address": "U2850997466368415658"
+            }
+        }
     }
+}
 ```   
 
 ## Type 3: Vote for delegate Transaction
@@ -97,7 +107,10 @@ To get `type 3` transactions, see [Delegates and Voting](https://github.com/Adam
 Example:
 
 ```
-	{
+{
+    "success": true,
+    "nodeTimestamp": 63585715,
+    "transaction": {
         "id": "9888167852341777698",
         "height": 10488572,
         "blockId": "16481510969712463150",
@@ -111,9 +124,20 @@ Example:
         "fee": 5000000000,
         "signature": "fe199a4a5790186c1c482c6f5c0de5b7baa0a66e4b97abcb96f47e197880ea8333dc57e1b497e32eabdb157ac834dbd85d58d7c550e8aabe208af79026279c04",
         "signatures": [],
-        "confirmations": 16153,
-        "asset": {}
+        "confirmations": 745088,
+        "asset": {
+            "votes": [
+                "-c0c580c3fb89409f32181fef58935f286f0c1bbf61bd727084ed915b3a4bc95b"
+            ]
+        },
+        "votes": {
+            "added": [],
+            "deleted": [
+                "c0c580c3fb89409f32181fef58935f286f0c1bbf61bd727084ed915b3a4bc95b"
+            ]
+        }
     }
+}
 ```   
 
 ## Type 8: Chat/Message Transaction
@@ -168,12 +192,14 @@ Key-Value Storage (KVS) is a special type of transactions for storing private (e
 * `fee` = 100000 (0.001 ADM) per 255 unencrypted symbols
 * `asset` — set `state` JSON with content
 
+To fetch KVS data from ADAMANT blockcahin, use [`/api/states/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-states) endpoint. To store KVS data in ADAMANT blockcahin, use [`/api/states/store`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-store-in-kvs-transaction) endpoint.
+
 Example:
 
 ```
 {
     "success": true,
-    "nodeTimestamp": 63569962,
+    "nodeTimestamp": 63585642,
     "transaction": {
         "id": "11325216963059857859",
         "height": 3377231,
@@ -188,8 +214,14 @@ Example:
         "fee": 100000,
         "signature": "4c3bcca1f6c921cef7ce07f4e641f668c5c0660bb6432335d5e2117c7a4d8378b352e7fa4fac3126bd7228f5b9ac5d57100bb161da02f7efc16df9f7e602b10d",
         "signatures": [],
-        "confirmations": 7853315,
-        "asset": {}
+        "confirmations": 7856415,
+        "asset": {
+            "state": {
+                "value": "0x2391EEaEc07B927D2BA4Fa5cB3cE4b490Fa6fffC",
+                "key": "eth:address",
+                "type": 0
+            }
+        }
     }
 }
 ```

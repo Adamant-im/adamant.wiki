@@ -734,7 +734,7 @@ Use endpoint `/api/accounts/delegates` to broadcast transactions of [type 3 — 
 
 - `type` is set to `3`
 - `senderId` = `recepientId`, ADAMANT address of account who votes
-- `asset` includes array with publicKeys. For upvote, add leading `+` to delegate's publicKey. For downvote, add leading `-` to delegate's publicKey.
+- `asset` respresets `votes` array with publicKeys. For upvote, add leading `+` to delegate's publicKey. For downvote, add leading `-` to delegate's publicKey.
 
 Transaction must be [formed and signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
 
@@ -1302,7 +1302,7 @@ Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 
 Every action in ADAMANT, a blockchain messenger, is a transaction — f. e., sending tokens, voting for delegate, storing contact list, or sending a message. See [[Transactions Types]].
 
-Transactions can by fetched with filtering and options using [[Transactions Query Language]].
+Transactions can by fetched with filtering and options using [[Transactions Query Language]]. To receive `asset` contents, set `returnAsset` to `1`.
 
 ## Get List of Transactions	
 
@@ -1340,45 +1340,47 @@ GET https://endless.adamant.im/api/transactions?minAmount=100000000000001&and:fr
 ### Answer example
 ```
 {
-  "success": true,
-  "nodeTimestamp": 63072434,
-  "transactions": [
-    {
-      "id": "12674161732466026451",
-      "height": 9217458,
-      "blockId": "15250178013526556630",
-      "type": 0,
-      "timestamp": 53390435,
-      "senderPublicKey": "5facff4040e58f795937b320d71f17b7dabd02b266e830e8221cc33c6c72b2fe",
-      "senderId": "U7104359262951567572",
-      "recipientId": "U16378809570766386158",
-      "recipientPublicKey": "622eee1e4be29239226c69f6b816f61d49175f8914a338aa8407e0b731c8cb3d",
-      "amount": 117829200000000,
-      "fee": 50000000,
-      "signature": "ae25757c4acd0d84463bc34d684020945372d3ab6a39472645b563b7cd9b49df7d58ef39b25424a8804fee8a593c03d5bc7d4ad7adb84eb9dd138847f6633d0a",
-      "signatures": [],
-      "confirmations": 1916351,
-      "asset": {}
-    },
-    {
-      "id": "5182589884055252311",
-      "height": 2190516,
-      "blockId": "2522070628907701171",
-      "type": 0,
-      "timestamp": 17961832,
-      "senderPublicKey": "1e214309cc659646ecf1d90fa37be23fe76854a76e3b4da9e4d6b65a718baf8b",
-      "senderId": "U7047165086065693428",
-      "recipientId": "U16513612069499070964",
-      "recipientPublicKey": "be21e72ecda26b04cd0eef3c3939f24268e464b880300e571be5b26c56e244ab",
-      "amount": 283050000000000,
-      "fee": 50000000,
-      "signature": "46d285c139b5303c0f615e4d934d4f977881190e872ab0e7e92395e9122447e34b2bd69a21ca2cb6752685e02e0e019d27e4af9ff1bddb48b1ffd589f724b106",
-      "signatures": [],
-      "confirmations": 8943293,
-      "asset": {}
-    }
-  ],
-  "count": "6"
+    "success": true,
+    "nodeTimestamp": 63647315,
+    "transactions": [
+        {
+            "id": "15161295239237781653",
+            "height": 7585271,
+            "blockId": "16391508373936326027",
+            "type": 8,
+            "block_timestamp": 45182260,
+            "timestamp": 45182254,
+            "senderPublicKey": "bd39cc708499ae91b937083463fce5e0668c2b37e78df28f69d132fce51d49ed",
+            "senderId": "U16023712506749300952",
+            "recipientId": "U17653312780572073341",
+            "recipientPublicKey": "23d27f616e304ef2046a60b762683b8dabebe0d8fc26e5ecdb1d5f3d291dbe21",
+            "amount": 204921300000000,
+            "fee": 50000000,
+            "signature": "3c8e551f60fedb81e52835c69e8b158eb1b8b3c89a04d3df5adc0d99017ffbcb06a7b16ad76d519f80df019c930960317a67e8d18ab1e85e575c9470000cf607",
+            "signatures": [],
+            "confirmations": 3660548,
+            "asset": {}
+        },
+        {
+            "id": "273812757049414072",
+            "height": 5022045,
+            "blockId": "3228763343382065625",
+            "type": 0,
+            "block_timestamp": 32283395,
+            "timestamp": 32283382,
+            "senderPublicKey": "1e214309cc659646ecf1d90fa37be23fe76854a76e3b4da9e4d6b65a718baf8b",
+            "senderId": "U7047165086065693428",
+            "recipientId": "U11420099101614271169",
+            "recipientPublicKey": "b29420b8ee7a678b49c2f4b41e614e32a7149ac7f8b81cc174611daefe9636cf",
+            "amount": 600000000000000,
+            "fee": 50000000,
+            "signature": "2a6b51058b4d4a6312f32d4a6c14f1cc77f8c581e1f02ad8c13aeaa77880edd7e66ce150ffaeef2f541ad8366849f32710f66a6b95b3d2c9291f6fcdf045a50e",
+            "signatures": [],
+            "confirmations": 6223774,
+            "asset": {}
+        }
+    ],
+    "count": "6"
 }
 ```
 
@@ -1695,13 +1697,14 @@ GET https://endless.adamant.im/api/states/get?key=eth:address&senderId=U14236667
 ```
 {
     "success": true,
-    "nodeTimestamp": 63404309,
+    "nodeTimestamp": 63647706,
     "transactions": [
         {
             "id": "13920471299012339255",
             "height": 6361977,
             "blockId": "14557933175886918347",
             "type": 9,
+            "block_timestamp": 39015790,
             "timestamp": 39015780,
             "senderPublicKey": "8cd9631f9f634a361ea3b85cbd0df882633e39e7d26d7bc615bbcf75e41524ef",
             "requesterPublicKey": null,
@@ -1818,62 +1821,73 @@ GET https://endless.adamant.im/api/chatrooms/U839357947177758191
 ```
 {
     "success": true,
-    "nodeTimestamp": 58847861,
-    "chats": [{
-        "lastTransaction": {
-            "id": "438452752317142988",
-            "height": 10224582,
-            "blockId": "5808058151912629759",
-            "type": 8,
-            "timestamp": 58449055,
-            "senderPublicKey": "12d6b3f80221a2b0b6d2ef07ae33fce28204c1906ec1bba1d15be693d3353ec4",
-            "senderId": "U839357947177758191",
-            "recipientId": "U18018989827016540480",
-            "recipientPublicKey": "ec48de9b438ae9f12e271ba28d56eb0b3f3bba7b120df7685eddda97c9f79160",
-            "amount": 0,
-            "fee": 100000,
-            "signatures": [],
-            "confirmations": null,
-            "asset": {
-                "chat": {
-                    "message": "3e5314dfc9a1095eb874d76cd878ea5a8420ab2a",
-                    "own_message": "e26b9454b0927c904863e44bca30aa4d05bf3ee3f9084976",
-                    "type": 1
+    "nodeTimestamp": 63647775,
+    "chats": [
+        {
+            "lastTransaction": {
+                "id": "438452752317142988",
+                "height": 10224582,
+                "blockId": "5808058151912629759",
+                "type": 8,
+                "block_timestamp": 58449060,
+                "timestamp": 58449055,
+                "senderPublicKey": "12d6b3f80221a2b0b6d2ef07ae33fce28204c1906ec1bba1d15be693d3353ec4",
+                "senderId": "U839357947177758191",
+                "recipientId": "U18018989827016540480",
+                "recipientPublicKey": "ec48de9b438ae9f12e271ba28d56eb0b3f3bba7b120df7685eddda97c9f79160",
+                "amount": 0,
+                "fee": 100000,
+                "signatures": [],
+                "confirmations": null,
+                "asset": {
+                    "chat": {
+                        "message": "3e5314dfc9a1095eb874d76cd878ea5a8420ab2a",
+                        "own_message": "e26b9454b0927c904863e44bca30aa4d05bf3ee3f9084976",
+                        "type": 1
+                    }
                 }
-            }
+            },
+            "participants": [
+                {
+                    "address": "U839357947177758191",
+                    "publicKey": "12d6b3f80221a2b0b6d2ef07ae33fce28204c1906ec1bba1d15be693d3353ec4"
+                },
+                {
+                    "address": "U18018989827016540480",
+                    "publicKey": "ec48de9b438ae9f12e271ba28d56eb0b3f3bba7b120df7685eddda97c9f79160"
+                }
+            ]
         },
-        "participants": [{
-            "address": "U839357947177758191",
-            "publicKey": "12d6b3f80221a2b0b6d2ef07ae33fce28204c1906ec1bba1d15be693d3353ec4"
-        }, {
-            "address": "U18018989827016540480",
-            "publicKey": "ec48de9b438ae9f12e271ba28d56eb0b3f3bba7b120df7685eddda97c9f79160"
-        }]
-    }, {
-        "lastTransaction": {
-            "id": "6066206090642273254",
-            "height": 10224570,
-            "blockId": "8748908063639223318",
-            "type": 0,
-            "timestamp": 58448986,
-            "senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
-            "senderId": "U15423595369615486571",
-            "recipientId": "U839357947177758191",
-            "recipientPublicKey": "12d6b3f80221a2b0b6d2ef07ae33fce28204c1906ec1bba1d15be693d3353ec4",
-            "amount": 10000000,
-            "fee": 50000000,
-            "signatures": [],
-            "confirmations": null,
-            "asset": {}
-        },
-        "participants": [{
-            "address": "U15423595369615486571",
-            "publicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6"
-        }, {
-            "address": "U839357947177758191",
-            "publicKey": "12d6b3f80221a2b0b6d2ef07ae33fce28204c1906ec1bba1d15be693d3353ec4"
-        }]
-    }],
+        {
+            "lastTransaction": {
+                "id": "6066206090642273254",
+                "height": 10224570,
+                "blockId": "8748908063639223318",
+                "type": 0,
+                "block_timestamp": 58449000,
+                "timestamp": 58448986,
+                "senderPublicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6",
+                "senderId": "U15423595369615486571",
+                "recipientId": "U839357947177758191",
+                "recipientPublicKey": "12d6b3f80221a2b0b6d2ef07ae33fce28204c1906ec1bba1d15be693d3353ec4",
+                "amount": 10000000,
+                "fee": 50000000,
+                "signatures": [],
+                "confirmations": null,
+                "asset": {}
+            },
+            "participants": [
+                {
+                    "address": "U15423595369615486571",
+                    "publicKey": "cdab95b082b9774bd975677c868261618c7ce7bea97d02e0f56d483e30c077b6"
+                },
+                {
+                    "address": "U839357947177758191",
+                    "publicKey": "12d6b3f80221a2b0b6d2ef07ae33fce28204c1906ec1bba1d15be693d3353ec4"
+                }
+            ]
+        }
+    ],
     "count": "2"
 }
 ```

@@ -15,12 +15,12 @@ Available filters (may be specific to endpoint):
 
 Filters available for endponts:
 
-* [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Transactions-1): `blockId`, `fromHeight`, `toHeight`, `minAmount`, `maxAmount`, `senderId`, `recipientId`, `inId`, `type`
+* [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Transactions-1): `blockId`, `fromHeight`, `toHeight`, `minAmount`, `maxAmount`, `senderId`, `recipientId`, `inId`, `type`, `returnAsset`
 * [`/api/chats/get`](): `fromHeight`, `toHeight`, `senderId`, `recipientId`, `inId`, `type`
 * [`/api/chatrooms`](): `type`
 * [`/api/states/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-States): `fromHeight`, `toHeight`, `senderId`, `key`, `type`
 
-You can use `limit`, `offset`, `orderBy` and `withoutDirectTransfers` [options](#Available-options).
+You can use `limit`, `offset`, `orderBy`, `returnAsset` and `withoutDirectTransfers` [options](#Available-options).
 
 Filters and options can be joined: [Combine filters and options](#Combine-filters-and-options).
 
@@ -118,11 +118,19 @@ Ordering request results by fieldname.
 
 Example: `https://endless.adamant.im/api/transactions?orderBy=timestamp:desc`
 
+## `returnAsset`
+
+Get transaction's `asset` when set to `1`. Default is `0`.
+
+**NOTE**: Available for `/api/transactions` endpoint only. Endpoints `/api/chats/get`, `/api/chatrooms` and `/api/states/get` always do return `asset` field.
+
+Example: `https://endless.adamant.im/api/transactions/get?id=13920471299012339255&returnAsset=1`
+
 ## `withoutDirectTransfers`
 
 When set to `true`, excludes type `0` transactions (direct token transfers) from results. Default is `false`.
 
-**NOTE**: Available for `/api/chatrooms` endpont only.
+**NOTE**: Available for `/api/chatrooms` endpoint only.
 
 Example: `https://endless.adamant.im/api/chatrooms/U2707535059340134112?withoutDirectTransfers=true`
 

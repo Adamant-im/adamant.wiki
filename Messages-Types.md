@@ -102,6 +102,7 @@ For additional information refer to [AIP 5: Rich Content Messages](https://aips.
 
 Example:
 
+```
 {
     "transaction": {
         "type": 8,
@@ -120,6 +121,7 @@ Example:
         "signature": "8fc2a54604109a6fcdccec2..."
     }
 }
+```
 
 ### Crypto Transfer Messages
 
