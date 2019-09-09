@@ -78,8 +78,8 @@ Example: `http://endless.adamant.im/api/transactions?inId=U100739400829575109`
 
 Parameter meaning depends on enpoint:
 
-* `/api/transactions`: Get transactions of specified type. See [[Transactions Types]]. If type is not set, all types of transactions will be returned.
-* `/api/chats/get` and `/api/chatrooms`: Get messages of specified type. See [ADAMANT messages types](https://github.com/Adamant-im/adamant/wiki/Messages-Types). If type is not set, all types of messages will be returned.
+* `/api/transactions`: Get transactions of specified type. See [[Transaction Types]]. If type is not set, all types of transactions will be returned.
+* `/api/chats/get` and `/api/chatrooms`: Get messages of specified type. See [ADAMANT Message Types](https://github.com/Adamant-im/adamant/wiki/Messages-Types). If type is not set, all types of messages will be returned.
 * `/api/states/get`: Get KVS records of incremental or full re-write of previous values. Default is 0. See [AIP 11: Behavior for KVS data](https://aips.adamant.im/AIPS/aip-11).
 
 Example: `https://endless.adamant.im/api/transactions?type=8`

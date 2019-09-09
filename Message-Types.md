@@ -36,7 +36,7 @@ Chat transaction example:
 }
 ```
 
-# Messages Types
+# Message Types
 
 * [Basic Encrypted Messages](#Basic-Encrypted-Messages)
 * [Rich Content Messages](#Rich-Content-Messages)

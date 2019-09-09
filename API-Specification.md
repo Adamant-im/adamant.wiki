@@ -31,7 +31,7 @@ List of endpoints intended to work with chats and chatrooms in ADAMANT blockchai
 * [Register Chat Message Transaction](#Register-Chat-Message-Transaction)
 
 See also:
-* [Chats and Messages Types](https://github.com/Adamant-im/adamant/wiki/Messages-Types)
+* [Chats and Message Types](https://github.com/Adamant-im/adamant/wiki/Message-Types)
 
 ***
 
@@ -100,7 +100,7 @@ Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 
 See also:
 * [[Transactions Query Language]]
-* [[Transactions Types]]
+* [[Transaction Types]]
 * [[Signing Transactions]]
 * [[Encrypting and Decrypting Messages]]
 
@@ -433,7 +433,7 @@ GET https://endless.adamant.im/api/blocks?limit=3
 List of endpoints intended to work with chats and chatrooms in ADAMANT blockchain. 
 
 See also:
-* [Chats and Messages Types](https://github.com/Adamant-im/adamant/wiki/Messages-Types)
+* [Chats and Message Types](https://github.com/Adamant-im/adamant/wiki/Message-Types)
 
 ## Get list of Chats
 
@@ -633,7 +633,7 @@ GET https://endless.adamant.im/api/chatrooms/U8916295525136600565/U2707535059340
 
 Use `/api/chats/get` endpoint to get messages from ADAMANT blockchain. For filtering and options see [[Transactions Query Language]]. 
 
-As a result you'll get a list of transactions of `type = 8` (messages) with `asset.chat` fields. Structure of `chat` described in [Chats and Messages Types](https://github.com/Adamant-im/adamant/wiki/Messages-Types) section. Endpoint `/api/chats/get` returns messages of all types (basic messages, rich messages, signal messages).
+As a result you'll get a list of transactions of `type = 8` (messages) with `asset.chat` fields. Structure of `chat` described in [Chats and Message Types](https://github.com/Adamant-im/adamant/wiki/Message-Types) section. Endpoint `/api/chats/get` returns messages of all types (basic messages, rich messages, signal messages).
 
 Endpoint aslo returns `count` of transactions integer value.
 
@@ -1408,7 +1408,7 @@ GET https://endless.adamant.im/api/blocks/getFee
 ## Get Blockchain Fees
 
 ### Description
-Endpoint `/api/blocks/getFees` returns current fee values for different [transaction types](https://github.com/Adamant-im/adamant/wiki/Transactions-Types):
+Endpoint `/api/blocks/getFees` returns current fee values for different [transaction types](https://github.com/Adamant-im/adamant/wiki/Transaction-Types):
 
 * `send` — token transfer, type 0
 * `vote` — voting for delegate, type 3
@@ -1753,7 +1753,7 @@ POST https://endless.adamant.im/api/states/store
 
 Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 
-Every action in ADAMANT, a blockchain messenger, is a transaction — f. e., sending tokens, voting for delegate, storing contact list, or sending a message. See [[Transactions Types]].
+Every action in ADAMANT, a blockchain messenger, is a transaction — f. e., sending tokens, voting for delegate, storing contact list, or sending a message. See [[Transaction Types]].
 
 Transactions can by fetched with filtering and options using [[Transactions Query Language]]. To receive `asset` contents, set `returnAsset` to `1`.
 
@@ -1776,7 +1776,7 @@ To get list of all transactions registered at ADAMANT blockchain use endpoint `/
 * `fee` — fee for operation. Depends on type of transaction
 * `signature` — transaction signature
 * `confirmations` — count of network confirmations — how much blocks generated after this block on current node's height
-* `asset` —  transaction data specific for different transaction/message types. See [ADAMANT messages types](https://github.com/Adamant-im/adamant/wiki/Messages-Types) and [[Storing Data in KVS]]. Used also in [signature calculation](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
+* `asset` —  transaction data specific for different transaction/message types. See [ADAMANT Message Types](https://github.com/Adamant-im/adamant/wiki/Message-Types) and [[Storing Data in KVS]]. Used also in [signature calculation](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
 
 **NOTE**: Read more about transaction structure in [AIP 10: General transaction structure for API calls](https://aips.adamant.im/AIPS/aip-10)
 

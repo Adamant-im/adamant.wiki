@@ -147,7 +147,7 @@ Example:
 
 ## Type 8: Chat/Message Transaction
 
-Chat or Message Transactions are used to send messages, rich text and signals between accounts. `Type 8` transactions contains `asset.chat` JSON objects with encrypted content. For understanding message transactions structure and message types, see [[Messages Types]] section.
+Chat or Message Transactions are used to send messages, rich text and signals between accounts. `Type 8` transactions contains `asset.chat` JSON objects with encrypted content. For understanding message transactions structure and message types, see [[Message Types]] section.
 
 * `type` = 8
 * `amount` — set `0` for message or integer amount for ADM token transfer with comment
