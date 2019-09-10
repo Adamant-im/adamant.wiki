@@ -1,4 +1,4 @@
-[Messages](https://github.com/Adamant-im/adamant/wiki/Messages-Types) and [KVS records](https://github.com/Adamant-im/adamant/wiki/Storing-Data-in-KVS) are encrypted using Curve25519, Salsa20, and Poly1305 [NaCl box](https://nacl.cr.yp.to/box.html) and [NaCL.secretbox](https://nacl.cr.yp.to/secretbox.html) cipher algorithms respectively, then packed in transactions, which are [signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions) and broadcasted to ADAMANT network.
+[Messages](https://github.com/Adamant-im/adamant/wiki/Message-Types) and [KVS records](https://github.com/Adamant-im/adamant/wiki/Storing-Data-in-KVS) are encrypted using Curve25519, Salsa20, and Poly1305 [NaCl box](https://nacl.cr.yp.to/box.html) and [NaCL.secretbox](https://nacl.cr.yp.to/secretbox.html) cipher algorithms respectively, then packed in transactions, which are [signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions) and broadcasted to ADAMANT network.
 
 # Encrypting a message
 

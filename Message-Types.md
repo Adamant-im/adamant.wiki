@@ -1,4 +1,4 @@
-Chat is essential ADAMANT [transaction type](https://github.com/Adamant-im/adamant/wiki/Transactions-Types). 
+Chat is essential ADAMANT [transaction type](https://github.com/Adamant-im/adamant/wiki/Transaction-Types). 
 
 Chats can be fetched using Chatrooms or Chat transactions. Chatrooms is a convenient endpoint for building messenger app, while Chat transaction is useful for creating bots.
 
@@ -49,7 +49,7 @@ Basic Encrypted Message is a simple [encrypted](https://github.com/Adamant-im/ad
 
 Along with sending a message, Basic Encrypted Message can be used to transfer ADM tokens. Add integer `amount` of 1/10^8 ADM tokens (1 ADM = 100000000) in transaction object to make a token transfer. In this case `message` field will be used as a comment for ADM transfer. 
 
-Note, transaction fee for Basic Encrypted Message with token trasfer is the same as for [Token Transfer Transactions type 0](https://github.com/Adamant-im/adamant/wiki/Transactions-Types), 0.5 ADM.
+Note, transaction fee for Basic Encrypted Message with token trasfer is the same as for [Token Transfer Transactions type 0](https://github.com/Adamant-im/adamant/wiki/Transaction-Types), 0.5 ADM.
 
 For additional information refer to [AIP 4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4).
 
@@ -130,7 +130,7 @@ Example:
 
 Crypto Transfer Message is a kind of [Rich Content Message](#Rich-Content-Messages) designed for displaying In-Chat crypto transfers. Crypto Transfer Message refers to transferring non-ADM tranactions. ADM transfers are processed in other ways:
 
-* For transferring ADM without comments, see [Token Transfer Transactions type 0](https://github.com/Adamant-im/adamant/wiki/Transactions-Types)
+* For transferring ADM without comments, see [Token Transfer Transactions type 0](https://github.com/Adamant-im/adamant/wiki/Transaction-Types)
 * For transferring ADM with a comment, see [Basic Encrypted Messages](#Basic-Encrypted-Messages) where `amount` > 0
 
 General way of making In-Chat non-ADM transfer:

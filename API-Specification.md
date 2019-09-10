@@ -441,7 +441,7 @@ See also:
 
 To fetch a list of account's chats use `/api/chatrooms` endpoint and specify [`ADAMANT address`](#Account). For filtering and options see [[Transactions Query Language]].
 
-As a result you'll get a list of transactions of `type = 8` (messages) and `type = 0` (direct token transfers) with last message, stored in `asset.chat` fields. Structure of `chat` described in [Chats and Messages Types](https://github.com/Adamant-im/adamant/wiki/Messages-Types) section. Endpoint `/api/chatrooms` returns messages of `type 1` (basic message) and `type 2` (rich message) and doesn't return `type 3` (signal messages).
+As a result you'll get a list of transactions of `type = 8` (messages) and `type = 0` (direct token transfers) with last message, stored in `asset.chat` fields. Structure of `chat` described in [Chats and Messages Types](https://github.com/Adamant-im/adamant/wiki/Message-Types) section. Endpoint `/api/chatrooms` returns messages of `type 1` (basic message) and `type 2` (rich message) and doesn't return `type 3` (signal messages).
 
 As a success result in response you'll get array of account's `chats`:
 
@@ -541,7 +541,7 @@ GET https://endless.adamant.im/api/chatrooms/U839357947177758191
 
 To fetch messages between two accounts use `/api/chatrooms` endpoint and specify two [`ADAMANT addresses`](#Account). For filtering and options see [[Transactions Query Language]]. 
 
-As a result you'll get a list of transactions of `type = 8` (messages) and `type = 0` (direct token transfers) between two accounts with `asset.chat` fields, and their `address` and `publicKey` values. Structure of `chat` described in [Chats and Messages Types](https://github.com/Adamant-im/adamant/wiki/Messages-Types) section. Endpoint `/api/chatrooms` returns messages of `type 1` (basic message) and `type 2` (rich message) and doesn't return `type 3` (signal messages).
+As a result you'll get a list of transactions of `type = 8` (messages) and `type = 0` (direct token transfers) between two accounts with `asset.chat` fields, and their `address` and `publicKey` values. Structure of `chat` described in [Chats and Messages Types](https://github.com/Adamant-im/adamant/wiki/Message-Types) section. Endpoint `/api/chatrooms` returns messages of `type 1` (basic message) and `type 2` (rich message) and doesn't return `type 3` (signal messages).
 
 As a success result in response you'll get:
 
@@ -714,11 +714,11 @@ GET https://endless.adamant.im/api/chats/get?senderId=U14236667426471084862&type
 
 ### Description
 
-Use endpoint `/api/chats/process` to broadcast transactions of [type 8 — Сhat/Message](https://github.com/Adamant-im/adamant/wiki/Transactions-Types#type-8-chatmessage-transaction).
+Use endpoint `/api/chats/process` to broadcast transactions of [type 8 — Сhat/Message](https://github.com/Adamant-im/adamant/wiki/Transaction-Types#type-8-chatmessage-transaction).
 
 Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where `asset.chat` includes encrypted `message`, nonce `own_message` and message `type`.
 
-`message` contents depends on its [`type`](https://github.com/Adamant-im/adamant/wiki/Messages-Types), must be [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages), and then transaction must be [formed and signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
+`message` contents depends on its [`type`](https://github.com/Adamant-im/adamant/wiki/Message-Types), must be [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages), and then transaction must be [formed and signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
 
 As a success result you'll get id of transaction registered in ADAMANT blockchain.
 
@@ -1065,7 +1065,7 @@ GET https://endless.adamant.im/api/accounts/delegates?address=U77735517133006001
 
 ### Description
 
-Use endpoint `/api/accounts/delegates` to broadcast transactions of [type 3 — Vote for Delegate](https://github.com/Adamant-im/adamant/wiki/Transactions-Types). Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
+Use endpoint `/api/accounts/delegates` to broadcast transactions of [type 3 — Vote for Delegate](https://github.com/Adamant-im/adamant/wiki/Transaction-Types). Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
 
 - `type` is set to `3`
 - `senderId` = `recepientId`, ADAMANT address of account who votes
@@ -1384,7 +1384,7 @@ GET https://endless.adamant.im/api/blocks/getHeight
 ## Get Blockchain Fee
 
 ### Description
-Endpoint `/api/blocks/getFee` returns current fee value for [`type 0` (token transfer)](https://github.com/Adamant-im/adamant/wiki/Transactions-Types) transactions. Integer amount of 1/10^8 ADM tokens (1 ADM = 100000000).
+Endpoint `/api/blocks/getFee` returns current fee value for [`type 0` (token transfer)](https://github.com/Adamant-im/adamant/wiki/Transaction-Types) transactions. Integer amount of 1/10^8 ADM tokens (1 ADM = 100000000).
 
 ### Endpoint Format
 ```
@@ -1698,7 +1698,7 @@ GET https://endless.adamant.im/api/states/get?key=eth:address&senderId=U14236667
 
 ### Description
 
-Use endpoint `/api/states/store` to broadcast transactions of [type 9 — Store in KVS](https://github.com/Adamant-im/adamant/wiki/Transactions-Types). Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
+Use endpoint `/api/states/store` to broadcast transactions of [type 9 — Store in KVS](https://github.com/Adamant-im/adamant/wiki/Transaction-Types). Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
 
 - `type` is set to `9`
 - `asset` is filled with `key`, `value` and `type`
@@ -2083,7 +2083,7 @@ GET https://endless.adamant.im/api/transactions/count
 
 ### Description
 
-Use endpoint `/api/transactions/process` to broadcast transactions of [type 0 — Token transfer](https://github.com/Adamant-im/adamant/wiki/Transactions-Types). Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
+Use endpoint `/api/transactions/process` to broadcast transactions of [type 0 — Token transfer](https://github.com/Adamant-im/adamant/wiki/Transaction-Types). Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
 
 - `type` is set to `0`
 - `asset` is empty
@@ -2129,7 +2129,7 @@ POST https://endless.adamant.im/api/transactions/process
 
 ### Description
 
-Use universal endpoint `/api/transactions` to broadcast transactions of [any type](https://github.com/Adamant-im/adamant/wiki/Transactions-Types). This endpoint can be used instead of:
+Use universal endpoint `/api/transactions` to broadcast transactions of [any type](https://github.com/Adamant-im/adamant/wiki/Transaction-Types). This endpoint can be used instead of:
 
 * [Register Vote for Delegate Transaction](#Register-Vote-for-Delegate-Transaction)
 * [Register Token Transfer Transaction](#Register-Token-Transfer-Transaction)
