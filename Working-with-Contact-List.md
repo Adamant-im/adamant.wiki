@@ -6,6 +6,7 @@ Contacts list is stored as a JSON object in the ADAMANT KVS. This object must be
 
 The keys of the above JSON are ADAMANT UIDs, values are objects with aliases are stored in the `displayName` property. Example of `value` object for storing Contact list:
 
+```
 {
     "U9821606738809290000": {
         "displayName": "John Doe"
@@ -14,6 +15,7 @@ The keys of the above JSON are ADAMANT UIDs, values are objects with aliases are
         "displayName": "Jane Doe"
     }
 }
+```
 
 Other properties besides `displayName` may be added to values to store various contact details.
 
