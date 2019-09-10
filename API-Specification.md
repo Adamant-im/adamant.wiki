@@ -714,9 +714,9 @@ GET https://endless.adamant.im/api/chats/get?senderId=U14236667426471084862&type
 
 ### Description
 
-Use endpoint `/api/chats/process` to broadcast transactions of [type 8 — Сhat/Message](https://github.com/Adamant-im/adamant/wiki/Transaction-Types#type-8-chatmessage-transaction).
+Use endpoint `/api/chats/process` to broadcast transactions of [type 8 — Сhat/Message](https://github.com/Adamant-im/adamant/wiki/Transaction-Types#type-8-chatmessage-transaction). It is used for messaging as well as in-Chat ADM token transfer with comment.
 
-Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where `asset.chat` includes encrypted `message`, nonce `own_message` and message `type`.
+Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where `asset.chat` includes encrypted `message`, nonce `own_message` and message `type`. Set positive `amount` value for in-Chat ADM token transfer with comment.
 
 `message` contents depends on its [`type`](https://github.com/Adamant-im/adamant/wiki/Message-Types), must be [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages), and then transaction must be [formed and signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
 
@@ -2083,7 +2083,9 @@ GET https://endless.adamant.im/api/transactions/count
 
 ### Description
 
-Use endpoint `/api/transactions/process` to broadcast transactions of [type 0 — Token transfer](https://github.com/Adamant-im/adamant/wiki/Transaction-Types). Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
+Use endpoint `/api/transactions/process` to broadcast transactions of [type 0 — Token transfer](https://github.com/Adamant-im/adamant/wiki/Transaction-Types). To make In-Chat ADM token transfer with comment, use [Register Chat Message Transaction](#register-chat-message-transaction) instead.
+
+Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
 
 - `type` is set to `0`
 - `asset` is empty
