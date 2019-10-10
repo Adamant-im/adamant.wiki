@@ -1,4 +1,4 @@
-To expand opportunities of getting transactions use parametres to filter results, and options.
+To expand opportunities of getting transactions use parameters to filter results, and options.
 
 Available filters (may be specific to endpoint):
 
@@ -8,14 +8,20 @@ Available filters (may be specific to endpoint):
 * [minAmount](#minAmount)
 * [maxAmount](#maxAmount)
 * [senderId](#senderId)
+* [senderIds](#senderIds)
 * [recipientId](#recipientId)
+* [recipientIds](#recipientIds)
+* [senderPublicKey](#senderPublicKey)
+* [senderPublicKeys](#senderPublicKeys)
+* [recipientPublicKey](#recipientPublicKey)
+* [recipientPublicKeys](#recipientPublicKeys)
 * [inId](#inId)
 * [type](#type)
 * [key](#key)
 
 Filters available for endponts:
 
-* [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Transactions-1): `blockId`, `fromHeight`, `toHeight`, `minAmount`, `maxAmount`, `senderId`, `recipientId`, `inId`, `type`, `returnAsset`
+* [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Transactions-1): `blockId`, `fromHeight`, `toHeight`, `minAmount`, `maxAmount`, `senderId`, `senderIds`, `recipientId`, `recipientIds`, `senderPublicKey`, `senderPublicKeys`, `recipientPublicKey`, `recipientPublicKeys`, `inId`, `type`, `returnAsset`
 * [`/api/chats/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-chat-transactions): `fromHeight`, `toHeight`, `senderId`, `recipientId`, `inId`, `type`
 * [`/api/chatrooms`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-list-of-chats): `type`
 * [`/api/states/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-States): `fromHeight`, `toHeight`, `senderId`, `key`, `type`
@@ -62,11 +68,29 @@ Get transactions sent from specified ADAMANT address.
 
 Example: `https://endless.adamant.im/api/transactions?senderId=U15423595369615486571`
 
+## `senderIds`
+
+Get transactions sent from specified ADAMANT addresses, separated by commas.
+
+NOTE: Available for `/api/transactions` endpoint only.
+
+Example: `https://debate.adamant.im/api/transactions?senderIds=U18132012621449491414,U15881344309699504778`
+
 ## `recipientId`
 
 Get transactions received by specified ADAMANT address.
 
 Example: `https://endless.adamant.im/api/transactions?recipientId=U15423595369615486571`
+
+## `recipientIds`
+
+Get transactions received by specified ADAMANT addresses, separated by commas.
+
+NOTE: Available for `/api/transactions` endpoint only.
+
+Example: `https://debate.adamant.im/api/transactions?recipientIds=U18132012621449491414,U15881344309699504778`
+
+
 
 ## `inId`
 
@@ -154,5 +178,10 @@ Get transactions where height greater than 1336065 or blockId = 7917597195203393
 ```
 https://endless.adamant.im/api/transactions?fromHeight=1336065&and:senderId=U15423595369615486571&limit=2&orderBy=timestamp:asc
 ```
-
 Get transactions where height greater than 1336065 and senderId = U15423595369615486571, order by timestamp ascending and limit results by 2 transactions.
+
+```
+https://debate.adamant.im/api/transactions?senderIds=U18132012621449491414,U15881344309699504778&and:types=9,0&orderBy=timestamp:desc
+```
+
+Get type 9 or type 0 transactions where senderId = U18132012621449491414 or senderId = U15881344309699504778, order by timestamp ascending and limit results by 2 transactions.
