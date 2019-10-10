@@ -40,6 +40,7 @@ See also:
 Endpoints useful in working with delegate system of ADAMANT blockchain.
 
 * [Get Delegates](#Get-Delegates)
+* [Get Delegate](#Get-Delegate)
 * [Search for Delegate](#Search-for-Delegates)
 * [Get Delegates Count](#Get-Delegates-Count)
 * [Get Delegate Stats](#Get-Delegate-Stats)
@@ -833,6 +834,44 @@ GET https://endless.adamant.im/api/delegates?offset=101&limit=2
         }
     ],
     "totalCount": 254
+}
+```
+
+## Get Delegate
+
+### Description
+Get delegate using endpoint `api/delegates/get` with parameter `username` or `publicKey` for nickname or public key. 
+
+[Delegate](#Get-Delegates) is returned.
+
+### Endpoint Format
+```
+GET /api/delegates/get
+```
+
+### Example
+```
+GET https://endless.adamant.im/api/delegates/get?username=lynx
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 66346841,
+    "delegate": {
+        "username": "lynx",
+        "address": "U11651572364276578835",
+        "publicKey": "ef5e78a3d02e6d82f4ac0c5b8923c1b86185bd17c27c9ac027c20ec62db79a84",
+        "vote": "192823791678106",
+        "votesWeight": "49777782590711",
+        "producedblocks": 40184,
+        "missedblocks": 591,
+        "rate": 52,
+        "rank": 52,
+        "approval": 0.48,
+        "productivity": 98.55
+    }
 }
 ```
 
