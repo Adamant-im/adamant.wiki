@@ -1933,6 +1933,14 @@ Get count of transactions with different states using endpoint `/api/transaction
 * `unconfirmed`
 * `queued`
 
+**NOTE**: When a node receives a new transaction, it goes to transaction pool — queued transactions. Then a delegate takes queued transactions and includes them in a block. Until network confirms the block, transactions in it are unconfirmed.
+
+**NOTE**: Endpoint `/api/transactions/count` can return misleading `unconfirmed` and `queued` values. To get unconfirmed and queued transactions and their count use [`/api/transactions/unconfirmed`](#Get-Unconfirmed-Transactions) and [`/api/transactions/queued`](#Get-Queued-Transactions) endpoints.
+
+**NOTE**: Unconfirmed and queued transactions can vary between different nodes.
+
+**NOTE**: Use unconfirmed and queued transactions wisely as they may never be included in blockchain. There are few use cases, when you need to get unconfirmed and queued transactions.
+
 ### Endpoint Format
 ```
 GET /api/transactions/count
