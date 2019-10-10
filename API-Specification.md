@@ -91,11 +91,11 @@ Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 
 * [Get List of Transactions](#Get-List-of-Transactions)
 * [Get Transaction by Id](#Get-Transaction-by-Id)
+* [Get Count of Transactions](#Get-Count-of-Transactions)
 * [Get Queued Transactions](#Get-Queued-Transactions)
 * [Get Specific Queued Transaction](#Get-Specific-Queued-Transaction)
 * [Get Unconfirmed Transactions](#Get-Unconfirmed-Transactions)
 * [Get Specific Unconfirmed Transaction](#Get-Specific-Unconfirmed-Transaction)
-* [Get Count of Transactions](#Get-Count-of-Transactions)
 * [Register Token Transfer Transaction](#Register-Token-Transfer-Transaction)
 * [Register Transaction](#Register-Transaction)
 
@@ -1923,6 +1923,38 @@ GET https://ahead.adamant.im/api/transactions/get?id=12154642911137703318&return
 }
 ```
 
+## Get Count of Transactions     
+
+### Description
+
+Get count of transactions with different states using endpoint `/api/transactions/count`. As a result you'll receive:
+
+* `confirmed` 
+* `unconfirmed`
+* `queued`
+
+### Endpoint Format
+```
+GET /api/transactions/count
+```
+
+### Example
+```
+GET https://endless.adamant.im/api/transactions/count
+```
+
+### Answer example
+```
+{
+    "success": true,
+    "nodeTimestamp": 59979539,
+    "confirmed": 256953,
+    "multisignature": 0,
+    "unconfirmed": 44,
+    "queued": 42
+}
+```
+
 ## Get Queued Transactions
 
 ### Description
@@ -2083,38 +2115,6 @@ GET https://endless.adamant.im/api/transactions/unconfirmed/get?id=8958126469643
         "relays": 1,
         "receivedAt": "2019-09-03T11:14:22.638Z"
     }
-}
-```
-
-## Get Count of Transactions     
-
-### Description
-
-Get count of transactions with different states using endpoint `/api/transactions/count`. As a result you'll receive:
-
-* `confirmed` 
-* `unconfirmed`
-* `queued`
-
-### Endpoint Format
-```
-GET /api/transactions/count
-```
-
-### Example
-```
-GET https://endless.adamant.im/api/transactions/count
-```
-
-### Answer example
-```
-{
-    "success": true,
-    "nodeTimestamp": 59979539,
-    "confirmed": 256953,
-    "multisignature": 0,
-    "unconfirmed": 44,
-    "queued": 42
 }
 ```
 
