@@ -72,7 +72,7 @@ Example: `https://endless.adamant.im/api/transactions?senderId=U1542359536961548
 
 Get transactions sent from specified ADAMANT addresses, separated by commas.
 
-NOTE: Available for `/api/transactions` endpoint only.
+**NOTE**: Available for `/api/transactions` endpoint only.
 
 Example: `https://debate.adamant.im/api/transactions?senderIds=U18132012621449491414,U15881344309699504778`
 
@@ -86,11 +86,37 @@ Example: `https://endless.adamant.im/api/transactions?recipientId=U1542359536961
 
 Get transactions received by specified ADAMANT addresses, separated by commas.
 
-NOTE: Available for `/api/transactions` endpoint only.
+**NOTE**: Available for `/api/transactions` endpoint only.
 
 Example: `https://debate.adamant.im/api/transactions?recipientIds=U18132012621449491414,U15881344309699504778`
 
+## `senderPublicKey`
 
+Get transactions sent from specified ADAMANT account by public key.
+
+Example: `https://debate.adamant.im/api/transactions?senderPublicKey=801846655523f5e21f2d454b2f98f70aaf5d3887c806463100a1764a4e7c1457`
+
+## `senderPublicKeys`
+
+Get transactions sent from specified ADAMANT account by public keys, separated by commas.
+
+**NOTE**: Available for `/api/transactions` endpoint only.
+
+Example: `https://ahead.adamant.im/api/transactions?senderPublicKeys=801846655523f5e21f2d454b2f98f70aaf5d3887c806463100a1764a4e7c1457,125a9b8304ef885053c630041f57493343d7f6023107c5dc8b8148147e732c93`
+
+## `recipientPublicKey`
+
+Get transactions received by specified ADAMANT account by public key.
+
+Example: `https://debate.adamant.im/api/transactions?recipientPublicKey=801846655523f5e21f2d454b2f98f70aaf5d3887c806463100a1764a4e7c1457`
+
+## `recipientPublicKeys`
+
+Get transactions received by specified ADAMANT account by public keys, separated by commas.
+
+**NOTE**: Available for `/api/transactions` endpoint only.
+
+Example: `https://ahead.adamant.im/api/transactions?recipientPublicKeys=801846655523f5e21f2d454b2f98f70aaf5d3887c806463100a1764a4e7c1457,125a9b8304ef885053c630041f57493343d7f6023107c5dc8b8148147e732c93`
 
 ## `inId`
 
