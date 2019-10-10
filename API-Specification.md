@@ -993,9 +993,9 @@ GET https://endless.adamant.im/api/delegates/forging/getForgedByAccount?generato
 ### Description
 Endpoint `/api/delegates/getNextForgers` returns list of next forgers:
 
-* `currentBlock` — current blockchain height
-* `currentBlockSlot` — 
-* `currentSlot` — 
+* `currentBlock` — current [blockchain height](#get-blockchain-height)
+* `currentBlockSlot` — current block slot number
+* `currentSlot` — current slot number
 * `delegates` — array of next forgers' public keys
 
 Available parameters:
