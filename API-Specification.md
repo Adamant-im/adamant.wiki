@@ -446,7 +446,7 @@ As a result you'll get a list of transactions of `type = 8` (messages) and `type
 
 As a success result in response you'll get array of account's `chats`:
 
-* `participants` — sender and recepient of message, represented by ADAMANT `address` and `publicKey`
+* `participants` — sender and recipient of message, represented by ADAMANT `address` and `publicKey`
 * `lasttransaction` — last [chat transaction](#Transactions) with `asset.chat`
 
 Along with `chats` array, endpoint returns `count` of chats integer value.
@@ -546,7 +546,7 @@ As a result you'll get a list of transactions of `type = 8` (messages) and `type
 
 As a success result in response you'll get:
 
-* `participants` — sender and recepient of messages, represented by ADAMANT `address` and `publicKey`
+* `participants` — sender and recipient of messages, represented by ADAMANT `address` and `publicKey`
 * `messages` — array of [chat transactions](#Transactions) with `asset.chat`
 
 Endpoint aslo returns `count` of messages integer value.
@@ -1806,7 +1806,7 @@ To get list of all transactions registered at ADAMANT blockchain use endpoint `/
 * `blockId` — block id where transaction forged
 * `type` — type of transaction. See [[Transactions Types]].
 * `timestamp` —  transaction timestamp, 32 bit integer epoch timestamp (in seconds starting from Sep 02 2017 17:00:00 GMT+0000). Nodes do not accept transactions stamped in future. 
-* `block_timestamp` —  transaction's block timestamp. It is up to client how to interpret this field. It is recommended to take in account of both `timestamp` and `block_timestamp` fields when determine trasaction timestamp.
+* `block_timestamp` —  transaction's block timestamp. It is up to client how to interpret this field. It is recommended to take in account of both `timestamp` and `block_timestamp` fields when determine transaction timestamp.
 * `senderPublicKey` — public key of sender
 * `senderId` —  [ADAMANT address](#Account-1) of sender
 * `recipientId` — ADAMANT address of recipient
@@ -1879,7 +1879,7 @@ GET https://endless.adamant.im/api/transactions?minAmount=100000000000001&and:fr
 ## Get Transaction by Id
 
 ### Description
-Get information about specific transaction using endoint `/api/transactions/get` with tranaction `id` as a parameter.
+Get information about specific transaction using endpoint `/api/transactions/get` with transaction `id` as a parameter.
 
 ### Endpoint Format
 ```
