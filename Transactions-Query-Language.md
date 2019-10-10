@@ -17,11 +17,12 @@ Available filters (may be specific to endpoint):
 * [recipientPublicKeys](#recipientPublicKeys)
 * [inId](#inId)
 * [type](#type)
+* [types](#types)
 * [key](#key)
 
 Filters available for endponts:
 
-* [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Transactions-1): `blockId`, `fromHeight`, `toHeight`, `minAmount`, `maxAmount`, `senderId`, `senderIds`, `recipientId`, `recipientIds`, `senderPublicKey`, `senderPublicKeys`, `recipientPublicKey`, `recipientPublicKeys`, `inId`, `type`, `returnAsset`
+* [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Transactions-1): `blockId`, `fromHeight`, `toHeight`, `minAmount`, `maxAmount`, `senderId`, `senderIds`, `recipientId`, `recipientIds`, `senderPublicKey`, `senderPublicKeys`, `recipientPublicKey`, `recipientPublicKeys`, `inId`, `type`, `types`, `returnAsset`
 * [`/api/chats/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-chat-transactions): `fromHeight`, `toHeight`, `senderId`, `recipientId`, `inId`, `type`
 * [`/api/chatrooms`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-list-of-chats): `type`
 * [`/api/states/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-States): `fromHeight`, `toHeight`, `senderId`, `key`, `type`
@@ -94,6 +95,8 @@ Example: `https://debate.adamant.im/api/transactions?recipientIds=U1813201262144
 
 Get transactions sent from specified ADAMANT account by public key.
 
+**NOTE**: Available for `/api/transactions` endpoint only.
+
 Example: `https://debate.adamant.im/api/transactions?senderPublicKey=801846655523f5e21f2d454b2f98f70aaf5d3887c806463100a1764a4e7c1457`
 
 ## `senderPublicKeys`
@@ -107,6 +110,8 @@ Example: `https://ahead.adamant.im/api/transactions?senderPublicKeys=80184665552
 ## `recipientPublicKey`
 
 Get transactions received by specified ADAMANT account by public key.
+
+**NOTE**: Available for `/api/transactions` endpoint only.
 
 Example: `https://debate.adamant.im/api/transactions?recipientPublicKey=801846655523f5e21f2d454b2f98f70aaf5d3887c806463100a1764a4e7c1457`
 
@@ -137,6 +142,14 @@ Example: `https://endless.adamant.im/api/transactions?type=8`
 Example: `https://endless.adamant.im/api/chats/get?type=2`
 
 Example: `https://endless.adamant.im/api/chatrooms/U17362714543155685887/U17819800352812315500?type=2`
+
+## `types`
+
+Get transactions of specified types, separated by commas. See [[Transaction Types]].
+
+**NOTE**: Available for `/api/transactions` endpoint only.
+
+Example: `https://debate.adamant.im/api/transactions?types=9,0`
 
 ## `key`
 
