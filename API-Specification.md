@@ -1255,7 +1255,7 @@ GET /api/loader/status
 GET https://endless.adamant.im/api/loader/status
 ```
 
-### Answer example
+### Answer example for node on actual blockchain height
 ```
 {
     "success": true,
@@ -1263,6 +1263,17 @@ GET https://endless.adamant.im/api/loader/status
     "loaded": true,
     "now": 10144343,
     "blocksCount": 0
+}
+```
+
+### Answer example for node in sync process
+```
+{
+    "success": true,
+    "nodeTimestamp": 66424794,
+    "loaded": true,
+    "now": 1,
+    "blocksCount": 1
 }
 ```
 
