@@ -1271,9 +1271,9 @@ GET https://endless.adamant.im/api/loader/status
 ### Description
 Endpoint `/api/loader/status/sync` returns information on node's sync process with other peers:
 
-* `syncing` — if node is still in sync process
-* `blocks` — 
-* `height` — current node's blockchain height
+* `syncing` — `true` if node is still in sync process
+* `blocks` — current blockchain height to achieve if in sync process; `0` if syncing done
+* `height` — node's blockchain height
 * `broadhash` — broadhash on the peer node. Broadhash is established as an aggregated rolling hash of the past five blocks present in the database.
 * `consensus`— consensus percentage with other nodes
 
