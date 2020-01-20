@@ -6,6 +6,7 @@ Direct API is a way to interact with ADAMANT blockchain. Also [ADAMANT Console](
 To use ADAMANT node direct API, you should have [node with API enabled](https://medium.com/adamant-im/how-to-run-your-adamant-node-on-ubuntu-990e391e8fcc#fe7e).
 
 * [[Best Practices]]
+* [[REST and Socket connections]]
 * [[API Specification]]
 * [[Transactions Query Language]]
 * [[Transaction Types]]
