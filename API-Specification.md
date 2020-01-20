@@ -440,7 +440,7 @@ See also:
 
 ### Description
 
-To fetch a list of account's chats use `/api/chatrooms` endpoint and specify [`ADAMANT address`](#Account). For filtering and options see [[Transactions Query Language]].
+To fetch a list of account's chats use `/api/chatrooms` endpoint and specify [`ADAMANT address`](#Account). For filtering and options see [[Transactions Query Language]]. Make attention to `withoutDirectTransfers` param.
 
 As a result you'll get a list of transactions of `type = 8` (messages) and `type = 0` (direct token transfers) with last message, stored in `asset.chat` fields. Structure of `chat` described in [Chats and Messages Types](https://github.com/Adamant-im/adamant/wiki/Message-Types) section. Endpoint `/api/chatrooms` returns messages of `type 1` (basic message) and `type 2` (rich message) and doesn't return `type 3` (signal messages).
 
