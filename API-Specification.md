@@ -1689,11 +1689,11 @@ See also:
 * [[Storing Data in KVS]]
 * [[Working with Contact List]]
 
-## Get States 	
+## Get States
 
 ### Description
 
-Use endpoint `/api/states/get` to fetch data from KVS. For filtering and options see [[Transactions Query Language]].
+Use endpoint `/api/states/get` to fetch data from KVS. Available with `GET` or `POST` requests. Use `POST` when maximum URI lengths exceeded. For filtering and options see [[Transactions Query Language]].
 
 As a result you'll get a list of transactions of `type = 9` with KVS data, stored in `asset.state` fields. Structure of `state` described in [[Storing Data in KVS]] section.
 
@@ -1702,9 +1702,21 @@ As a result you'll get a list of transactions of `type = 9` with KVS data, store
 GET /api/states/get
 ```
 
+```
+POST /api/states/get
+```
+
 ### Example
 ```
 GET https://endless.adamant.im/api/states/get?key=eth:address&senderId=U14236667426471084862&orderBy=timestamp:desc
+```
+
+```
+GET https://ahead.adamant.im/api/states/get?keyIds=eth:address,doge:address,dash:address,btc:address&senderIds=U3461022864428928223,U17790659840463725618,U43512412354440829,U10666556853857590034,U15677078342684640219,U10879891600431315092,U15677078342684640219,U16189664252187503076,U15738334853882270577,U11051173936218114255,U5149447931090026688,U18064911620565010636,U11962817086029207137,U14236667426471084862,U3857204090751960756,U18290410688451164219,U15506276306084215695,U18009522315196199993,U17325711452096864732,U16634908687170714645,U9203183357885757380,U12382044996701379416,U3938345682225572184,U116971041436569303,U11163081294512846715,U5517006347330072401,U7972131227889954319,U7578227434840718692&orderBy=timestamp:desc
+```
+
+```
+curl -XPOST -H "Content-type: application/json" -d '{"keyIds":["eth:address","doge:address","dash:address","btc:address"], "senderIds":["U3461022864428928223","U17790659840463725618","U43512412354440829","U10666556853857590034","U15677078342684640219","U10879891600431315092","U15677078342684640219","U16189664252187503076","U15738334853882270577","U11051173936218114255","U5149447931090026688","U18064911620565010636","U11962817086029207137","U14236667426471084862","U3857204090751960756","U18290410688451164219","U15506276306084215695","U18009522315196199993","U17325711452096864732","U16634908687170714645","U9203183357885757380","U12382044996701379416","U3938345682225572184","U116971041436569303","U11163081294512846715","U5517006347330072401","U7972131227889954319","U7578227434840718692"]}' 'https://ahead.adamant.im/api/states/get'
 ```
 
 ### Answer example
