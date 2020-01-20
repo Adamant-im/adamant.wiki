@@ -10,5 +10,7 @@ ADAMANT has only secure API, and you cannot transfer passphrase to node to make 
 
 If you are building service with ~100% uptime rate, implement Health check in your application, like [JS API](https://github.com/Adamant-im/adamant-api-jsclient/blob/master/helpers/healthCheck.js) or [ADAMANT Web app](https://github.com/Adamant-im/adamant-im/blob/master/src/lib/adamant-api-client.js) do. You can connect to public ADAMANT nodes, but running 3 or more separate ADAMANT nodes is much more reliable.
 
+If you are building messenger or bot application, consider using [Socket connection](https://github.com/Adamant-im/adamant/wiki/REST-and-Socket-connections) to provide superior performance.
+
 
 
