@@ -24,27 +24,27 @@ Nodes emit transactions of all [types](https://github.com/Adamant-im/adamant/wik
 Socket should be not the only connection, but additional to REST requests. This is because socket connection can be lost for some time, and fetching transactions by REST from time to time makes an application much more reliable. Still socket allows to send REST requests less often.
 When a new transaction received by socket, it should be checked with REST request for its status.
 
-To listen to new transactions by socket, subscribe to node's socket events. Hare is an example:
+To listen to new transactions by socket, subscribe to node's socket events. Here is an example:
 
 ```
 connect (socketAddress) {
-this.connection = io(`wss://${socketAddress}`, { reconnection: false, timeout: 5000 })
-
+    this.connection = io(`wss://${socketAddress}`, { reconnection: false, timeout: 5000 })
+    
     this.connection.on('connect', () => {
-    this.currentSocketAddress = socketAddress
-    this.connection.emit('msg', this.adamantAddress + ' connected!')
-    this.connection.emit('address', this.adamantAddress)
-})
+        this.currentSocketAddress = socketAddress
+        this.connection.emit('msg', this.adamantAddress + ' connected!')
+        this.connection.emit('address', this.adamantAddress)
+    })
 
     this.connection.on('disconnect', reason => {
-    if (reason === 'ping timeout' || reason === 'io server disconnect') {
-    console.warn('[Socket] Disconnected. Reason:', reason)
-    }
-})
+        if (reason === 'ping timeout' || reason === 'io server disconnect') {
+            console.warn('[Socket] Disconnected. Reason:', reason)
+        }
+    })
 
     this.connection.on('connect_error', (err) => {
-    console.warn('[Socket] connect_error', err)
-})
+        console.warn('[Socket] connect_error', err)
+    })
 }
 ```  
 
