@@ -1638,7 +1638,7 @@ GET https://endless.adamant.im/api/blocks/getStatus
 ## Get Blockchain and Network Status
 
 ### Description
-Integrative endpoint `/api/blocks/status` returns both ADAMANT blockchain network information and Node information with a single request. Result includes [`network`](#Get-ADAMANT-Blockchain-Network-Info), [`version`](#Get-Node-Version) and `wsClient` info.
+Integrative endpoint `/api/node/status` returns both ADAMANT blockchain network information and Node information with a single request. Result includes [`network`](#Get-ADAMANT-Blockchain-Network-Info), [`version`](#Get-Node-Version) and `wsClient` info.
 
 `wsClient` describes if node allows socket connections and port to connect.
    
