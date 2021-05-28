@@ -48,18 +48,18 @@ Example:
         "asset": {}
     }
 }
-``` 
+```
 
 ## Type 2: Delegate Registration Transaction
 
-Delegate Registration Transaction creates a new delegete in ADAMANT's blockchain. See also: [How to Become an ADAMANT Delegate](https://medium.com/adamant-im/how-to-become-an-adamant-delegate-745f01d032f).
+Delegate Registration Transaction creates a new delegate in ADAMANT's blockchain. See also: [How to Become an ADAMANT Delegate](https://medium.com/adamant-im/how-to-become-an-adamant-delegate-745f01d032f).
 
 * `type` = 2
 * `recipientId` = null
 * `recipientPublicKey` = null
 * `amount` = 0
 * `fee` = 300000000000 (3000 ADM)
-* `asset` — set delegat's info
+* `asset` — set delegate's info
 
 To get `type 2` transactions, see [Delegates and Voting](https://github.com/Adamant-im/adamant/wiki/API-Specification#delegates-and-voting) endpoints. To post new transaction, use [/api/accounts/delegates](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-vote-for-delegate-transaction) endpoint.
 
@@ -93,13 +93,13 @@ Example:
         }
     }
 }
-```   
+```
 
 ## Type 3: Vote for delegate Transaction
 
 Vote for delegate Transaction used to vote or downvote for delegates. See also: [How to vote for ADAMANT delegates](https://medium.com/adamant-im/how-to-vote-for-adamant-delegates-2b415e694f72).
 
-Transactions of this type intended to discribe voting activity of ADAMANT account. Specificity of such transactions is that ) contains same ADAMANT address (public key). Other spicified field's values are:
+Transactions of this type intended to describe voting activity of ADAMANT account. Specificity of such transactions is that ) contains same ADAMANT address (public key). Other specified field's values are:
 
 * `type` = 3
 * `amount` = 0
@@ -107,7 +107,6 @@ Transactions of this type intended to discribe voting activity of ADAMANT accoun
 * `asset` — set publicKeys for upvote and downvote
 
 To get `type 3` transactions, see [Delegates and Voting](https://github.com/Adamant-im/adamant/wiki/API-Specification#delegates-and-voting) endpoints. To post new transaction, use [/api/accounts/delegates](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-vote-for-delegate-transaction) endpoint.
-
 
 Example:
 
@@ -143,7 +142,7 @@ Example:
         }
     }
 }
-```   
+```
 
 ## Type 8: Chat/Message Transaction
 
@@ -152,11 +151,11 @@ Chat or Message Transactions are used to send messages, rich text and signals be
 * `type` = 8
 * `amount` — set `0` for message or integer amount for ADM token transfer with comment
 * `fee` = 100000 (0.001 ADM) per 255 unencrypted symbols for message or 50000000 (0.5 ADM) for ADM token transfer with comment
-* `asset` — set `chat` JSON with encypted message content
+* `asset` — set `chat` JSON with encrypted message content
 
 Note: Nodes accept maximum encrypted text length of 20480 hex symbols, so approximate maximum unencrypted text length is about 13000 utf-8 symbols.
 
-To fetch messages from ADAMANT blockcahin, use [Chats and Chatrooms](https://github.com/Adamant-im/adamant/wiki/API-Specification#chats-and-chatrooms-1) endpoints. To send a new message, use [`/api/chats/process`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-chat-message-transaction) endpoint.
+To fetch messages from ADAMANT blockchain, use [Chats and Chatrooms](https://github.com/Adamant-im/adamant/wiki/API-Specification#chats-and-chatrooms-1) endpoints. To send a new message, use [`/api/chats/process`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-chat-message-transaction) endpoint.
 
 Example:
 
@@ -186,7 +185,7 @@ Example:
             }
    		}
    	}
-```   
+```
 
 ## Type 9: Store data in KVS Transaction
 
@@ -197,7 +196,7 @@ Key-Value Storage (KVS) is a special type of transactions for storing private (e
 * `fee` = 100000 (0.001 ADM) per 255 unencrypted symbols
 * `asset` — set `state` JSON with content
 
-To fetch KVS data from ADAMANT blockcahin, use [`/api/states/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-states) endpoint. To store KVS data in ADAMANT blockcahin, use [`/api/states/store`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-store-in-kvs-transaction) endpoint.
+To fetch KVS data from ADAMANT blockchain, use [`/api/states/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-states) endpoint. To store KVS data in ADAMANT blockchain, use [`/api/states/store`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-store-in-kvs-transaction) endpoint.
 
 Example:
 
@@ -230,6 +229,3 @@ Example:
     }
 }
 ```
-
-
-

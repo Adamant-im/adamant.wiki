@@ -21,7 +21,7 @@ Available filters (may be specific to endpoint):
 * [key](#key)
 * [keyIds](#keyIds)
 
-Filters available for endponts:
+Filters available for endpoints:
 
 * [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Transactions-1): `blockId`, `fromHeight`, `toHeight`, `minAmount`, `maxAmount`, `senderId`, `senderIds`, `recipientId`, `recipientIds`, `senderPublicKey`, `senderPublicKeys`, `recipientPublicKey`, `recipientPublicKeys`, `inId`, `type`, `types`, `returnAsset`
 * [`/api/chats/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-chat-transactions): `fromHeight`, `toHeight`, `senderId`, `recipientId`, `inId`, `type`
@@ -51,7 +51,7 @@ Example: `http://endless.adamant.im/api/transactions?fromHeight=10336065`
 Get transactions till block with specific height.
 
 Example: `http://endless.adamant.im/api/transactions?toHeight=11`
- 
+
 ## `minAmount`
 
 Get transactions with amount not less than specified Integer value of 1/10^8 tokens (1 ADM = 100000000).
@@ -132,7 +132,7 @@ Example: `http://endless.adamant.im/api/transactions?inId=U100739400829575109`
 
 ## `type`
 
-Parameter meaning depends on enpoint:
+Parameter meaning depends on endpoint:
 
 * `/api/transactions`: Get transactions of specified type. See [[Transaction Types]]. If type is not set, all types of transactions will be returned.
 * `/api/chats/get` and `/api/chatrooms`: Get messages of specified type. See [ADAMANT Message Types](https://github.com/Adamant-im/adamant/wiki/Message-Types). If type is not set, all types of messages will be returned.
@@ -164,7 +164,7 @@ Example: `https://endless.adamant.im/api/states/get?key=eth:address&senderId=U14
 
 Refers to `/api/states/get` endpoint.
 
-Get transactions of specified KVS keys. Combine with `senderIds` to fetch multiple values for multiple accounts, like public binded coin addresses for contact list.
+Get transactions of specified KVS keys. Combine with `senderIds` to fetch multiple values for multiple accounts, like public bound coin addresses for contact list.
 
 Example: `https://ahead.adamant.im/api/states/get?keyIds=eth:address,doge:address,dash:address,btc:address&senderIds=U3461022864428928223,U17790659840463725618,U43512412354440829,U10666556853857590034,U15677078342684640219,U10879891600431315092,U15677078342684640219,U16189664252187503076,U15738334853882270577,U11051173936218114255,U5149447931090026688,U18064911620565010636,U11962817086029207137,U14236667426471084862,U3857204090751960756,U18290410688451164219,U15506276306084215695,U18009522315196199993,U17325711452096864732,U16634908687170714645,U9203183357885757380,U12382044996701379416,U3938345682225572184,U116971041436569303,U11163081294512846715,U5517006347330072401,U7972131227889954319,U7578227434840718692&orderBy=timestamp:desc`
 
@@ -186,7 +186,7 @@ Example: `https://endless.adamant.im/api/transactions?offset=100`
 
 ## `orderBy`
 
-Ordering request results by fieldname.
+Ordering request results by field name.
 
 Example: `https://endless.adamant.im/api/transactions?orderBy=timestamp:desc`
 
@@ -218,14 +218,17 @@ You can filter by single parameter, or by multiple parameters. Default condition
 Options always joined with `and` condition.
 
 Examples:
+
 ```
 https://endless.adamant.im/api/transactions?fromHeight=1336065&blockId=7917597195203393333
 ```
+
 Get transactions where height greater than 1336065 or blockId = 7917597195203393333.
 
 ```
 https://endless.adamant.im/api/transactions?fromHeight=1336065&and:senderId=U15423595369615486571&limit=2&orderBy=timestamp:asc
 ```
+
 Get transactions where height greater than 1336065 and senderId = U15423595369615486571, order by timestamp ascending and limit results by 2 transactions.
 
 ```
