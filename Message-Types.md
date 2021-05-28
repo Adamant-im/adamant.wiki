@@ -1,4 +1,4 @@
-Chat is essential ADAMANT [transaction type](https://github.com/Adamant-im/adamant/wiki/Transaction-Types). 
+Chat is essential ADAMANT [transaction type](https://github.com/Adamant-im/adamant/wiki/Transaction-Types).
 
 Chats can be fetched using Chatrooms or Chat transactions. Chatrooms is a convenient endpoint for building messenger app, while Chat transaction is useful for creating bots.
 
@@ -6,8 +6,7 @@ Read more about Chatrooms in [AIP 14: Chatrooms API](https://aips.adamant.im/AIP
 
 # Chat Transactions
 
-Chat [transaction](https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-List-of-Transactions) is of type `8` and 
-contains `asset` field with `chat` object:
+Chat [transaction](https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-List-of-Transactions) is of type `8` and contains `asset` field with `chat` object:
 
 * `message` — [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages#encrypting-a-message) message
 * `own_message` — nonce
@@ -45,11 +44,11 @@ Chat transaction example:
 
 ## Basic Encrypted Messages
 
-Basic Encrypted Message is a simple [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages)  message transaction which includes `message` and `own_message`. Type of message is `1`. 
+Basic Encrypted Message is a simple [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages)  message transaction which includes `message` and `own_message`. Type of message is `1`.
 
-Along with sending a message, Basic Encrypted Message can be used to transfer ADM tokens. Add integer `amount` of 1/10^8 ADM tokens (1 ADM = 100000000) in transaction object to make a token transfer. In this case `message` field will be used as a comment for ADM transfer. 
+Along with sending a message, Basic Encrypted Message can be used to transfer ADM tokens. Add integer `amount` of 1/10^8 ADM tokens (1 ADM = 100000000) in transaction object to make a token transfer. In this case `message` field will be used as a comment for ADM transfer.
 
-Note, transaction fee for Basic Encrypted Message with token trasfer is the same as for [Token Transfer Transactions type 0](https://github.com/Adamant-im/adamant/wiki/Transaction-Types), 0.5 ADM.
+Note, transaction fee for Basic Encrypted Message with token transfer is the same as for [Token Transfer Transactions type 0](https://github.com/Adamant-im/adamant/wiki/Transaction-Types), 0.5 ADM.
 
 For additional information refer to [AIP 4: Basic Encrypted Messages](https://aips.adamant.im/AIPS/aip-4).
 
@@ -128,7 +127,7 @@ Example:
 
 ### Crypto Transfer Messages
 
-Crypto Transfer Message is a kind of [Rich Content Message](#Rich-Content-Messages) designed for displaying In-Chat crypto transfers. Crypto Transfer Message refers to transferring non-ADM tranactions. ADM transfers are processed in other ways:
+Crypto Transfer Message is a kind of [Rich Content Message](#Rich-Content-Messages) designed for displaying In-Chat crypto transfers. Crypto Transfer Message refers to transferring non-ADM transactions. ADM transfers are processed in other ways:
 
 * For transferring ADM without comments, see [Token Transfer Transactions type 0](https://github.com/Adamant-im/adamant/wiki/Transaction-Types)
 * For transferring ADM with a comment, see [Basic Encrypted Messages](#Basic-Encrypted-Messages) where `amount` > 0
@@ -139,11 +138,11 @@ General way of making In-Chat non-ADM transfer:
 1 Send external token transaction in its own network
 1 Watch for external token transaction in its own network and update its status. It is a client app responsibility to validate external token transactions.
 
-Field `message` of Crypto Transfer Message should contain [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages) JSON incuding:
+Field `message` of Crypto Transfer Message should contain [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages) JSON including:
 
-* `type` — represents token’s network and looks like `<coin>_transaction`. Examples: `eth_transaction`, `lsk_transaction`, `dash_transaction`, `doge_transaction`, `btc_transaction`. Client apps should process `type` case insensetive, e.g., `ETH_transaction` = `eth_transaction`. Mandatory.
+* `type` — represents token’s network and looks like `<coin>_transaction`. Examples: `eth_transaction`, `lsk_transaction`, `dash_transaction`, `doge_transaction`, `btc_transaction`. Client apps should process `type` case insensitive, e.g., `ETH_transaction` = `eth_transaction`. Mandatory.
 * `amount` — transferred value in tokens of its network. Decimal separator is `.`. String, mandatory.
-* `comments` — optional, and may include comment for this transfer, shown to both recepient and sender.
+* `comments` — optional, and may include comment for this transfer, shown to both recipient and sender.
 * `hash` — transaction id in token’s network. Used to check transaction status. Mandatory.
 * `text_fallback` can be added to show explanation text messages on client apps that doesn’t support specified type.
 
@@ -163,7 +162,7 @@ Example of `message` object before encryption:
 
 ## Signal Messages
 
-Signal Message is a special message transaction that should be hidden by client applications, but processed by services (f. e. registarion on Push Notification service). Type of message is `3`.
+Signal Message is a special message transaction that should be hidden by client applications, but processed by services (f. e. registration on Push Notification service). Type of message is `3`.
 
 Signal Messages must be [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages) same way as [Basic Encrypted Messages](#Basic-Encrypted-Messages).
 
@@ -171,6 +170,6 @@ For additional information refer to [AIP 6: Signal Messages](https://aips.adaman
 
 # Sending and fetching messages
 
-To fetch messages from ADAMANT blockcahin, use [Chats and Chatrooms](https://github.com/Adamant-im/adamant/wiki/API-Specification#chats-and-chatrooms-1) endpoints.
+To fetch messages from ADAMANT blockchain, use [Chats and Chatrooms](https://github.com/Adamant-im/adamant/wiki/API-Specification#chats-and-chatrooms-1) endpoints.
 
 To send a new message, use [`/api/chats/process`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-chat-message-transaction) endpoint.

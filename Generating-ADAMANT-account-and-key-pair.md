@@ -22,16 +22,16 @@ ADAMANT accounts **must be generated locally** within the application, and then 
 
 ADAMANT passPhrase is a mnemonic phrase compatible with [BIP-39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki).
 
-Example: 
+Example:
 
 ``` js
 import Mnemonic from 'bitcore-mnemonic'
 this.passphrase = new Mnemonic(Mnemonic.Words.ENGLISH).toString()
 ```
 
-## 2. A keypair is generated using SHA-256 hash of passPharse
+## 2. A keypair is generated using SHA-256 hash of passPhrase
 
-Example: 
+Example:
 
 ``` js
 import * as bip39 from 'bip39'
@@ -59,7 +59,7 @@ adamant.makeKeypair = function (hash) {
 
 An ADAMANT address or the wallet ID is derived from the public key. The public key is hashed using SHA-256, at which point the first 8 bytes of the hash are reversed. The account ID is the numerical representation of those 8 bytes, with the leading ’U’ character. ADAMANT address is a part of [ADAMANT account](https://github.com/Adamant-im/adamant/wiki/API-Specification#Account-1).
 
-Example: 
+Example:
 
 ``` js
 import crypto from 'crypto'
