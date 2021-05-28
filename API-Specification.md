@@ -2335,7 +2335,9 @@ GET https://endless.adamant.im/api/transactions/unconfirmed/get?id=8958126469643
 
 ### Description
 
-Use endpoint `/api/transactions/process` to broadcast transactions of [type 0 — Token transfer](https://github.com/Adamant-im/adamant/wiki/Transaction-Types). To make In-Chat ADM token transfer with comment, use [Register Chat Message Transaction](#register-chat-message-transaction) instead.
+Use endpoint `/api/transactions/process` to broadcast transactions of [type 0 — Token transfer](https://github.com/Adamant-im/adamant/wiki/Transaction-Types), and [type 8 — Chat/Message](https://github.com/Adamant-im/adamant/wiki/Transaction-Types#type-0-token-transfer-transaction).
+
+To make In-Chat ADM token transfer with comment, you also can use [Register Chat Message Transaction](#register-chat-message-transaction) or universal [Register Transaction](#Register-Transaction) endpoints.
 
 Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
 

@@ -21,7 +21,12 @@ Token Transfer Transaction is for transferring ADM tokens between accounts.
 * `fee` = 50000000 (0.5 ADM)
 * `asset` = none
 
-To get `type 0` transactions, use [/api/transactions](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-list-of-transactions) endpoint. To post new transaction, use [/api/transactions/process](https://github.com/Adamant-im/adamant/wiki/API-Specification#Register-Token-Transfer-Transaction) endpoint.
+To get `type 0` transactions, use [/api/transactions](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-list-of-transactions) endpoint.
+
+To post new Token Transfer transaction, you can use endpoints:
+
+* [`/api/transactions/process`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Register-Token-Transfer-Transaction)
+* [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Register-Transaction)
 
 Example:
 
@@ -61,7 +66,12 @@ Delegate Registration Transaction creates a new delegate in ADAMANT's blockchain
 * `fee` = 300000000000 (3000 ADM)
 * `asset` — set delegate's info
 
-To get `type 2` transactions, see [Delegates and Voting](https://github.com/Adamant-im/adamant/wiki/API-Specification#delegates-and-voting) endpoints. To post new transaction, use [/api/accounts/delegates](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-vote-for-delegate-transaction) endpoint.
+To get `type 2` transactions, see [Delegates and Voting](https://github.com/Adamant-im/adamant/wiki/API-Specification#delegates-and-voting) endpoints.
+
+To broadcast a new Delegate Registration Transaction, you can use endpoints:
+
+* [/api/accounts/delegates](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-vote-for-delegate-transaction)
+* [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Register-Transaction)
 
 Example:
 
@@ -106,7 +116,12 @@ Transactions of this type intended to describe voting activity of ADAMANT accoun
 * `fee` = 5000000000 (50 ADM)
 * `asset` — set publicKeys for upvote and downvote
 
-To get `type 3` transactions, see [Delegates and Voting](https://github.com/Adamant-im/adamant/wiki/API-Specification#delegates-and-voting) endpoints. To post new transaction, use [/api/accounts/delegates](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-vote-for-delegate-transaction) endpoint.
+To get `type 3` transactions, see [Delegates and Voting](https://github.com/Adamant-im/adamant/wiki/API-Specification#delegates-and-voting) endpoints.
+
+To broadcast a new Vote for delegate Transaction, you can use endpoints:
+
+* [/api/accounts/delegates](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-vote-for-delegate-transaction)
+* [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Register-Transaction)
 
 Example:
 
@@ -149,13 +164,19 @@ Example:
 Chat or Message Transactions are used to send messages, rich text and signals between accounts. `Type 8` transactions contains `asset.chat` JSON objects with encrypted content. For understanding message transactions structure and message types, see [[Message Types]] section.
 
 * `type` = 8
-* `amount` — set `0` for message or integer amount for ADM token transfer with comment
+* `amount` — set `0` for message only; or integer amount in 1/10^8 ADM tokens (1 ADM = 100000000) for token transfer with comment
 * `fee` = 100000 (0.001 ADM) per 255 unencrypted symbols for message or 50000000 (0.5 ADM) for ADM token transfer with comment
 * `asset` — set `chat` JSON with encrypted message content
 
 Note: Nodes accept maximum encrypted text length of 20480 hex symbols, so approximate maximum unencrypted text length is about 13000 utf-8 symbols.
 
-To fetch messages from ADAMANT blockchain, use [Chats and Chatrooms](https://github.com/Adamant-im/adamant/wiki/API-Specification#chats-and-chatrooms-1) endpoints. To send a new message, use [`/api/chats/process`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-chat-message-transaction) endpoint.
+To fetch messages from ADAMANT blockchain, use [Chats and Chatrooms](https://github.com/Adamant-im/adamant/wiki/API-Specification#chats-and-chatrooms-1) endpoints.
+
+To send a new message, you can use endpoints:
+
+* [`/api/chats/process`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-chat-message-transaction)
+* [`/api/transactions/process`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Register-Token-Transfer-Transaction)
+* [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Register-Transaction)
 
 Example:
 
@@ -196,7 +217,12 @@ Key-Value Storage (KVS) is a special type of transactions for storing private (e
 * `fee` = 100000 (0.001 ADM) per 255 unencrypted symbols
 * `asset` — set `state` JSON with content
 
-To fetch KVS data from ADAMANT blockchain, use [`/api/states/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-states) endpoint. To store KVS data in ADAMANT blockchain, use [`/api/states/store`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-store-in-kvs-transaction) endpoint.
+To fetch KVS data from ADAMANT blockchain, use [`/api/states/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-states) endpoint.
+
+To broadcast a new Store data in KVS Transaction, you can use endpoints:
+
+* [`/api/states/store`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-store-in-kvs-transaction)
+* [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Register-Transaction)
 
 Example:
 
