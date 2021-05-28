@@ -2,7 +2,7 @@ All transactions in ADAMANT blockchain are being signed with robust cryptosignin
 
 # ADAMANT Transaction
 
-Transaction is represented by JSON object with fields indicating its parameters like sender, recepient and amount to transfer.
+Transaction is represented by JSON object with fields indicating its parameters like sender, recipient and amount to transfer.
 
 Every transaction, regardless of the [type](https://github.com/Adamant-im/adamant/wiki/Transaction-Types), must be signed by the sender prior to being accepted by the network. The process of signing the transaction is identical for every transaction. First, a data block representing the transaction must be generated. Each data block contains a specific set of standardized information. Additional information contained in the data block will differ depending on the type of the transaction.
 
@@ -88,7 +88,7 @@ adamant.getBytes = function (transaction) {
 
 ```
 
-## 2. Calcuating transaction's SHA-256 hash
+## 2. Calculating transaction's SHA-256 hash
 
 ``` js
 /**
@@ -102,7 +102,6 @@ adamant.getHash = function (trs) {
   return crypto.createHash('sha256').update(this.getBytes(trs)).digest()
 }
 ```
-
 
 ## 3. Calculating transaction's signature
 

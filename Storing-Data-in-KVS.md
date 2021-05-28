@@ -7,12 +7,11 @@ Related information:
 
 # KVS Transactions
 
-KVS [transaction](https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-List-of-Transactions) is of type `9` and 
-contains `asset` field with `state` object:
+KVS [transaction](https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-List-of-Transactions) is of type `9` and contains `asset` field with `state` object:
 
 * [`key`](#KVS-keys) — describes contents of KVS record
 * [`value`](#KVS-data) — is data for key. Can be private (encrypted) or public (plain value).
-* [`type`](#KVS-store-types) — incremental data or full re-write of previous values. 
+* [`type`](#KVS-store-types) — incremental data or full re-write of previous values.
 
 Example transaction that writes public Ether address for U11977883563659338220:
 
@@ -44,11 +43,12 @@ Example transaction that writes public Ether address for U11977883563659338220:
 * `<coin>:address` — store crypto wallet address, linked to ADAMANT account, in plain text. Used for in-Chat crypto transfers. See [AIP 13: Public non-ADM wallet addresses](https://aips.adamant.im/AIPS/aip-13).
 
 Examples for `<coin>:address`:
-* `eth:address` — Etherium wallet address (ETH and ERC-20)
+
+* `eth:address` — Ethereum wallet address (ETH and ERC-20)
 * `lsk:address` — Lisk wallet address (LSK)
 * `dash:address` — Dash wallet address (DASH)
 * `doge:address` — Doge wallet address (DOGE)
-* `btc:address` — Bitcoin wallet address (BTC) 
+* `btc:address` — Bitcoin wallet address (BTC)
 
 ## KVS data
 
@@ -90,10 +90,6 @@ Describes how to store `value` for `key`, incremental (1) or full re-write (0) o
 
 # Storing and fetching KVS data
 
-To fetch KVS data from ADAMANT blockcahin, use [`/api/states/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-states) endpoint.
+To fetch KVS data from ADAMANT blockchain, use [`/api/states/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-states) endpoint.
 
-To store KVS data in ADAMANT blockcahin, use [`/api/states/store`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-store-in-kvs-transaction) endpoint.
-
-
-
-
+To store KVS data in ADAMANT blockchain, use [`/api/states/store`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-store-in-kvs-transaction) endpoint.
