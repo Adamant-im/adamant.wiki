@@ -6,7 +6,7 @@ An encrypted message uses the following flow:
 
 [[images/message_flow.png]]
 
-* Messages are encrypted using curve25519xsalsa20poly1305 ([NaCl box](https://nacl.cr.yp.to/box.html)) algorithm. Box is created using sender’s `privateKey` and recipient’s `publicKey`. 
+* Messages are encrypted using curve25519xsalsa20poly1305 ([NaCl box](https://nacl.cr.yp.to/box.html)) algorithm. Box is created using sender’s `privateKey` and recipient’s `publicKey`.
 * Recipient’s `publicKey` is retrieved from ADAMANT network
 * `privateKey` and `publicKey` of account are instances of [Ed25519 signing keys](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions), so they must be converted into Curve25519 Diffie-Hellman keys first
 
