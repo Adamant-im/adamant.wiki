@@ -9,28 +9,31 @@ Endpoints intended to interact with ADAMANT accounts.
 * [Create New Account](#Create-new-account)
 
 See also:
+
 * [[Generating ADAMANT account and key pair]]
 
 ***
 
 ### [Blocks](#Blocks-1)
 
-List of endpoints giving information of blocks in ADAMANT blockchain. 
+List of endpoints giving information of blocks in ADAMANT blockchain.
 
 * [Get Block by Id](#Get-Block-by-Id)
 * [Get Blocks](#Get-Blocks)
+
 ***
 
 ### [Chats and Chatrooms](#Chats-and-Chatrooms-1)
 
-List of endpoints intended to work with chats and chatrooms in ADAMANT blockchain. 
+List of endpoints intended to work with chats and chatrooms in ADAMANT blockchain.
 
 * [Get list of Chats](#Get-list-of-chats)
-* [Get Chat Messages](#Get-chat-messages) 
+* [Get Chat Messages](#Get-chat-messages)
 * [Get Chat Transactions](#Get-chat-transactions)
 * [Register Chat Message Transaction](#Register-Chat-Message-Transaction)
 
 See also:
+
 * [Chats and Message Types](https://github.com/Adamant-im/adamant/wiki/Message-Types)
 
 ***
@@ -48,6 +51,7 @@ Endpoints useful in working with delegate system of ADAMANT blockchain.
 * [Get Voters](#Get-Voters)
 * [Get Vote Data for Account](#Get-Vote-Data-for-Account)
 * [Register Vote for Delegate Transaction](#Register-Vote-for-Delegate-Transaction)
+
 ***
 
 ### [Nodes and Blockchain](#Nodes-and-Blockchain-1)
@@ -59,8 +63,8 @@ List of endpoints useful in work with ADAMANT chain in general.
 * [Get Synchronization Status](#Get-Synchronization-Status)
 * [Get Ping Status](#Get-Ping-Status)
 * [Get Node Version](#Get-Node-Version)
-* [Get Blockchain Broadhash](#Get-Blockchain-Broadhash) 
-* [Get Blockchain Epoch](#Get-Blockchain-Epoch) 
+* [Get Blockchain Broadhash](#Get-Blockchain-Broadhash)
+* [Get Blockchain Epoch](#Get-Blockchain-Epoch)
 * [Get Blockchain Height](#Get-Blockchain-Height)
 * [Get Blockchain Fee](#Get-Blockchain-Fee)
 * [Get Blockchain Fees](#Get-Blockchain-Fees)
@@ -70,6 +74,7 @@ List of endpoints useful in work with ADAMANT chain in general.
 * [Get Total Supply of ADAMANT Tokens](#Get-Total-Supply-of-ADAMANT-Tokens)
 * [Get ADAMANT Blockchain Network Info](#Get-ADAMANT-Blockchain-Network-Info)
 * [Get Blockchain and Network Status](#Get-Blockchain-and-Network-Status)
+
 ***
 
 ### [States: Key-Value Storage (KVS)](#states-key-value-storage-kvs-1)
@@ -80,6 +85,7 @@ Endpoints intended to store data in ADAMANT Key-Value Storage (KVS).
 * [Register Store in KVS Transaction](#Register-Store-in-KVS-Transaction)
 
 See also:
+
 * [[Storing Data in KVS]]
 * [[Working with Contact List]]
 
@@ -100,6 +106,7 @@ Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 * [Register Transaction](#Register-Transaction)
 
 See also:
+
 * [[Transactions Query Language]]
 * [[Transaction Types]]
 * [[Signing Transactions]]
@@ -114,6 +121,7 @@ Endpoints intended to interact with ADAMANT accounts.
 ## Get Account Information from Address
 
 ### Description
+
 One of the ways to get actual account's information in ADAMANT blockchain. Send *GET* request to `/api/accounts` endpoint with ADAMANT's `address` as parameter.
 
 Response includes:
@@ -124,16 +132,19 @@ Response includes:
 * `publicKey` — 256 bit public key of ADAMANT address in hex format, string
 
 ### Endpoint Format
+
 ```
 GET /api/accounts?address={ADAMANT address}
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/accounts?address=U777355171330060015
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -155,21 +166,25 @@ GET https://endless.adamant.im/api/accounts?address=U777355171330060015
 ## Get Account Information by Public Key
 
 ### Description
+
 One of the ways to get actual account's information in ADAMANT blockchain. Send *GET* request to `/api/accounts` endpoint with `publicKey` of ADAMANT account as parameter.
 
 Response is in the same format as [Get Account Information from Address](#get-account-information-from-address).
 
 ### Endpoint Format
+
 ```
 GET /api/accounts?publicKey={publicKey} 
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/accounts?publicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -191,6 +206,7 @@ GET https://endless.adamant.im/api/accounts?publicKey=a9407418dafb3c8aeee28f3263
 ## Get Account Balance
 
 ### Description
+
 Request endpoint `/api/accounts/getBalances` with known ADAMANT's `address` to get `balance` and `unconfirmedBalance` of account.
 
 Response includes:
@@ -199,16 +215,19 @@ Response includes:
 * `unconfirmedBalance` — balance of ADAMANT account, which includes unconfirmed transactions, integer
 
 ### Endpoint Format
+
 ```
 GET /api/accounts/getBalance?address={ADAMANT address}
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/accounts/getBalance?address=U777355171330060015
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -229,16 +248,19 @@ Response includes:
 * `publicKey` — 256 bit public key of ADAMANT address in hex format, string
 
 ### Endpoint Format
+
 ```
 GET /api/accounts/getPublicKey?address={ADAMANT address}
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/accounts/getPublicKey?address=U777355171330060015
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -260,11 +282,13 @@ Response contains [ADAMANT account info](#Get-Account-Information-from-Address).
 **NOTE**: Created account only known to the node where this account was created. To become available, account must have any transaction. Read more: [Chats and uninitialized accounts in ADAMANT](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd).
 
 ### Endpoint Format
+
 ```
 POST /api/accounts/new
 ```
 
 ### Example
+
 ```
 POST https://clown.adamant.im/api/accounts/new
 
@@ -272,13 +296,15 @@ POST https://clown.adamant.im/api/accounts/new
 
 ```
 
-Curl command: 
+Curl command:
+
 ```
 curl 'https://clown.adamant.im/api/accounts/new' -X POST \
   -d 'publicKey=bee368cc0ce2974adcbcc97e649ac18a031492a579034abed5f77d667001d450'
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -298,13 +324,15 @@ curl 'https://clown.adamant.im/api/accounts/new' -X POST \
 ```
 
 ***
+
 # Blocks
 
-List of endpoints giving information of blocks in ADAMANT blockchain. 
+List of endpoints giving information of blocks in ADAMANT blockchain.
 
 ## Get Block by Id
 
 ### Description
+
 Get full information about special block of ADAMANT chain using endpoint `/api/blocks/`. Pass block's `id` as a parameter.
 
 Block info includes:
@@ -328,16 +356,19 @@ that have been forged on the network since Genesis Block.
 * `confirmations` — count of network confirmations — how much blocks generated after this block on current node's height
 
 ### Endpoint Format
+
 ```
 GET /api/blocks/get?id={block's id}
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/blocks/get?id=11114690216332606721
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -370,22 +401,26 @@ GET https://endless.adamant.im/api/blocks/get?id=11114690216332606721
 Get list of blocks in ADAMANT chain using endpoint `/api/blocks/`. Returns array of [blocks](#description-5) from newest to oldest.
 
 Available parameters:
+
 * `limit` — how much blocks to get, integer. Default is 100.
 * `offset` — height offset value for results, integer. Default is 0.
 * `generatorPublicKey` — delegate's public key of [ADAMANT address](#Account) who generated the block
-* `height` — get block of specific node's height 
+* `height` — get block of specific node's height
 
 ### Endpoint Format
+
 ```
 GET /api/blocks
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/blocks?limit=3
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -429,11 +464,13 @@ GET https://endless.adamant.im/api/blocks?limit=3
 ```
 
 ***
+
 # Chats and Chatrooms
 
-List of endpoints intended to work with chats and chatrooms in ADAMANT blockchain. 
+List of endpoints intended to work with chats and chatrooms in ADAMANT blockchain.
 
 See also:
+
 * [Chats and Message Types](https://github.com/Adamant-im/adamant/wiki/Message-Types)
 
 ## Get list of Chats
@@ -452,16 +489,19 @@ As a success result in response you'll get array of account's `chats`:
 Along with `chats` array, endpoint returns `count` of chats integer value.
 
 ### Endpoint Format
+
 ```
 GET /api/chatrooms/{ADAMANT_address}
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/chatrooms/U839357947177758191
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -540,7 +580,7 @@ GET https://endless.adamant.im/api/chatrooms/U839357947177758191
 
 ### Description
 
-To fetch messages between two accounts use `/api/chatrooms` endpoint and specify two [`ADAMANT addresses`](#Account). For filtering and options see [[Transactions Query Language]]. 
+To fetch messages between two accounts use `/api/chatrooms` endpoint and specify two [`ADAMANT addresses`](#Account). For filtering and options see [[Transactions Query Language]].
 
 As a result you'll get a list of transactions of `type = 8` (messages) and `type = 0` (direct token transfers) between two accounts with `asset.chat` fields, and their `address` and `publicKey` values. Structure of `chat` described in [Chats and Messages Types](https://github.com/Adamant-im/adamant/wiki/Message-Types) section. Endpoint `/api/chatrooms` returns messages of `type 1` (basic message) and `type 2` (rich message) and doesn't return `type 3` (signal messages).
 
@@ -549,19 +589,22 @@ As a success result in response you'll get:
 * `participants` — sender and recipient of messages, represented by ADAMANT `address` and `publicKey`
 * `messages` — array of [chat transactions](#Transactions) with `asset.chat`
 
-Endpoint aslo returns `count` of messages integer value.
+Endpoint also returns `count` of messages integer value.
 
 ### Endpoint Format
+
 ```
 GET /api/chatrooms/{ADAMANT_address}/{ADAMANT_address}
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/chatrooms/U8916295525136600565/U2707535059340134112?limit=2
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -632,23 +675,26 @@ GET https://endless.adamant.im/api/chatrooms/U8916295525136600565/U2707535059340
 
 ### Description
 
-Use `/api/chats/get` endpoint to get messages from ADAMANT blockchain. For filtering and options see [[Transactions Query Language]]. 
+Use `/api/chats/get` endpoint to get messages from ADAMANT blockchain. For filtering and options see [[Transactions Query Language]].
 
 As a result you'll get a list of transactions of `type = 8` (messages) with `asset.chat` fields. Structure of `chat` described in [Chats and Message Types](https://github.com/Adamant-im/adamant/wiki/Message-Types) section. Endpoint `/api/chats/get` returns messages of all types (basic messages, rich messages, signal messages).
 
-Endpoint aslo returns `count` of transactions integer value.
+Endpoint also returns `count` of transactions integer value.
 
 ### Endpoint Format
+
 ```
 GET /api/chats/get
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/chats/get?senderId=U14236667426471084862&type=3&limit=2
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -755,6 +801,7 @@ POST https://endless.adamant.im/api/chats/process
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -764,6 +811,7 @@ POST https://endless.adamant.im/api/chats/process
 ```
 
 ***
+
 # Delegates and Voting
 
 Endpoints useful in working with delegate system of ADAMANT blockchain — [Fair dPoS](https://medium.com/adamant-im/fair-delegate-system-in-dpos-568e5c3c86c8).
@@ -771,17 +819,20 @@ Endpoints useful in working with delegate system of ADAMANT blockchain — [Fair
 ## Get Delegates
 
 ### Description
+
 Endpoint `/api/delegates` retrieves list of registered ADAMANT delegates with `totalCount` value.
 
 Available parameters:
+
 * `limit` — how much delegates to retrieve, integer. Default is 101 (active delegates).
 * `offset` — offset value for results, integer. Default is 0.
 
 Each delegate is presented by:
+
 * `username` — unique delegate's nickname, string  
 * `rank` — current position in list of delegates
 * `rate` — current position in list of delegates
-* `approval` — share of votes of all votes at system 
+* `approval` — share of votes of all votes at system
 * `address` — delegate's [ADAMANT address](#Account)
 * `publicKey` — public key of delegate's [ADAMANT account](#Account)
 * `vote` — vote weight (obsolete, not used)
@@ -789,18 +840,21 @@ Each delegate is presented by:
 * `producedblocks` — count of produced blocks
 * `missedblocks` — count of missed blocks
 * `productivity` — productivity/uptime of delegate. Will be 0 if delegate is not active now.
- 
+
 ### Endpoint Format
+
 ```
 GET /api/delegates 
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/delegates?offset=101&limit=2
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -840,21 +894,25 @@ GET https://endless.adamant.im/api/delegates?offset=101&limit=2
 ## Get Delegate
 
 ### Description
-Get delegate using endpoint `api/delegates/get` with parameter `username` or `publicKey` for nickname or public key. 
+
+Get delegate using endpoint `api/delegates/get` with parameter `username` or `publicKey` for nickname or public key.
 
 [Delegate](#Get-Delegates) is returned.
 
 ### Endpoint Format
+
 ```
 GET /api/delegates/get
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/delegates/get?username=lynx
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -875,10 +933,11 @@ GET https://endless.adamant.im/api/delegates/get?username=lynx
 }
 ```
 
-## Search for Delegates	
+## Search for Delegates
 
 ### Description
-Search delegates by `username` (or part of) using endpoint `api/delegates/search` with parameter `q` for nickname. 
+
+Search delegates by `username` (or part of) using endpoint `api/delegates/search` with parameter `q` for nickname.
 
 Result includes [list of delegates](#Get-Delegates) with additional fields:
 
@@ -888,16 +947,19 @@ Result includes [list of delegates](#Get-Delegates) with additional fields:
 Value `totalCount` is not returned.
 
 ### Endpoint Format
+
 ```
 GET /api/delegates/search?q={searchCriteria}
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/delegates/search?q=ly
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -935,19 +997,23 @@ GET https://endless.adamant.im/api/delegates/search?q=ly
 ## Get Delegates Count
 
 ### Description
+
 Get total count of delegates in ADAMANT's delegate system with endpoint `/api/delegates/count`. The success response will contain `count` of registered delegates.
 
 ### Endpoint Format
+
 ```
 GET /api/delegates/count
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/delegates/count
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -959,6 +1025,7 @@ GET https://endless.adamant.im/api/delegates/count
 ## Get Delegate Stats
 
 ### Description
+
 Forging activity of delegate can be retrieved using endpoint `/api/delegates/forging/getForgedByAccount` with parameter `generatorPublicKey` representing delegate's [`publicKey`](#Get-Account-Public-Key). In case of success you'll get information:
 
 * `fees` — total sum of fees forged by delegate
@@ -968,16 +1035,19 @@ Forging activity of delegate can be retrieved using endpoint `/api/delegates/for
 All values are of integer amount of 1/10^8 ADM tokens (1 ADM = 100000000).
 
 ### Endpoint Format
+
 ```
 GET /api/delegates/forging/getForgedByAccount?generatorPublicKey={generatorPublicKey}
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/delegates/forging/getForgedByAccount?generatorPublicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -991,6 +1061,7 @@ GET https://endless.adamant.im/api/delegates/forging/getForgedByAccount?generato
 ## Get Next Forgers
 
 ### Description
+
 Endpoint `/api/delegates/getNextForgers` returns list of next forgers:
 
 * `currentBlock` — current [blockchain height](#get-blockchain-height)
@@ -999,19 +1070,23 @@ Endpoint `/api/delegates/getNextForgers` returns list of next forgers:
 * `delegates` — array of next forgers' public keys
 
 Available parameters:
+
 * `limit` — count to retrieve, integer
 
 ### Endpoint Format
+
 ```
 GET /api/delegates/getNextForgers
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/delegates/getNextForgers
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1026,6 +1101,7 @@ GET https://endless.adamant.im/api/delegates/getNextForgers
 ## Get Voters
 
 ### Description
+
 Get list of delegate's voters using endpoint `/api/delegates/voters` with parameter `publicKey` representing delegate's [`publicKey`](#Get-Account-Public-Key). Success response will contain:
 
 * `address` — voter's ADAMANT address
@@ -1034,16 +1110,19 @@ Get list of delegate's voters using endpoint `/api/delegates/voters` with parame
 * `balance` — ADM balance of voter's ADAMANT wallet. Integer amount of 1/10^8 ADM tokens (1 ADM = 100000000).
 
 ### Endpoint Format
+
 ```
 GET /api/delegates/voters?publicKey={publicKey}
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/delegates/voters?publicKey=a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1066,20 +1145,24 @@ GET https://endless.adamant.im/api/delegates/voters?publicKey=a9407418dafb3c8aee
 ## Get Vote Data for Account
 
 ### Description
-To get current votes of specific ADAMANT account use `/api/accounts/delegates` endpoint with ADAMANT `address` parameter. 
+
+To get current votes of specific ADAMANT account use `/api/accounts/delegates` endpoint with ADAMANT `address` parameter.
 Returns a list of [delegates](#Get-Delegates) account votes for.
 
 ### Endpoint Format
+
 ```
 GET /api/accounts/delegates?address={ADAMANT address}
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/accounts/delegates?address=U777355171330060015
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1106,9 +1189,9 @@ GET https://endless.adamant.im/api/accounts/delegates?address=U77735517133006001
 
 Use endpoint `/api/accounts/delegates` to broadcast transactions of [type 3 — Vote for Delegate](https://github.com/Adamant-im/adamant/wiki/Transaction-Types). Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
 
-- `type` is set to `3`
-- `senderId` = `recepientId`, ADAMANT address of account who votes
-- `asset` respresets `votes` array with publicKeys. For upvote, add leading `+` to delegate's publicKey. For downvote, add leading `-` to delegate's publicKey.
+* `type` is set to `3`
+* `senderId` = `recepientId`, ADAMANT address of account who votes
+* `asset` represents `votes` array with publicKeys. For upvote, add leading `+` to delegate's publicKey. For downvote, add leading `-` to delegate's publicKey.
 
 Transaction must be [formed and signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
 
@@ -1145,6 +1228,7 @@ POST https://endless.adamant.im/api/accounts/delegates
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1172,6 +1256,7 @@ POST https://endless.adamant.im/api/accounts/delegates
 ```
 
 ***
+
 # Nodes and Blockchain
 
 List of endpoints useful in work with ADAMANT blockchain in general.
@@ -1179,7 +1264,8 @@ List of endpoints useful in work with ADAMANT blockchain in general.
 ## Get Peers List
 
 ### Description
-Get list of connected peer nodes using endpoint `/api/peers`. 
+
+Get list of connected peer nodes using endpoint `/api/peers`.
 
 Node's information includes:
 
@@ -1194,21 +1280,25 @@ Node's information includes:
 * `nonce` — unique Identifier for the peer. Random string.
 
 Available parameters:
+
 * `limit` — how much nodes to retrieve, integer
 * `offset` — offset value for results, integer
 * you can use `os`, `ip` and other parameters for filtering results
 
 ### Endpoint Format
+
 ```
 GET /api/peers
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/peers
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1243,19 +1333,23 @@ GET https://endless.adamant.im/api/peers
 ## Get Loading Status
 
 ### Description
+
 Endpoint `/api/loader/status` returns information on node's loading process.
 
 ### Endpoint Format
+
 ```
 GET /api/loader/status
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/loader/status
 ```
 
 ### Answer example for node on actual blockchain height
+
 ```
 {
     "success": true,
@@ -1267,6 +1361,7 @@ GET https://endless.adamant.im/api/loader/status
 ```
 
 ### Answer example for node in sync process
+
 ```
 {
     "success": true,
@@ -1280,6 +1375,7 @@ GET https://endless.adamant.im/api/loader/status
 ## Get Synchronization Status
 
 ### Description
+
 Endpoint `/api/loader/status/sync` returns information on node's sync process with other peers:
 
 * `syncing` — `true` if node is still in sync process
@@ -1289,16 +1385,19 @@ Endpoint `/api/loader/status/sync` returns information on node's sync process wi
 * `consensus`— consensus percentage with other nodes
 
 ### Endpoint Format
+
 ```
 GET /api/loader/status/sync
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/loader/status/sync
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1314,19 +1413,23 @@ GET https://endless.adamant.im/api/loader/status/sync
 ## Get Ping Status
 
 ### Description
+
 Ping `/api/loader/status/ping` to check if node is alive.
 
 ### Endpoint Format
+
 ```
 GET /api/loader/status/ping
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/loader/status/ping
 ```
 
 ### Answer example
+
 ```
 {
     "success": true
@@ -1336,19 +1439,23 @@ GET https://endless.adamant.im/api/loader/status/ping
 ## Get Node Version
 
 ### Description
+
 Endpoint `/api/peers/version` returns node's software information: `version`, `build` and `commit`.
 
 ### Endpoint Format
+
 ```
 GET /api/peers/version
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/peers/version
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1362,19 +1469,23 @@ GET https://endless.adamant.im/api/peers/version
 ## Get Blockchain Broadhash
 
 ### Description
+
 Endpoint `/api/blocks/getBroadhash` returns `broadhash` on the node. Broadhash is established as an aggregated rolling hash of the past five blocks present in the database.
 
 ### Endpoint Format
+
 ```
 GET /api/blocks/getBroadhash
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/blocks/getBroadhash
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1386,19 +1497,23 @@ GET https://endless.adamant.im/api/blocks/getBroadhash
 ## Get Blockchain Epoch
 
 ### Description
+
 Endpoint `/api/blocks/getEpoch` returns time when blockchain epoch starts. Value `2017-09-02T17:00:00.000Z` is for ADAMANT mainnet.
 
 ### Endpoint Format
+
 ```
 GET /api/blocks/getEpoch
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/blocks/getEpoch
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1407,22 +1522,26 @@ GET https://endless.adamant.im/api/blocks/getEpoch
 }
 ```
 
-## Get Blockchain Height	
+## Get Blockchain Height
 
 ### Description
+
 Endpoint `/api/blocks/getHeight` returns current node's blockchain height.
 
 ### Endpoint Format
+
 ```
 GET /api/blocks/getHeight
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/blocks/getHeight
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1434,19 +1553,23 @@ GET https://endless.adamant.im/api/blocks/getHeight
 ## Get Blockchain Fee
 
 ### Description
+
 Endpoint `/api/blocks/getFee` returns current fee value for [`type 0` (token transfer)](https://github.com/Adamant-im/adamant/wiki/Transaction-Types) transactions. Integer amount of 1/10^8 ADM tokens (1 ADM = 100000000).
 
 ### Endpoint Format
+
 ```
 GET /api/blocks/getFee
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/blocks/getFee
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1458,6 +1581,7 @@ GET https://endless.adamant.im/api/blocks/getFee
 ## Get Blockchain Fees
 
 ### Description
+
 Endpoint `/api/blocks/getFees` returns current fee values for different [transaction types](https://github.com/Adamant-im/adamant/wiki/Transaction-Types):
 
 * `send` — token transfer, type 0
@@ -1472,16 +1596,19 @@ Endpoint `/api/blocks/getFees` returns current fee values for different [transac
 All values are integer amount of 1/10^8 ADM tokens (1 ADM = 100000000).
 
 ### Endpoint Format
+
 ```
 GET /api/blocks/getFees
 ```
 
 ### Example
+
 ```
 GET http://endless.adamant.im/api/blocks/getFees
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1499,22 +1626,26 @@ GET http://endless.adamant.im/api/blocks/getFees
 }
 ```
 
-## Get Blockchain Nethash	
+## Get Blockchain Nethash
 
 ### Description
+
 Endpoint `/api/blocks/getNethash` describes the network. The nethash describes e.g. the Mainnet or the Testnet, that the node is connecting to.
 
 ### Endpoint Format
+
 ```
 GET /api/blocks/getNethash
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/blocks/getNethash
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1526,19 +1657,23 @@ GET https://endless.adamant.im/api/blocks/getNethash
 ## Get Blockchain Milestone
 
 ### Description
+
 Endpoint `/api/blocks/getMilestone` returns `milestone` — current slot height, which determines reward a delegate will get for forging a block.
 
 ### Endpoint Format
+
 ```
 GET /api/blocks/getMilestone
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/blocks/getMilestone
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1550,19 +1685,23 @@ GET https://endless.adamant.im/api/blocks/getMilestone
 ## Get Blockchain Reward
 
 ### Description
-Endpoint `/api/blocks/getReward` returns `reward` — the reward a delegate will get for forging a block. Integer amount of 1/10^8 ADM tokens (1 ADM = 100000000). Depends on the slot height. 
+
+Endpoint `/api/blocks/getReward` returns `reward` — the reward a delegate will get for forging a block. Integer amount of 1/10^8 ADM tokens (1 ADM = 100000000). Depends on the slot height.
 
 ### Endpoint Format
+
 ```
 GET /api/blocks/getReward
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/blocks/getReward
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1571,22 +1710,26 @@ GET https://endless.adamant.im/api/blocks/getReward
 }
 ```
 
-## Get Total Supply of ADAMANT Tokens	
+## Get Total Supply of ADAMANT Tokens
 
 ### Description
+
 Endpoint `/api/blocks/getSupply` returns total current supply of ADM tokens in network. Integer amount of 1/10^8 ADM tokens (1 ADM = 100000000). Total supply increases with every new forged block.
 
 ### Endpoint Format
+
 ```
 GET /api/blocks/getSupply
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/blocks/getSupply
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1598,7 +1741,8 @@ GET https://endless.adamant.im/api/blocks/getSupply
 ## Get ADAMANT Blockchain Network Info
 
 ### Description
-Integrative endpoint `/api/blocks/getStatus` returns ADAMANT blockchain network information with a single request: 
+
+Integrative endpoint `/api/blocks/getStatus` returns ADAMANT blockchain network information with a single request:
 
 * [`broadhash`](#Get-Blockchain-Broadhash)
 * [`epoch`](#Get-Blockchain-Epoch)
@@ -1610,16 +1754,19 @@ Integrative endpoint `/api/blocks/getStatus` returns ADAMANT blockchain network 
 * [`supply`](#Get-Total-Supply-of-ADAMANT-Tokens)
 
 ### Endpoint Format
+
 ```
 GET /api/blocks/getStatus
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/blocks/getStatus
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1638,21 +1785,25 @@ GET https://endless.adamant.im/api/blocks/getStatus
 ## Get Blockchain and Network Status
 
 ### Description
+
 Integrative endpoint `/api/node/status` returns both ADAMANT blockchain network information and Node information with a single request. Result includes [`network`](#Get-ADAMANT-Blockchain-Network-Info), [`version`](#Get-Node-Version) and `wsClient` info.
 
 `wsClient` describes if node allows socket connections and port to connect.
-   
+
 ### Endpoint Format
+
 ```
 GET /api/node/status
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/node/status
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1686,6 +1837,7 @@ GET https://endless.adamant.im/api/node/status
 Endpoints intended to store data in ADAMANT Key-Value Storage (KVS).
 
 See also:
+
 * [[Storing Data in KVS]]
 * [[Working with Contact List]]
 
@@ -1698,6 +1850,7 @@ Use endpoint `/api/states/get` to fetch data from KVS. Available with `GET` or `
 As a result you'll get a list of transactions of `type = 9` with KVS data, stored in `asset.state` fields. Structure of `state` described in [[Storing Data in KVS]] section.
 
 ### Endpoint Format
+
 ```
 GET /api/states/get
 ```
@@ -1707,6 +1860,7 @@ POST /api/states/get
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/states/get?key=eth:address&senderId=U14236667426471084862&orderBy=timestamp:desc
 ```
@@ -1720,6 +1874,7 @@ curl -XPOST -H "Content-type: application/json" -d '{"keyIds":["eth:address","do
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1762,8 +1917,8 @@ curl -XPOST -H "Content-type: application/json" -d '{"keyIds":["eth:address","do
 
 Use endpoint `/api/states/store` to broadcast transactions of [type 9 — Store in KVS](https://github.com/Adamant-im/adamant/wiki/Transaction-Types). Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
 
-- `type` is set to `9`
-- `asset` is filled with `key`, `value` and `type`
+* `type` is set to `9`
+* `asset` is filled with `key`, `value` and `type`
 
 If needed, `asset` can be [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages#encrypting-a-kvs-records). See [[Storing Data in KVS]].
 
@@ -1802,6 +1957,7 @@ POST https://endless.adamant.im/api/states/store
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1811,6 +1967,7 @@ POST https://endless.adamant.im/api/states/store
 ```
 
 ***
+
 # Transactions
 
 Contains endpoints useful to interact with transactions of ADAMANT blockchain.
@@ -1819,16 +1976,17 @@ Every action in ADAMANT, a blockchain messenger, is a transaction — f. e., sen
 
 Transactions can by fetched with filtering and options using [[Transactions Query Language]]. To receive `asset` contents, set `returnAsset` to `1`.
 
-## Get List of Transactions	
+## Get List of Transactions
 
 ### Description
+
 To get list of all transactions registered at ADAMANT blockchain use endpoint `/api/transactions`. Result includes list of transactions with structure:
 
 * `id` — id of transaction
 * `height` — block height where transaction forged
 * `blockId` — block id where transaction forged
-* `type` — type of transaction. See [[Transactions Types]].
-* `timestamp` —  transaction timestamp, 32 bit integer epoch timestamp (in seconds starting from Sep 02 2017 17:00:00 GMT+0000). Nodes do not accept transactions stamped in future. 
+* `type` — type of transaction. See [[Transaction Types]].
+* `timestamp` —  transaction timestamp, 32 bit integer epoch timestamp (in seconds starting from Sep 02 2017 17:00:00 GMT+0000). Nodes do not accept transactions stamped in future.
 * `block_timestamp` —  transaction's block timestamp. It is up to client how to interpret this field. It is recommended to take in account of both `timestamp` and `block_timestamp` fields when determine transaction timestamp.
 * `senderPublicKey` — public key of sender
 * `senderId` —  [ADAMANT address](#Account-1) of sender
@@ -1843,16 +2001,19 @@ To get list of all transactions registered at ADAMANT blockchain use endpoint `/
 **NOTE**: Read more about transaction structure in [AIP 10: General transaction structure for API calls](https://aips.adamant.im/AIPS/aip-10)
 
 ### Endpoint Format
+
 ```
 GET /api/transactions
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/transactions?minAmount=100000000000001&and:fromHeight=2190516&limit=2
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1902,19 +2063,23 @@ GET https://endless.adamant.im/api/transactions?minAmount=100000000000001&and:fr
 ## Get Transaction by Id
 
 ### Description
+
 Get information about specific transaction using endpoint `/api/transactions/get` with transaction `id` as a parameter.
 
 ### Endpoint Format
+
 ```
 GET api/transactions/get?id={id}
 ```
 
 ### Example
+
 ```
 GET https://ahead.adamant.im/api/transactions/get?id=12154642911137703318&returnAsset=1
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1946,13 +2111,13 @@ GET https://ahead.adamant.im/api/transactions/get?id=12154642911137703318&return
 }
 ```
 
-## Get Count of Transactions     
+## Get Count of Transactions
 
 ### Description
 
 Get count of transactions with different states using endpoint `/api/transactions/count`. As a result you'll receive:
 
-* `confirmed` 
+* `confirmed`
 * `unconfirmed`
 * `queued`
 
@@ -1965,16 +2130,19 @@ Get count of transactions with different states using endpoint `/api/transaction
 **NOTE**: Use unconfirmed and queued transactions wisely as they may never be included in blockchain. There are few use cases, when you need to get unconfirmed and queued transactions.
 
 ### Endpoint Format
+
 ```
 GET /api/transactions/count
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/transactions/count
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -1993,16 +2161,19 @@ GET https://endless.adamant.im/api/transactions/count
 Get transactions which are in node's queue with endpoint `/api/transactions/queued`. As such transactions not included in blockchain yet, they have no `blockId` and `height` fields, but have additional `receivedAt` filed.
 
 ### Endpoint Format
+
 ```
 GET /api/transactions/queued
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/transactions/queued
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -2031,16 +2202,19 @@ GET https://endless.adamant.im/api/transactions/queued
 Get specific transaction from node's queue by its `id` using endpoint `/api/transactions/queued/get`.
 
 ### Endpoint Format
+
 ```
 GET /api/transactions/queued/get?id={id}
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/queued/get?id=16682447412632442981
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -2062,22 +2236,26 @@ GET https://endless.adamant.im/api/queued/get?id=16682447412632442981
 }
 ```
 
-## Get Unconfirmed Transactions	
+## Get Unconfirmed Transactions
 
 ### Description
+
 Get transactions which unconfirmed yet with endpoint `/api/transactions/unconfirmed`. As such transactions not included in blockchain yet, they have no `blockId` and `height` fields, but have additional `receivedAt` filed.
 
 ### Endpoint Format
+
 ```
 GET /api/transactions/unconfirmed
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/transactions/unconfirmed
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -2109,19 +2287,23 @@ GET https://endless.adamant.im/api/transactions/unconfirmed
 ## Get Specific Unconfirmed Transaction
 
 ### Description
+
 Get specific unconfirmed transaction by its `id` using endpoint `/api/transactions/unconfirmed/get`.
 
 ### Endpoint Format
+
 ```
 GET /api/transactions/unconfirmed/get?id={id}
 ```
 
 ### Example
+
 ```
 GET https://endless.adamant.im/api/transactions/unconfirmed/get?id=8958126469643732641
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -2157,8 +2339,8 @@ Use endpoint `/api/transactions/process` to broadcast transactions of [type 0 �
 
 Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
 
-- `type` is set to `0`
-- `asset` is empty
+* `type` is set to `0`
+* `asset` is empty
 
 Transaction must be [formed and signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
 
@@ -2189,6 +2371,7 @@ POST https://endless.adamant.im/api/transactions/process
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -2237,6 +2420,7 @@ POST https://endless.adamant.im/api/transactions
 ```
 
 ### Answer example
+
 ```
 {
     "success": true,
@@ -2244,4 +2428,3 @@ POST https://endless.adamant.im/api/transactions
     "transactionId": "6146865104403680934"
 }
 ```
-
