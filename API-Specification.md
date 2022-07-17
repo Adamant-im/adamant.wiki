@@ -2210,7 +2210,7 @@ GET /api/transactions/queued/get?id={id}
 ### Example
 
 ```
-GET https://endless.adamant.im/api/queued/get?id=16682447412632442981
+GET https://endless.adamant.im/api/transactions/queued/get?id=16682447412632442981
 ```
 
 ### Answer example
@@ -2218,21 +2218,25 @@ GET https://endless.adamant.im/api/queued/get?id=16682447412632442981
 ```
 {
     "success": true,
-    "nodeTimestamp": 59979277,
-    "transactions": [{
+    "nodeTimestamp": 153712825,
+    "transaction": {
+        "id": "16682447412632442981",
+        "height": 10527806,
+        "blockId": "2635215585577611518",
+        "type": 0,
+        "block_timestamp": 59979295,
         "timestamp": 59979276,
+        "senderPublicKey": "632816f2c44a08f282e85532443d73286cadc6d9820d5d25c9d50d8e01c668e0",
         "senderId": "U17362714543155685887",
         "recipientId": "U17819800352812315500",
-        "type": 0,
-        "senderPublicKey": "632816f2c44a08f282e85532443d73286cadc6d9820d5d25c9d50d8e01c668e0",
-        "signature": "1db7e9111eaca790b73d51c32572739c46fcba3962aff55ca47ecf9a8c9fcb82c323de39ed60bc87d81a1245d43b5351b9dd44ad70128d78536250168b64c408",
+        "recipientPublicKey": "28994b2cd075fd442e6ce78fa8c07966ed122932ff07411fed3c918e495586e2",
         "amount": 100000000,
-        "id": "16682447412632442981",
         "fee": 50000000,
-        "relays": 1,
-        "receivedAt": "2019-07-28T21:54:36.543Z"
-    }],
-    "count": 1
+        "signature": "1db7e9111eaca790b73d51c32572739c46fcba3962aff55ca47ecf9a8c9fcb82c323de39ed60bc87d81a1245d43b5351b9dd44ad70128d78536250168b64c408",
+        "signatures": [],
+        "confirmations": 18431929,
+        "asset": {}
+    }
 }
 ```
 
