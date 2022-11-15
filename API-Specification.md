@@ -1,3 +1,5 @@
+Try out [ADAMANT OpenAPI schema](https://schema.adamant.im).
+
 ### [Account](#Account-1)
 
 Endpoints intended to interact with ADAMANT accounts.
