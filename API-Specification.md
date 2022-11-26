@@ -148,7 +148,7 @@ GET https://endless.adamant.im/api/accounts?address=U777355171330060015
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58030181,
@@ -188,7 +188,7 @@ GET https://endless.adamant.im/api/accounts?publicKey=a9407418dafb3c8aeee28f3263
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58665858,
@@ -231,7 +231,7 @@ GET https://endless.adamant.im/api/accounts/getBalance?address=U7773551713300600
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58043462,
@@ -264,7 +264,7 @@ GET https://endless.adamant.im/api/accounts/getPublicKey?address=U77735517133006
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58043820,
@@ -292,8 +292,8 @@ POST /api/accounts/new
 
 ### Example
 
-```
-POST https://clown.adamant.im/api/accounts/new
+```jsonc
+// POST https://clown.adamant.im/api/accounts/new
 
 {"publicKey":"bee368cc0ce2974adcbcc97e649ac18a031492a579034abed5f77d667001d450"}
 
@@ -308,7 +308,7 @@ curl 'https://clown.adamant.im/api/accounts/new' -X POST \
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 63205623,
@@ -372,7 +372,7 @@ GET https://endless.adamant.im/api/blocks/get?id=11114690216332606721
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 61747603,
@@ -424,11 +424,12 @@ GET https://endless.adamant.im/api/blocks?limit=3
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58045353,
-    "blocks": [{
+    "blocks": [
+      {
         "id": "15416108601994762552",
         "version": 0,
         "timestamp": 58045350,
@@ -445,7 +446,7 @@ GET https://endless.adamant.im/api/blocks?limit=3
         "blockSignature": "586b57db36f05990d83b568da59a3abb8f2a3cf3401e4db66b8145fab4bdf4067b05a0d51197161640bd6c2091609eec5b0ec8f2ad6dfb450f5e433601089001",
         "confirmations": 1,
         "totalForged": "45000000"
-    }, {
+      }, {
         "id": "16611488400968379374",
         "version": 0,
         "timestamp": 58045345,
@@ -462,7 +463,9 @@ GET https://endless.adamant.im/api/blocks?limit=3
         "blockSignature": "56439af79e087c07b558a919f1276aa8d637c55acc3b36267deca7e824bbe96161aec4c8edd8d9fa1a447cb08beb56fc13e8ae7cb5171b32161c6fa2a716680b",
         "confirmations": 2,
         "totalForged": "45000000"
-    }, ...]
+      },
+      // ...
+    ]
 }
 ```
 
@@ -505,7 +508,7 @@ GET https://endless.adamant.im/api/chatrooms/U839357947177758191
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 63647775,
@@ -608,7 +611,7 @@ GET https://endless.adamant.im/api/chatrooms/U8916295525136600565/U2707535059340
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 63653142,
@@ -698,7 +701,7 @@ GET https://endless.adamant.im/api/chats/get?senderId=U14236667426471084862&type
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 63653208,
@@ -780,8 +783,8 @@ POST /api/chats/process
 
 ### Example
 
-```
-POST https://endless.adamant.im/api/chats/process
+```jsonc
+// POST https://endless.adamant.im/api/chats/process
 
 {
     "transaction": {
@@ -805,7 +808,7 @@ POST https://endless.adamant.im/api/chats/process
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 63652705,
@@ -858,7 +861,7 @@ GET https://endless.adamant.im/api/delegates?offset=101&limit=2
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 61762271,
@@ -916,7 +919,7 @@ GET https://endless.adamant.im/api/delegates/get?username=lynx
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 66346841,
@@ -963,7 +966,7 @@ GET https://endless.adamant.im/api/delegates/search?q=ly
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58048977,
@@ -1017,7 +1020,7 @@ GET https://endless.adamant.im/api/delegates/count
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58049193,
@@ -1051,7 +1054,7 @@ GET https://endless.adamant.im/api/delegates/forging/getForgedByAccount?generato
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58051994,
@@ -1090,7 +1093,7 @@ GET https://endless.adamant.im/api/delegates/getNextForgers
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58052115,
@@ -1126,7 +1129,7 @@ GET https://endless.adamant.im/api/delegates/voters?publicKey=a9407418dafb3c8aee
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58049363,
@@ -1140,8 +1143,7 @@ GET https://endless.adamant.im/api/delegates/voters?publicKey=a9407418dafb3c8aee
         "address": "U3247657843720097949",
         "publicKey": "fc7151dcc08bda712c075fbfc524e10828bbbaad56ac4001cd3f5a9b93b2ea27",
         "balance": "507872"
-    },
-.....
+    }]
 }
 ```
 
@@ -1166,7 +1168,7 @@ GET https://endless.adamant.im/api/accounts/delegates?address=U77735517133006001
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58044952,
@@ -1211,8 +1213,8 @@ POST /api/delegates
 
 Register new delegate with `jowi` username:
 
-```
-POST https://endless.adamant.im/api/delegates
+```jsonc
+// POST https://endless.adamant.im/api/delegates
 
 {
     "type": 2,
@@ -1232,7 +1234,7 @@ POST https://endless.adamant.im/api/delegates
 
 ### Answer example
 
-```
+```jsonc
 {
     "transaction": {
         "recipientId": "U14236667426471084862",
@@ -1285,8 +1287,8 @@ POST /api/accounts/delegates
 
 Vote for `b3d0c0b99f64d0960324089eb678e90d8bcbb3dd8c73ee748e026f8b9a5b5468` delegate and downvote for `9ef1f6212ae871716cfa2d04e3dc5339e8fe75f89818be21ee1d75004983e2a8`:
 
-```
-POST https://endless.adamant.im/api/accounts/delegates
+```jsonc
+// POST https://endless.adamant.im/api/accounts/delegates
 
 {
     "asset": {
@@ -1307,7 +1309,7 @@ POST https://endless.adamant.im/api/accounts/delegates
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 63394408,
@@ -1377,34 +1379,36 @@ GET https://endless.adamant.im/api/peers
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58052600,
-    "peers": [{
-        "ip": "194.32.79.175",
-        "port": 36666,
-        "state": 2,
-        "os": "linux4.15.0-36-generic",
-        "version": "0.4.0",
-        "broadhash": "3dfdf6c7bbaf7537eac9c70432f7ba1cae835b9b15e4ecd97e147616dde67e62",
-        "height": 10146365,
-        "clock": null,
-        "updated": 1562424199553,
-        "nonce": "jxXV6g0sHJhmDubq"
-    }, {
-        "ip": "144.217.93.8",
-        "port": 36666,
-        "state": 2,
-        "os": "linux4.4.0-141-generic",
-        "version": "0.4.0",
-        "broadhash": "febfb2ac6fbf0a456fdb6a22d08e37dbe514e547ec7772a1f46c2d2595c89baa",
-        "height": 10146364,
-        "clock": null,
-        "updated": 1562424195742,
-        "nonce": "YngSDjA5MeUNk2iZ"
-    },
-...]
+    "peers": [
+        {
+            "ip": "194.32.79.175",
+            "port": 36666,
+            "state": 2,
+            "os": "linux4.15.0-36-generic",
+            "version": "0.4.0",
+            "broadhash": "3dfdf6c7bbaf7537eac9c70432f7ba1cae835b9b15e4ecd97e147616dde67e62",
+            "height": 10146365,
+            "clock": null,
+            "updated": 1562424199553,
+            "nonce": "jxXV6g0sHJhmDubq"
+        }, {
+            "ip": "144.217.93.8",
+            "port": 36666,
+            "state": 2,
+            "os": "linux4.4.0-141-generic",
+            "version": "0.4.0",
+            "broadhash": "febfb2ac6fbf0a456fdb6a22d08e37dbe514e547ec7772a1f46c2d2595c89baa",
+            "height": 10146364,
+            "clock": null,
+            "updated": 1562424195742,
+            "nonce": "YngSDjA5MeUNk2iZ"
+        },
+        // ...
+    ]
 }
 ```
 
@@ -1428,7 +1432,7 @@ GET https://endless.adamant.im/api/loader/status
 
 ### Answer example for node on actual blockchain height
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58052355,
@@ -1440,7 +1444,7 @@ GET https://endless.adamant.im/api/loader/status
 
 ### Answer example for node in sync process
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 66424794,
@@ -1476,7 +1480,7 @@ GET https://endless.adamant.im/api/loader/status/sync
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58052432,
@@ -1508,7 +1512,7 @@ GET https://endless.adamant.im/api/loader/status/ping
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true
 }
@@ -1534,7 +1538,7 @@ GET https://endless.adamant.im/api/peers/version
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58052984,
@@ -1564,7 +1568,7 @@ GET https://endless.adamant.im/api/blocks/getBroadhash
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58645139,
@@ -1592,7 +1596,7 @@ GET https://endless.adamant.im/api/blocks/getEpoch
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58646306,
@@ -1620,7 +1624,7 @@ GET https://endless.adamant.im/api/blocks/getHeight
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58047354,
@@ -1648,7 +1652,7 @@ GET https://endless.adamant.im/api/blocks/getFee
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58046803,
@@ -1687,7 +1691,7 @@ GET http://endless.adamant.im/api/blocks/getFees
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58046908,
@@ -1724,7 +1728,7 @@ GET https://endless.adamant.im/api/blocks/getNethash
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58047702,
@@ -1752,7 +1756,7 @@ GET https://endless.adamant.im/api/blocks/getMilestone
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58047777,
@@ -1780,7 +1784,7 @@ GET https://endless.adamant.im/api/blocks/getReward
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58047028,
@@ -1808,7 +1812,7 @@ GET https://endless.adamant.im/api/blocks/getSupply
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58047218,
@@ -1845,7 +1849,7 @@ GET https://endless.adamant.im/api/blocks/getStatus
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58047435,
@@ -1882,7 +1886,7 @@ GET https://endless.adamant.im/api/node/status
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58640735,
@@ -1953,7 +1957,7 @@ curl -XPOST -H "Content-type: application/json" -d '{"keyIds":["eth:address","do
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 63647706,
@@ -2012,8 +2016,8 @@ POST /api/states/store
 
 ### Example
 
-```
-POST https://endless.adamant.im/api/states/store
+```jsonc
+// POST https://endless.adamant.im/api/states/store
 
 {
     "transaction": {
@@ -2036,7 +2040,7 @@ POST https://endless.adamant.im/api/states/store
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 63410860,
@@ -2092,7 +2096,7 @@ GET https://endless.adamant.im/api/transactions?minAmount=100000000000001&and:fr
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 63647315,
@@ -2158,7 +2162,7 @@ GET https://ahead.adamant.im/api/transactions/get?id=12154642911137703318&return
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 63652999,
@@ -2221,7 +2225,7 @@ GET https://endless.adamant.im/api/transactions/count
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 59979539,
@@ -2252,7 +2256,7 @@ GET https://endless.adamant.im/api/transactions/queued
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 59979277,
@@ -2293,7 +2297,7 @@ GET https://endless.adamant.im/api/transactions/queued/get?id=166824474126324429
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 153712825,
@@ -2338,7 +2342,7 @@ GET https://endless.adamant.im/api/transactions/unconfirmed
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 58880320,
@@ -2386,7 +2390,7 @@ GET https://endless.adamant.im/api/transactions/unconfirmed/get?id=8958126469643
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 63137669,
@@ -2438,8 +2442,8 @@ POST /api/transactions/process
 
 ### Example
 
-```
-POST https://endless.adamant.im/api/transactions/process
+```jsonc
+// POST https://endless.adamant.im/api/transactions/process
 
 {
     "transaction": {
@@ -2456,7 +2460,7 @@ POST https://endless.adamant.im/api/transactions/process
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 63228852,
@@ -2487,8 +2491,8 @@ POST /api/transactions
 
 ### Example
 
-```
-POST https://endless.adamant.im/api/transactions
+```jsonc
+// POST https://endless.adamant.im/api/transactions
 
 {
     "transaction": {
@@ -2505,7 +2509,7 @@ POST https://endless.adamant.im/api/transactions
 
 ### Answer example
 
-```
+```jsonc
 {
     "success": true,
     "nodeTimestamp": 63228852,
