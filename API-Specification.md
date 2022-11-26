@@ -52,6 +52,7 @@ Endpoints useful in working with delegate system of ADAMANT blockchain.
 * [Get Next Forgers](#Get-Next-Forgers)
 * [Get Voters](#Get-Voters)
 * [Get Vote Data for Account](#Get-Vote-Data-for-Account)
+* [Register Vote for Delegate Transaction](#Register-Delegate-Transaction)
 * [Register Vote for Delegate Transaction](#Register-Vote-for-Delegate-Transaction)
 
 ***
@@ -176,7 +177,7 @@ Response is in the same format as [Get Account Information from Address](#get-ac
 ### Endpoint Format
 
 ```
-GET /api/accounts?publicKey={publicKey} 
+GET /api/accounts?publicKey={publicKey}
 ```
 
 ### Example
@@ -831,7 +832,7 @@ Available parameters:
 
 Each delegate is presented by:
 
-* `username` — unique delegate's nickname, string  
+* `username` — unique delegate's nickname, string
 * `rank` — current position in list of delegates
 * `rate` — current position in list of delegates
 * `approval` — share of votes of all votes at system
@@ -846,7 +847,7 @@ Each delegate is presented by:
 ### Endpoint Format
 
 ```
-GET /api/delegates 
+GET /api/delegates
 ```
 
 ### Example
@@ -1184,6 +1185,81 @@ GET https://endless.adamant.im/api/accounts/delegates?address=U77735517133006001
     }]
 }
 ```
+
+## Register Delegate Transaction
+
+### Description
+
+Use endpoint `/api/delegates` to broadcast transactions of [type 2 — Delegate Registration](https://github.com/Adamant-im/adamant/wiki/Transaction-Types#type-2-delegate-registration-transaction). Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
+
+* `type` is set to `2`
+* `recepientId` = `null`
+* `recipientPublicKey` = `null`
+* `asset` sets new delegate's info
+
+Transaction must be [formed and signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
+
+As a success result you'll get transaction registered in ADAMANT blockchain.
+
+### Endpoint Format
+
+```
+POST /api/delegates
+```
+
+### Example
+
+Register new delegate with `jowi` username:
+
+```
+POST https://endless.adamant.im/api/delegates
+
+{
+    "type": 2,
+    "amount": 0,
+    "senderId": "U14236667426471084862",
+    "senderPublicKey": "8cd9631f9f634a361ea3b85cbd0df882633e39e7d26d7bc615bbcf75e41524ef",
+    "signature": "b3982d603be8f0246fa663e9f012bf28b198cd28f82473db1eb4a342d890f7a2a2c1845db8d256bb5bce1e64a9425822a91e10bf960a2e0b55e20b4841e4ae0b",
+    "timestamp": 63228852,
+    "asset": {
+        "delegate": {
+            "username": "jowi",
+            "publicKey": "6b99151b0e79146a40ab7f6f065e9e2f354fe1e64af8bc35bfa7f5fa5f510ee3"
+        }
+    }
+}
+```
+
+### Answer example
+
+```
+{
+    "transaction": {
+        "recipientId": "U14236667426471084862",
+        "amount": 0,
+        "type": 2,
+        "senderId": "U14236667426471084862",
+        "senderPublicKey": "8cd9631f9f634a361ea3b85cbd0df882633e39e7d26d7bc615bbcf75e41524ef",
+        "timestamp": 63394407,
+        "signature": "7f4f5d240fc66da1cbdb3fe291d6fcec006848236355aebe346fcd1e3ba500caeac1ed0af6f3d7f912a889a1bbedc1d7bab17b6ebd36386b81df78189ddf7c07",
+        "id": "13616514419605573351",
+        "fee": 5000000000,
+        "relays": 1,
+        "receivedAt": "2019-09-06T10:33:28.054Z",
+        "asset": {
+            "delegate": {
+                "address": "U4697606961271319613",
+                "username": "jowi",
+                "publicKey": "6b99151b0e79146a40ab7f6f065e9e2f354fe1e64af8bc35bfa7f5fa5f510ee3"
+            }
+        }
+    },
+    "success": true,
+    "nodeTimestamp": 61762271
+}
+
+```
+
 
 ## Register Vote for Delegate Transaction
 
