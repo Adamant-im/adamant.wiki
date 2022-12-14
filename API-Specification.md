@@ -52,7 +52,7 @@ Endpoints useful in working with delegate system of ADAMANT blockchain.
 * [Get Next Forgers](#Get-Next-Forgers)
 * [Get Voters](#Get-Voters)
 * [Get Vote Data for Account](#Get-Vote-Data-for-Account)
-* [Register Vote for Delegate Transaction](#Register-Delegate-Transaction)
+* [Register Delegate Transaction](#Register-Delegate-Transaction)
 * [Register Vote for Delegate Transaction](#Register-Vote-for-Delegate-Transaction)
 
 ***
