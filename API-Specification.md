@@ -1217,19 +1217,19 @@ Register new delegate with `jowi` username:
 // POST https://endless.adamant.im/api/delegates
 
 {
-  type: 2,
-  timestamp: 166805250,
-  amount: 0,
-  senderPublicKey: 'a339974effc141f302bd3589c603bdc9468dd66bcc424b60025b36999eb69ca3',
-  senderId: 'U3031563782805250428',
-  asset: {
-    delegate: {
-      username: 'kpeo',
-      publicKey: 'a339974effc141f302bd3589c603bdc9468dd66bcc424b60025b36999eb69ca3'
+  "type": 2,
+  "timestamp": 166805250,
+  "amount:" 0,
+  "senderPublicKey": "a339974effc141f302bd3589c603bdc9468dd66bcc424b60025b36999eb69ca3",
+  "senderId": "U3031563782805250428",
+  "asset": {
+    "delegate": {
+      "username": "kpeo",
+      "publicKey": "a339974effc141f302bd3589c603bdc9468dd66bcc424b60025b36999eb69ca3"
     }
   },
-  recipientId: null,
-  signature: 'c2e4a3ef7f0d363611a2b22b96feff269f1a0cbb61741a2ce55756bb9324826092fd9bff6348145e3cc384c097f101a493b9136da5236292ecf8b1ed6657dd01'
+  "recipientId": null,
+  "signature": "c2e4a3ef7f0d363611a2b22b96feff269f1a0cbb61741a2ce55756bb9324826092fd9bff6348145e3cc384c097f101a493b9136da5236292ecf8b1ed6657dd01"
 }
 ```
 
