@@ -1211,7 +1211,7 @@ POST /api/delegates
 
 ### Example
 
-Register new delegate with `jowi` username:
+Register new delegate with `kpeo` username:
 
 ```jsonc
 // POST https://endless.adamant.im/api/delegates
