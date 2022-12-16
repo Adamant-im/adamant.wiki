@@ -1217,18 +1217,19 @@ Register new delegate with `jowi` username:
 // POST https://endless.adamant.im/api/delegates
 
 {
-    "type": 2,
-    "amount": 0,
-    "senderId": "U14236667426471084862",
-    "senderPublicKey": "8cd9631f9f634a361ea3b85cbd0df882633e39e7d26d7bc615bbcf75e41524ef",
-    "signature": "b3982d603be8f0246fa663e9f012bf28b198cd28f82473db1eb4a342d890f7a2a2c1845db8d256bb5bce1e64a9425822a91e10bf960a2e0b55e20b4841e4ae0b",
-    "timestamp": 63228852,
-    "asset": {
-        "delegate": {
-            "username": "jowi",
-            "publicKey": "6b99151b0e79146a40ab7f6f065e9e2f354fe1e64af8bc35bfa7f5fa5f510ee3"
-        }
+  type: 2,
+  timestamp: 166805250,
+  amount: 0,
+  senderPublicKey: 'a339974effc141f302bd3589c603bdc9468dd66bcc424b60025b36999eb69ca3',
+  senderId: 'U3031563782805250428',
+  asset: {
+    delegate: {
+      username: 'kpeo',
+      publicKey: 'a339974effc141f302bd3589c603bdc9468dd66bcc424b60025b36999eb69ca3'
     }
+  },
+  recipientId: null,
+  signature: 'c2e4a3ef7f0d363611a2b22b96feff269f1a0cbb61741a2ce55756bb9324826092fd9bff6348145e3cc384c097f101a493b9136da5236292ecf8b1ed6657dd01'
 }
 ```
 
@@ -1236,30 +1237,27 @@ Register new delegate with `jowi` username:
 
 ```jsonc
 {
-    "transaction": {
-        "recipientId": "U14236667426471084862",
-        "amount": 0,
-        "type": 2,
-        "senderId": "U14236667426471084862",
-        "senderPublicKey": "8cd9631f9f634a361ea3b85cbd0df882633e39e7d26d7bc615bbcf75e41524ef",
-        "timestamp": 63394407,
-        "signature": "7f4f5d240fc66da1cbdb3fe291d6fcec006848236355aebe346fcd1e3ba500caeac1ed0af6f3d7f912a889a1bbedc1d7bab17b6ebd36386b81df78189ddf7c07",
-        "id": "13616514419605573351",
-        "fee": 5000000000,
-        "relays": 1,
-        "receivedAt": "2019-09-06T10:33:28.054Z",
-        "asset": {
-            "delegate": {
-                "address": "U4697606961271319613",
-                "username": "jowi",
-                "publicKey": "6b99151b0e79146a40ab7f6f065e9e2f354fe1e64af8bc35bfa7f5fa5f510ee3"
-            }
-        }
+  "success": true,
+  "nodeTimestamp": 166805153,
+  "transaction": {
+    "type": 2,
+    "timestamp": 166805152,
+    "amount": 0,
+    "senderPublicKey": "a339974effc141f302bd3589c603bdc9468dd66bcc424b60025b36999eb69ca3",
+    "senderId": "U3031563782805250428",
+    "asset": {
+      "delegate": {
+        "username": "kpeo",
+        "publicKey": "a339974effc141f302bd3589c603bdc9468dd66bcc424b60025b36999eb69ca3"
+      }
     },
-    "success": true,
-    "nodeTimestamp": 61762271
+    "signature": "1833a86e24d57ad6dbd30c47924500a03096fd06076fafe5bca4f23ab4629268f3b1a58a1ce275356bc0b79f64a11b8abe9bec6c3d55202d6393327f9278910b",
+    "id": "14674137414602658194",
+    "fee": 300000000000,
+    "relays": 1,
+    "receivedAt": "2022-12-16T07:45:53.717Z"
+  }
 }
-
 ```
 
 
