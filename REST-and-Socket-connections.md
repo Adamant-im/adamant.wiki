@@ -4,7 +4,7 @@ In some cases client needs to get new transactions instantly, allowing users sup
 
 To enable node for sockets, refer to `wsClient` section of `config.json`:
 
-```
+```json
 "wsClient": {
     "portWS": 36668,
     "enabled": true
@@ -26,12 +26,11 @@ When a new transaction received by socket, it should be checked with REST reques
 
 To listen to new transactions by socket, subscribe to node's socket events. Here is an example:
 
-```
+```js
 connect (socketAddress) {
-
     // Note, connection type can be "ws" or "wss"
     this.connection = io(`ws://${socketAddress}:36668`, { reconnection: false, timeout: 5000 })
-    
+
     this.connection.on('connect', () => {
         this.currentSocketAddress = socketAddress
         // Subscribe to transactions for specific ADM address
@@ -56,6 +55,26 @@ connect (socketAddress) {
             this.onNewMessage(transaction);
         }
     });
-
 }
-```  
+```
+
+## CORS
+
+By default, ADAMANT Node allows any origins to make requests. You can control [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) with the `cors` object option in `config.json` that accepts following properties:
+
+* `origin`: Configures the **Access-Control-Allow-Origin** CORS header. Possible values:
+  - `Boolean` - set `origin` to `true` to reflect the [request origin](http://tools.ietf.org/html/draft-abarth-origin-09), as defined by `req.header('Origin')`, or set it to `false` to disable CORS.
+  - `String` - set `origin` to a specific origin. For example if you set it to `"http://example.com"` only requests from "http://example.com" will be allowed.
+  - `Array` - set `origin` to an array of valid origins. For example `["http://example1.com", "http://example2.com/"]` will accept any request from "http://example1.com" or "example2.com".
+* `methods`: Configures the **Access-Control-Allow-Methods** CORS header. Expects a comma-delimited string (ex: 'GET,PUT,POST') or an array (ex: `['GET', 'PUT', 'POST']`).
+
+Example:
+
+```json
+{
+  "cors": {
+    "origin": "http://example1.com",
+    "methods": "GET,PUT,POST"
+  }
+}
+```
