@@ -210,7 +210,7 @@ GET https://endless.adamant.im/api/accounts?publicKey=a9407418dafb3c8aeee28f3263
 
 ### Description
 
-Request endpoint `/api/accounts/getBalances` with known ADAMANT's `address` to get `balance` and `unconfirmedBalance` of account.
+Request endpoint `/api/accounts/getBalance` with known ADAMANT's `address` to get `balance` and `unconfirmedBalance` of account.
 
 Response includes:
 
