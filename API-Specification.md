@@ -1,14 +1,14 @@
 Try out [ADAMANT OpenAPI schema](https://schema.adamant.im).
 
-### [Account](#Account-1)
+### [Account](#account-1)
 
 Endpoints intended to interact with ADAMANT accounts.
 
-* [Get Account Information from Address](#Get-Account-Information-from-Address)
-* [Get Account Information by Public Key](#Get-Account-Information-by-Public-Key)
-* [Get Account Balance](#Get-Account-Balance)
-* [Get Account Public Key](#Get-Account-Public-Key)
-* [Create New Account](#Create-new-account)
+* [Get Account Information from Address](#get-account-information-from-address)
+* [Get Account Information by Public Key](#get-account-information-by-public-key)
+* [Get Account Balance](#get-account-balance)
+* [Get Account Public Key](#get-account-public-key)
+* [Create New Account](#create-new-account)
 
 See also:
 
@@ -16,23 +16,23 @@ See also:
 
 ***
 
-### [Blocks](#Blocks-1)
+### [Blocks](#blocks-1)
 
 List of endpoints giving information of blocks in ADAMANT blockchain.
 
-* [Get Block by Id](#Get-Block-by-Id)
-* [Get Blocks](#Get-Blocks)
+* [Get Block by Id](#get-block-by-id)
+* [Get Blocks](#get-blocks)
 
 ***
 
-### [Chats and Chatrooms](#Chats-and-Chatrooms-1)
+### [Chats and Chatrooms](#chats-and-chatrooms-1)
 
 List of endpoints intended to work with chats and chatrooms in ADAMANT blockchain.
 
-* [Get list of Chats](#Get-list-of-chats)
-* [Get Chat Messages](#Get-chat-messages)
-* [Get Chat Transactions](#Get-chat-transactions)
-* [Register Chat Message Transaction](#Register-Chat-Message-Transaction)
+* [Get list of Chats](#get-list-of-chats)
+* [Get Chat Messages](#get-chat-messages)
+* [Get Chat Transactions](#get-chat-transactions)
+* [Register Chat Message Transaction](#register-chat-message-transaction)
 
 See also:
 
@@ -40,43 +40,43 @@ See also:
 
 ***
 
-### [Delegates and Voting](#Delegates-and-voting-1)
+### [Delegates and Voting](#delegates-and-voting-1)
 
 Endpoints useful in working with delegate system of ADAMANT blockchain.
 
-* [Get Delegates](#Get-Delegates)
-* [Get Delegate](#Get-Delegate)
-* [Search for Delegate](#Search-for-Delegates)
-* [Get Delegates Count](#Get-Delegates-Count)
-* [Get Delegate Stats](#Get-Delegate-Stats)
-* [Get Next Forgers](#Get-Next-Forgers)
-* [Get Voters](#Get-Voters)
-* [Get Vote Data for Account](#Get-Vote-Data-for-Account)
-* [Register Delegate Transaction](#Register-Delegate-Transaction)
-* [Register Vote for Delegate Transaction](#Register-Vote-for-Delegate-Transaction)
+* [Get Delegates](#get-delegates)
+* [Get Delegate](#get-delegate)
+* [Search for Delegate](#search-for-delegates)
+* [Get Delegates Count](#get-delegates-count)
+* [Get Delegate Stats](#get-delegate-stats)
+* [Get Next Forgers](#get-next-forgers)
+* [Get Voters](#get-voters)
+* [Get Vote Data for Account](#get-vote-data-for-account)
+* [Register Delegate Transaction](#register-delegate-transaction)
+* [Register Vote for Delegate Transaction](#register-vote-for-delegate-transaction)
 
 ***
 
-### [Nodes and Blockchain](#Nodes-and-Blockchain-1)
+### [Nodes and Blockchain](#nodes-and-blockchain-1)
 
 List of endpoints useful in work with ADAMANT chain in general.
 
-* [Get Peers List](#Get-Peers-List)
-* [Get Loading Status](#Get-Loading-Status)
-* [Get Synchronization Status](#Get-Synchronization-Status)
-* [Get Ping Status](#Get-Ping-Status)
-* [Get Node Version](#Get-Node-Version)
-* [Get Blockchain Broadhash](#Get-Blockchain-Broadhash)
-* [Get Blockchain Epoch](#Get-Blockchain-Epoch)
-* [Get Blockchain Height](#Get-Blockchain-Height)
-* [Get Blockchain Fee](#Get-Blockchain-Fee)
-* [Get Blockchain Fees](#Get-Blockchain-Fees)
-* [Get Blockchain Nethash](#Get-Blockchain-Nethash)
-* [Get Blockchain Milestone](#Get-Blockchain-Milestone)
-* [Get Blockchain Reward](#Get-Blockchain-Reward)
-* [Get Total Supply of ADAMANT Tokens](#Get-Total-Supply-of-ADAMANT-Tokens)
-* [Get ADAMANT Blockchain Network Info](#Get-ADAMANT-Blockchain-Network-Info)
-* [Get Blockchain and Network Status](#Get-Blockchain-and-Network-Status)
+* [Get Peers List](#get-peers-list)
+* [Get Loading Status](#get-loading-status)
+* [Get Synchronization Status](#get-synchronization-status)
+* [Get Ping Status](#get-ping-status)
+* [Get Node Version](#get-node-version)
+* [Get Blockchain Broadhash](#get-blockchain-broadhash)
+* [Get Blockchain Epoch](#get-blockchain-epoch)
+* [Get Blockchain Height](#get-blockchain-height)
+* [Get Blockchain Fee](#get-blockchain-fee)
+* [Get Blockchain Fees](#get-blockchain-fees)
+* [Get Blockchain Nethash](#get-blockchain-nethash)
+* [Get Blockchain Milestone](#get-blockchain-milestone)
+* [Get Blockchain Reward](#get-blockchain-reward)
+* [Get Total Supply of ADAMANT Tokens](#get-total-supply-of-adamant-tokens)
+* [Get ADAMANT Blockchain Network Info](#get-adamant-blockchain-network-info)
+* [Get Blockchain and Network Status](#get-blockchain-and-network-status)
 
 ***
 
@@ -84,8 +84,8 @@ List of endpoints useful in work with ADAMANT chain in general.
 
 Endpoints intended to store data in ADAMANT Key-Value Storage (KVS).
 
-* [Get States](#Get-States)
-* [Register Store in KVS Transaction](#Register-Store-in-KVS-Transaction)
+* [Get States](#get-states)
+* [Register Store in KVS Transaction](#register-store-in-kvs-transaction)
 
 See also:
 
@@ -94,19 +94,19 @@ See also:
 
 ***
 
-### [Transactions](#Transactions-1)
+### [Transactions](#transactions-1)
 
 Contains endpoints useful to interact with transactions of ADAMANT blockchain.
 
-* [Get List of Transactions](#Get-List-of-Transactions)
-* [Get Transaction by Id](#Get-Transaction-by-Id)
-* [Get Count of Transactions](#Get-Count-of-Transactions)
-* [Get Queued Transactions](#Get-Queued-Transactions)
-* [Get Specific Queued Transaction](#Get-Specific-Queued-Transaction)
-* [Get Unconfirmed Transactions](#Get-Unconfirmed-Transactions)
-* [Get Specific Unconfirmed Transaction](#Get-Specific-Unconfirmed-Transaction)
-* [Register Token Transfer Transaction](#Register-Token-Transfer-Transaction)
-* [Register Transaction](#Register-Transaction)
+* [Get List of Transactions](#get-list-of-transactions)
+* [Get Transaction by Id](#get-transaction-by-id)
+* [Get Count of Transactions](#get-count-of-transactions)
+* [Get Queued Transactions](#get-queued-transactions)
+* [Get Specific Queued Transaction](#get-specific-queued-transaction)
+* [Get Unconfirmed Transactions](#get-unconfirmed-transactions)
+* [Get Specific Unconfirmed Transaction](#get-specific-unconfirmed-transaction)
+* [Register Token Transfer Transaction](#register-token-transfer-transaction)
+* [Register Transaction](#register-transaction)
 
 See also:
 
@@ -276,13 +276,15 @@ GET https://endless.adamant.im/api/accounts/getPublicKey?address=U77735517133006
 
 ### Description
 
-To create an ADAMANT account, you must [generate passPhrase and key pair locally](https://github.com/Adamant-im/adamant/wiki/Generating-ADAMANT-account-and-key-pair) in your application. After that, send _POST_ request to `/api/accounts/new` endpoint with payload of JSON object which includes:
+Note: To create an ADAMANT account, [generate passPhrase and key pair](https://github.com/Adamant-im/adamant/wiki/Generating-ADAMANT-account-and-key-pair) **locally** in your application.
+
+After that, you can send (*it's optional*) *POST* request to `/api/accounts/new` endpoint with payload of JSON object which includes:
 
 * `publicKey` — 256 bit public key of ADAMANT address in hex format, string
 
-Response contains [ADAMANT account info](#Get-Account-Information-from-Address).
+Response contains [ADAMANT account info](#get-account-information-from-address).
 
-**NOTE**: Created account only known to the node where this account was created. To become available, account must have any transaction. Read more: [Chats and uninitialized accounts in ADAMANT](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd).
+**NOTE**: Created account only known to the node where this account was presented. It means *other apps* cannot request this account information yet from the blockchain. To become available, account must have any transaction. Read more: [Chats and uninitialized accounts in ADAMANT](https://medium.com/adamant-im/chats-and-uninitialized-accounts-in-adamant-5035438e2fcd).
 
 ### Endpoint Format
 
@@ -353,8 +355,8 @@ that have been forged on the network since Genesis Block.
 * `totalForged` — sum of `totalFee` and `reward`
 * `payloadLength` — bytesize of the payload hash
 * `payloadHash` — hash of the payload of the block. The payload of a block is comprised of the transactions the block contains. For each type of transaction exists a different maximum size for the payload.
-* `generatorPublicKey` — delegate's public key of [ADAMANT address](#Account) who generated the block
-* `generatorId` — delegate's [ADAMANT address](#Account) who generated the block
+* `generatorPublicKey` — delegate's public key of [ADAMANT address](#account) who generated the block
+* `generatorId` — delegate's [ADAMANT address](#account) who generated the block
 * `blockSignature` — derived from a SHA-256 hash of the block header, that is signed by the private key of the delegate who forged the block
 * `confirmations` — count of network confirmations — how much blocks generated after this block on current node's height
 
@@ -407,7 +409,7 @@ Available parameters:
 
 * `limit` — how much blocks to get, integer. Default is 100.
 * `offset` — height offset value for results, integer. Default is 0.
-* `generatorPublicKey` — delegate's public key of [ADAMANT address](#Account) who generated the block
+* `generatorPublicKey` — delegate's public key of [ADAMANT address](#account) who generated the block
 * `height` — get block of specific node's height
 
 ### Endpoint Format
@@ -483,14 +485,14 @@ See also:
 
 ### Description
 
-To fetch a list of account's chats use `/api/chatrooms` endpoint and specify [`ADAMANT address`](#Account). For filtering and options see [[Transactions Query Language]]. Make attention to `withoutDirectTransfers` param.
+To fetch a list of account's chats use `/api/chatrooms` endpoint and specify [`ADAMANT address`](#account). For filtering and options see [[Transactions Query Language]]. Make attention to `withoutDirectTransfers` param.
 
 As a result you'll get a list of transactions of `type = 8` (messages) and `type = 0` (direct token transfers) with last message, stored in `asset.chat` fields. Structure of `chat` described in [Chats and Messages Types](https://github.com/Adamant-im/adamant/wiki/Message-Types) section. Endpoint `/api/chatrooms` returns messages of `type 1` (basic message) and `type 2` (rich message) and doesn't return `type 3` (signal messages).
 
 As a success result in response you'll get array of account's `chats`:
 
 * `participants` — sender and recipient of message, represented by ADAMANT `address` and `publicKey`
-* `lasttransaction` — last [chat transaction](#Transactions) with `asset.chat`
+* `lasttransaction` — last [chat transaction](#transactions) with `asset.chat`
 
 Along with `chats` array, endpoint returns `count` of chats integer value.
 
@@ -586,14 +588,14 @@ GET https://endless.adamant.im/api/chatrooms/U839357947177758191
 
 ### Description
 
-To fetch messages between two accounts use `/api/chatrooms` endpoint and specify two [`ADAMANT addresses`](#Account). For filtering and options see [[Transactions Query Language]].
+To fetch messages between two accounts use `/api/chatrooms` endpoint and specify two [`ADAMANT addresses`](#account). For filtering and options see [[Transactions Query Language]].
 
 As a result you'll get a list of transactions of `type = 8` (messages) and `type = 0` (direct token transfers) between two accounts with `asset.chat` fields, and their `address` and `publicKey` values. Structure of `chat` described in [Chats and Messages Types](https://github.com/Adamant-im/adamant/wiki/Message-Types) section. Endpoint `/api/chatrooms` returns messages of `type 1` (basic message) and `type 2` (rich message) and doesn't return `type 3` (signal messages).
 
 As a success result in response you'll get:
 
 * `participants` — sender and recipient of messages, represented by ADAMANT `address` and `publicKey`
-* `messages` — array of [chat transactions](#Transactions) with `asset.chat`
+* `messages` — array of [chat transactions](#transactions) with `asset.chat`
 
 Endpoint also returns `count` of messages integer value.
 
@@ -767,9 +769,9 @@ GET https://endless.adamant.im/api/chats/get?senderId=U14236667426471084862&type
 
 ### Description
 
-Use endpoint `/api/chats/process` to broadcast transactions of [type 8 — Сhat/Message](https://github.com/Adamant-im/adamant/wiki/Transaction-Types#type-8-chatmessage-transaction). It is used for messaging as well as in-Chat ADM token transfer with comment.
+Use endpoint `/api/chats/process` to broadcast transactions of [type 8 — Chat/Message](https://github.com/Adamant-im/adamant/wiki/Transaction-Types#type-8-chatmessage-transaction). It is used for messaging as well as in-Chat ADM token transfer with comment.
 
-Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where `asset.chat` includes encrypted `message`, nonce `own_message` and message `type`. Set positive `amount` value for in-Chat ADM token transfer with comment.
+Make _POST_ request to the endpoint, with payload of [transaction object](#get-list-of-transactions), where `asset.chat` includes encrypted `message`, nonce `own_message` and message `type`. Set positive `amount` value for in-Chat ADM token transfer with comment.
 
 `message` contents depends on its [`type`](https://github.com/Adamant-im/adamant/wiki/Message-Types), must be [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages), and then transaction must be [formed and signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
 
@@ -839,8 +841,8 @@ Each delegate is presented by:
 * `rank` — current position in list of delegates
 * `rate` — current position in list of delegates
 * `approval` — share of votes of all votes at system
-* `address` — delegate's [ADAMANT address](#Account)
-* `publicKey` — public key of delegate's [ADAMANT account](#Account)
+* `address` — delegate's [ADAMANT address](#account)
+* `publicKey` — public key of delegate's [ADAMANT account](#account)
 * `vote` — vote weight (obsolete, not used)
 * `votesWeight` — vote weight (Fair Delegate System)
 * `producedblocks` — count of produced blocks
@@ -903,7 +905,7 @@ GET https://endless.adamant.im/api/delegates?offset=101&limit=2
 
 Get delegate using endpoint `api/delegates/get` with parameter `username` or `publicKey` for nickname or public key.
 
-[Delegate](#Get-Delegates) is returned.
+[Delegate](#get-delegates) is returned.
 
 ### Endpoint Format
 
@@ -945,7 +947,7 @@ GET https://endless.adamant.im/api/delegates/get?username=lynx
 
 Search delegates by `username` (or part of) using endpoint `api/delegates/search` with parameter `q` for nickname.
 
-Result includes [list of delegates](#Get-Delegates) with additional fields:
+Result includes [list of delegates](#get-delegates) with additional fields:
 
 * `voters_cnt` — count of accounts who vote for delegate
 * `register_timestamp` — epoch timestamp of when delegate registered
@@ -1032,7 +1034,7 @@ GET https://endless.adamant.im/api/delegates/count
 
 ### Description
 
-Forging activity of delegate can be retrieved using endpoint `/api/delegates/forging/getForgedByAccount` with parameter `generatorPublicKey` representing delegate's [`publicKey`](#Get-Account-Public-Key). In case of success you'll get information:
+Forging activity of delegate can be retrieved using endpoint `/api/delegates/forging/getForgedByAccount` with parameter `generatorPublicKey` representing delegate's [`publicKey`](#get-account-public-key). In case of success you'll get information:
 
 * `fees` — total sum of fees forged by delegate
 * `rewards` — total sum of rewards made by delegate
@@ -1108,7 +1110,7 @@ GET https://endless.adamant.im/api/delegates/getNextForgers
 
 ### Description
 
-Get list of delegate's voters using endpoint `/api/delegates/voters` with parameter `publicKey` representing delegate's [`publicKey`](#Get-Account-Public-Key). Success response will contain:
+Get list of delegate's voters using endpoint `/api/delegates/voters` with parameter `publicKey` representing delegate's [`publicKey`](#get-account-public-key). Success response will contain:
 
 * `address` — voter's ADAMANT address
 * `publicKey` — voter's ADAMANT public key
@@ -1152,7 +1154,7 @@ GET https://endless.adamant.im/api/delegates/voters?publicKey=a9407418dafb3c8aee
 ### Description
 
 To get current votes of specific ADAMANT account use `/api/accounts/delegates` endpoint with ADAMANT `address` parameter.
-Returns a list of [delegates](#Get-Delegates) account votes for.
+Returns a list of [delegates](#get-delegates) account votes for.
 
 ### Endpoint Format
 
@@ -1192,7 +1194,7 @@ GET https://endless.adamant.im/api/accounts/delegates?address=U77735517133006001
 
 ### Description
 
-Use endpoint `/api/delegates` to broadcast transactions of [type 2 — Delegate Registration](https://github.com/Adamant-im/adamant/wiki/Transaction-Types#type-2-delegate-registration-transaction). Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
+Use endpoint `/api/delegates` to broadcast transactions of [type 2 — Delegate Registration](https://github.com/Adamant-im/adamant/wiki/Transaction-Types#type-2-delegate-registration-transaction). Make _POST_ request to the endpoint, with payload of [transaction object](#get-list-of-transactions), where:
 
 * `type` is set to `2`
 * `recepientId` = `null`
@@ -1265,7 +1267,7 @@ Register new delegate with `kpeo` username:
 
 ### Description
 
-Use endpoint `/api/accounts/delegates` to broadcast transactions of [type 3 — Vote for Delegate](https://github.com/Adamant-im/adamant/wiki/Transaction-Types). Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
+Use endpoint `/api/accounts/delegates` to broadcast transactions of [type 3 — Vote for Delegate](https://github.com/Adamant-im/adamant/wiki/Transaction-Types). Make _POST_ request to the endpoint, with payload of [transaction object](#get-list-of-transactions), where:
 
 * `type` is set to `3`
 * `senderId` = `recepientId`, ADAMANT address of account who votes
@@ -1824,14 +1826,14 @@ GET https://endless.adamant.im/api/blocks/getSupply
 
 Integrative endpoint `/api/blocks/getStatus` returns ADAMANT blockchain network information with a single request:
 
-* [`broadhash`](#Get-Blockchain-Broadhash)
-* [`epoch`](#Get-Blockchain-Epoch)
-* [`height`](#Get-Blockchain-Height)
-* [`fee`](#Get-Blockchain-Fee)
-* [`milestone`](#Get-Blockchain-Milestone)
-* [`nethash`](#Get-Blockchain-Nethash)
-* [`reward`](#Get-Blockchain-Reward)
-* [`supply`](#Get-Total-Supply-of-ADAMANT-Tokens)
+* [`broadhash`](#get-blockchain-broadhash)
+* [`epoch`](#get-blockchain-epoch)
+* [`height`](#get-blockchain-height)
+* [`fee`](#get-blockchain-fee)
+* [`milestone`](#get-blockchain-milestone)
+* [`nethash`](#get-blockchain-nethash)
+* [`reward`](#get-blockchain-reward)
+* [`supply`](#get-total-supply-of-adamant-tokens)
 
 ### Endpoint Format
 
@@ -1866,7 +1868,7 @@ GET https://endless.adamant.im/api/blocks/getStatus
 
 ### Description
 
-Integrative endpoint `/api/node/status` returns both ADAMANT blockchain network information and Node information with a single request. Result includes [`network`](#Get-ADAMANT-Blockchain-Network-Info), [`version`](#Get-Node-Version) and `wsClient` info.
+Integrative endpoint `/api/node/status` returns both ADAMANT blockchain network information and Node information with a single request. Result includes [`network`](#get-adamant-blockchain-network-info), [`version`](#get-node-version) and `wsClient` info.
 
 `wsClient` describes if node allows socket connections and port to connect.
 
@@ -1995,7 +1997,7 @@ curl -XPOST -H "Content-type: application/json" -d '{"keyIds":["eth:address","do
 
 ### Description
 
-Use endpoint `/api/states/store` to broadcast transactions of [type 9 — Store in KVS](https://github.com/Adamant-im/adamant/wiki/Transaction-Types). Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
+Use endpoint `/api/states/store` to broadcast transactions of [type 9 — Store in KVS](https://github.com/Adamant-im/adamant/wiki/Transaction-Types). Make _POST_ request to the endpoint, with payload of [transaction object](#get-list-of-transactions), where:
 
 * `type` is set to `9`
 * `asset` is filled with `key`, `value` and `type`
@@ -2069,7 +2071,7 @@ To get list of all transactions registered at ADAMANT blockchain use endpoint `/
 * `timestamp` —  transaction timestamp, 32 bit integer epoch timestamp (in seconds starting from Sep 02 2017 17:00:00 GMT+0000). Nodes do not accept transactions stamped in future.
 * `block_timestamp` —  transaction's block timestamp. It is up to client how to interpret this field. It is recommended to take in account of both `timestamp` and `block_timestamp` fields when determine transaction timestamp.
 * `senderPublicKey` — public key of sender
-* `senderId` —  [ADAMANT address](#Account-1) of sender
+* `senderId` —  [ADAMANT address](#account-1) of sender
 * `recipientId` — ADAMANT address of recipient
 * `recipientPublicKey` — public key of recipient
 * `amount` — amount to transfer in 64 bit integer, 8 decimal points (100000000 equals to 1 ADM). For non-transfer transactions must be 0
@@ -2203,7 +2205,7 @@ Get count of transactions with different states using endpoint `/api/transaction
 
 **NOTE**: When a node receives a new transaction, it goes to transaction pool — queued transactions. Then a delegate takes queued transactions and includes them in a block. Until network confirms the block, transactions in it are unconfirmed.
 
-**NOTE**: Endpoint `/api/transactions/count` can return misleading `unconfirmed` and `queued` values. To get unconfirmed and queued transactions and their count use [`/api/transactions/unconfirmed`](#Get-Unconfirmed-Transactions) and [`/api/transactions/queued`](#Get-Queued-Transactions) endpoints.
+**NOTE**: Endpoint `/api/transactions/count` can return misleading `unconfirmed` and `queued` values. To get unconfirmed and queued transactions and their count use [`/api/transactions/unconfirmed`](#get-unconfirmed-transactions) and [`/api/transactions/queued`](#get-queued-transactions) endpoints.
 
 **NOTE**: Unconfirmed and queued transactions can vary between different nodes.
 
@@ -2421,9 +2423,9 @@ GET https://endless.adamant.im/api/transactions/unconfirmed/get?id=8958126469643
 
 Use endpoint `/api/transactions/process` to broadcast transactions of [type 0 — Token transfer](https://github.com/Adamant-im/adamant/wiki/Transaction-Types), and [type 8 — Chat/Message](https://github.com/Adamant-im/adamant/wiki/Transaction-Types#type-0-token-transfer-transaction).
 
-To make In-Chat ADM token transfer with comment, you also can use [Register Chat Message Transaction](#register-chat-message-transaction) or universal [Register Transaction](#Register-Transaction) endpoints.
+To make In-Chat ADM token transfer with comment, you also can use [Register Chat Message Transaction](#register-chat-message-transaction) or universal [Register Transaction](#register-transaction) endpoints.
 
-Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions), where:
+Make _POST_ request to the endpoint, with payload of [transaction object](#get-list-of-transactions), where:
 
 * `type` is set to `0`
 * `asset` is empty
@@ -2472,12 +2474,12 @@ POST /api/transactions/process
 
 Use universal endpoint `/api/transactions` to broadcast transactions of [any type](https://github.com/Adamant-im/adamant/wiki/Transaction-Types). This endpoint can be used instead of:
 
-* [Register Vote for Delegate Transaction](#Register-Vote-for-Delegate-Transaction)
-* [Register Token Transfer Transaction](#Register-Token-Transfer-Transaction)
+* [Register Vote for Delegate Transaction](#register-vote-for-delegate-transaction)
+* [Register Token Transfer Transaction](#register-token-transfer-transaction)
 * [Register Store in KVS Transaction](#register-store-in-kvs-transaction)
 * [Register Chat Message Transaction](#register-chat-message-transaction)
 
-Make _POST_ request to the endpoint, with payload of [transaction object](#Get-List-of-Transactions). Transaction must be [formed and signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
+Make _POST_ request to the endpoint, with payload of [transaction object](#get-list-of-transactions). Transaction must be [formed and signed](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions).
 
 As a success result you'll get id of transaction registered in ADAMANT blockchain.
 
