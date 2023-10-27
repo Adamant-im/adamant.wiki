@@ -14,5 +14,11 @@
         "MD041": false,
         "MD024": { "siblings_only": true },
         "no-hard-tabs": false
-    }
+    },
+    "cSpell.words": [
+        "alloc",
+        "Broadhash",
+        "missedblocks",
+        "producedblocks"
+    ]
 }

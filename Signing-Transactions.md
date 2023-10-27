@@ -88,7 +88,7 @@ adamant.getBytes = function (transaction) {
 
 ```
 
-## 2. Calculating transaction's SHA-256 hash
+## 2. Calculating transaction's SHA-256 hash and ID
 
 ``` js
 /**
@@ -101,6 +101,24 @@ adamant.getBytes = function (transaction) {
 adamant.getHash = function (trs) {
   return crypto.createHash('sha256').update(this.getBytes(trs)).digest()
 }
+
+/**
+ * Calculates transaction id based on transaction hash
+ * @implements {bignum}
+ * @implements {getHash}
+ * @param {transaction} trs
+ * @return {string} id
+ */
+Transaction.prototype.getId = function (trs) {
+  var hash = this.getHash(trs);
+  var temp = Buffer.alloc(8);
+  for (var i = 0; i < 8; i++) {
+    temp[i] = hash[7 - i];
+  }
+
+  var id = bignum.fromBuffer(temp).toString();
+  return id;
+};
 ```
 
 ## 3. Calculating transaction's signature
