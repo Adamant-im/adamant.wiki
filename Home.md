@@ -17,4 +17,5 @@ To use ADAMANT node direct API, you should have [node with API enabled](https://
 * [[Working with Contact List]]
 * [[Storing Data in KVS]]
 * [[Examples on Swift iOS]]
+
 We are glad to receive your feedback on this documentation.
