@@ -2,7 +2,20 @@
 
 All transactions in the ADAMANT blockchain are being signed with the robust cryptosigning algorithm Ed25519 EdDSA.
 
-## ADAMANT Transaction
+## Generating ADAMANT account and key pair
+
+To generate a key pair (consisting of a public and private key) from a passphrase, you can use the [createKeypairFor](https://github.com/Adamant-im/adamant-iOS/blob/6a5c8d7b108d9b9df3ad7a5067fa8085a01a2bb2/CommonKit/Sources/CommonKit/Core/NativeAdamantCore.swift#L118) function
+
+Example:
+```
+let passphrase = "kid close devote jungle culture weird run sure reward shiver stable topple"
+
+guard let keypair = adamantCore.createKeypairFor(passphrase: passphrase) else {
+    throw TransfersProviderError.internalError(message: "Failed to get keypair", error: nil)
+}
+```
+
+## Signing Transactions
 
 The Adamant transaction has the following structure:
 
@@ -19,7 +32,7 @@ protocol SignableTransaction {
 }
 ```
 
-To generate a signature, we must combine these properties into one byte array:
+To generate a signature, we must combine these properties into one byte array ([check out the iOS repository](https://github.com/Adamant-im/adamant-iOS/blob/6a5c8d7b108d9b9df3ad7a5067fa8085a01a2bb2/Adamant/Services/NativeCore%2BAdamantCore.swift#L39)):
 ```
 extension SignableTransaction {
     var bytes: [UInt8] {
