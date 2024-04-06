@@ -1,13 +1,17 @@
-# Signing Transactions in Java
+# Examples in Java
 
-All transactions in the ADAMANT blockchain are being signed with the robust cryptosigning algorithm Ed25519 EdDSA.
+> This examples are created based on the original JavaScript code:
+>
+> * [[Generating ADAMANT account and key pair]]
+> * [[Signing Transactions]]
 
 ## Generating ADAMANT account and key pair
 
 To generate a key pair (consisting of a public and private key) from a passphrase, you can use the [tweetnacl-java](https://github.com/InstantWebP2P/tweetnacl-java/blob/master/src/main/java/com/iwebpp/crypto/TweetNaclFast.java) library
 
 Example:
-```c#
+
+```java
 while (true) {
     SecureRandom secureRandom = new SecureRandom();
     byte[] seedBytes = secureRandom.generateSeed(32);
@@ -24,8 +28,11 @@ while (true) {
 
 ## Signing Transactions
 
+All transactions in the ADAMANT blockchain are being signed with the robust cryptosigning algorithm Ed25519 EdDSA.
+
 To generate a signature, we must combine `type, senderPublicKey, recipientId, amount, timestamp` properties into one byte array and then, obtain the `sha256` from this array:
-```c#
+
+```java
 private byte[] getTrsBytes(int type, String senderPublicKey, String recipientId, BigInteger amount, long timestamp) throws Exception {
     int assetSize = 0;
     byte[] assetBytes = null;
@@ -67,7 +74,7 @@ private byte[] getTrsBytes(int type, String senderPublicKey, String recipientId,
 
 This hash needs to be signed with our private key:
 
-```c#
+```java
 byte[] hash = getTrsBytes(type, senderPublicKey, recipientId, amount, timestamp);
 Ed25519PrivateKeyParameters ed25519PrivateKeyParameters = new Ed25519PrivateKeyParameters(Hex.decode(senderSeedStr), 0);
 Ed25519Signer ed25519Signer = new Ed25519Signer();
@@ -78,11 +85,13 @@ byte[] signatureBytes = ed25519Signer.generateSignature();
 
 After that, convert the result to a hex string:
 
-`Hex.toHexString(signatureBytes);`
+```java
+Hex.toHexString(signatureBytes);
+```
 
 Full example:
 
-```c#
+```java
 public class AdmOffLineSign {
     private static final String ADM_ADDRESS_PREFIX = "U";
 
@@ -223,5 +232,4 @@ public class AdmOffLineSign {
         return buf;
     }
 }
-
 ```
