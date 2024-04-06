@@ -5,7 +5,7 @@
 
 ## Generating ADAMANT account and key pair
 
-To generate a key pair (consisting of a public and private key) from a passphrase, you can use the [createKeypairFor](https://github.com/Adamant-im/adamant-iOS/blob/6a5c8d7b108d9b9df3ad7a5067fa8085a01a2bb2/CommonKit/Sources/CommonKit/Core/NativeAdamantCore.swift#L118) function
+To generate a key pair (consisting of a public and private key) from a passphrase, you can use the [createKeypairFor](https://github.com/Adamant-im/adamant-iOS/blob/6a5c8d7b108d9b9df3ad7a5067fa8085a01a2bb2/CommonKit/Sources/CommonKit/Core/NativeAdamantCore.swift#L118) function.
 
 Example:
 
