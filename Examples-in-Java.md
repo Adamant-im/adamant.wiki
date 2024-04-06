@@ -1,6 +1,4 @@
-# Examples in Java
-
-> This examples are created based on the original JavaScript code:
+> These examples are created based on the original JavaScript implementation:
 >
 > * [[Generating ADAMANT account and key pair]]
 > * [[Signing Transactions]]
