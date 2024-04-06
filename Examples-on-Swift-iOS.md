@@ -1,12 +1,14 @@
-# Signing Transactions in iOS
-
-All transactions in the ADAMANT blockchain are being signed with the robust cryptosigning algorithm Ed25519 EdDSA.
+> These examples are created based on the original JavaScript implementation:
+>
+> * [[Generating ADAMANT account and key pair]]
+> * [[Signing Transactions]]
 
 ## Generating ADAMANT account and key pair
 
 To generate a key pair (consisting of a public and private key) from a passphrase, you can use the [createKeypairFor](https://github.com/Adamant-im/adamant-iOS/blob/6a5c8d7b108d9b9df3ad7a5067fa8085a01a2bb2/CommonKit/Sources/CommonKit/Core/NativeAdamantCore.swift#L118) function
 
 Example:
+
 ```swift
 let passphrase = "kid close devote jungle culture weird run sure reward shiver stable topple"
 
@@ -17,7 +19,9 @@ guard let keypair = adamantCore.createKeypairFor(passphrase: passphrase) else {
 
 ## Signing Transactions
 
-The Adamant transaction has the following structure:
+All transactions in the ADAMANT blockchain are being signed with the robust cryptosigning algorithm Ed25519 EdDSA.
+
+The ADM transaction has the following structure:
 
 ```swift
 protocol SignableTransaction {
@@ -33,6 +37,7 @@ protocol SignableTransaction {
 ```
 
 To generate a signature, we must combine these properties into one byte array ([check out the iOS repository](https://github.com/Adamant-im/adamant-iOS/blob/6a5c8d7b108d9b9df3ad7a5067fa8085a01a2bb2/Adamant/Services/NativeCore%2BAdamantCore.swift#L39)):
+
 ```swift
 extension SignableTransaction {
     var bytes: [UInt8] {
@@ -51,15 +56,21 @@ extension SignableTransaction {
 
 Then, obtain the `sha256` from this array (in this example, the function `sha256()` is from the `CryptoSwift` library):
 
-`let hash = transaction.bytes.sha256()`
+```swift
+let hash = transaction.bytes.sha256()
+```
 
 This hash needs to be signed with our private key:
 
-`let signBytes = Ed25519.sign(message: sha, privateKey: keyPair.privateKey)`
+```swift
+let signBytes = Ed25519.sign(message: sha, privateKey: keyPair.privateKey)
+```
 
 After that, convert the result to a hex string:
 
-`let sign = signBytes.hexString()`
+```swift
+let sign = signBytes.hexString()
+```
 
 Full example:
 
