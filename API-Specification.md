@@ -903,7 +903,10 @@ GET https://endless.adamant.im/api/delegates?offset=101&limit=2
 
 ### Description
 
-Get delegate using endpoint `api/delegates/get` with parameter `username` or `publicKey` for nickname or public key.
+Get delegate using endpoint `/api/delegates/get` with one of the parameteres:
+- `username`
+- `publicKey`
+- `address`
 
 [Delegate](#get-delegates) is returned.
 
