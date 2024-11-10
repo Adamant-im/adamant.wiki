@@ -91,8 +91,7 @@ socket.on('newTrans', console.log.bind("Message/transfer transaction in the user
 
 In addition, you can filter transactions by its `asset.chat.type` the same way you do it for transaction type:
 
-```
-
+```js
 connection.on('connect', () => {
   console.log('connected')
 
