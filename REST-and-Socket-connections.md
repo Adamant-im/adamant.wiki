@@ -16,6 +16,17 @@ To check if node offers socket connections, request [`status`](https://github.co
 ```
 https://endless.adamant.im/api/node/status
 ```
+```json5
+{
+  "success": true,
+  "nodeTimestamp": 226901657,
+  // ...
+  "wsClient": {
+    "enabled": true,
+    "port": 36668
+  }
+}
+```
 
 Clients are able to listen socket to get notified about all of transactions, including unconfirmed yet. New unconfirmed transactions has no `block_timestamp`. Most of transactions fetched by socket are new and unconfirmed as they just appeared in the ADAMANT network, and not stored in blockchain yet. **Important** to understand this fact to process transfer (`amount` > 0) transaction correctly, check if transaction confirmed in the network, and confirmation count. Unconfirmed transaction can never become confirmed, it may be rejected by nodes' consensus.
 
