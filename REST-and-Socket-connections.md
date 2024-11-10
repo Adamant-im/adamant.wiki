@@ -28,7 +28,10 @@ https://endless.adamant.im/api/node/status
 }
 ```
 
-Clients are able to listen socket to get notified about all of transactions, including unconfirmed yet. New unconfirmed transactions has no `block_timestamp`. Most of transactions fetched by socket are new and unconfirmed as they just appeared in the ADAMANT network, and not stored in blockchain yet. **Important** to understand this fact to process transfer (`amount` > 0) transaction correctly, check if transaction confirmed in the network, and confirmation count. Unconfirmed transaction can never become confirmed, it may be rejected by nodes' consensus.
+Clients are able to listen socket to get notified about all of transactions, including unconfirmed yet. New unconfirmed transactions has no `block_timestamp`. Most of transactions fetched by socket are new and unconfirmed as they just appeared in the ADAMANT network, and not stored in blockchain yet. **Important** to understand this fact to process transfer (`amount` > 0) transaction correctly, check if transaction confirmed in the network, and confirmation count.
+
+> [!Note]
+> While an unconfirmed transaction hopes to be confirmed, it faces the risk of being rejected by the network's nodes if it violates its consensus
 
 Nodes emit transactions of all [types](https://github.com/Adamant-im/adamant/wiki/Transaction-Types) with `newTrans` event, and client app should filter them according to its needs (f. e., which ADM address, recipient or sender, transaction type). For socket connections, nodes store pool of transactions for 60 seconds.
 
