@@ -207,7 +207,7 @@ When set to `1`, excludes type `0` transactions (direct token transfers) from re
 Examples:
 
 ```
-`https://endless.adamant.im/api/chatrooms/U2707535059340134112?withoutDirectTransfers=true`
+https://endless.adamant.im/api/chatrooms/U2707535059340134112?withoutDirectTransfers=1
 ```
 
 ```
