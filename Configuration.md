@@ -17,7 +17,11 @@ node app.js --config path/to/your/config.json
 ```
 
 You can copy the configuration file from the default templates:
-`config.default.json` for `config.json` or `test/config.default.json` for `test/config.json`.
+`config.default.json` for `config.json` or `test/config.default.json` for `test/config.json`. For example:
+
+```
+cp config.default.json config.json
+```
 
 ## Logging
 
