@@ -2,31 +2,31 @@ To expand opportunities of getting transactions use parameters to filter results
 
 Available filters (may be specific to endpoint):
 
-* [blockId](#blockId)
-* [fromHeight](#fromHeight)
-* [toHeight](#toHeight)
-* [minAmount](#minAmount)
-* [maxAmount](#maxAmount)
-* [senderId](#senderId)
-* [senderIds](#senderIds)
-* [recipientId](#recipientId)
-* [recipientIds](#recipientIds)
-* [senderPublicKey](#senderPublicKey)
-* [senderPublicKeys](#senderPublicKeys)
-* [recipientPublicKey](#recipientPublicKey)
-* [recipientPublicKeys](#recipientPublicKeys)
-* [inId](#inId)
-* [type](#type)
-* [types](#types)
-* [key](#key)
-* [keyIds](#keyIds)
+- [blockId](#blockId)
+- [fromHeight](#fromHeight)
+- [toHeight](#toHeight)
+- [minAmount](#minAmount)
+- [maxAmount](#maxAmount)
+- [senderId](#senderId)
+- [senderIds](#senderIds)
+- [recipientId](#recipientId)
+- [recipientIds](#recipientIds)
+- [senderPublicKey](#senderPublicKey)
+- [senderPublicKeys](#senderPublicKeys)
+- [recipientPublicKey](#recipientPublicKey)
+- [recipientPublicKeys](#recipientPublicKeys)
+- [inId](#inId)
+- [type](#type)
+- [types](#types)
+- [key](#key)
+- [keyIds](#keyIds)
 
 Filters available for endpoints:
 
-* [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Transactions-1): `blockId`, `fromHeight`, `toHeight`, `minAmount`, `maxAmount`, `senderId`, `senderIds`, `recipientId`, `recipientIds`, `senderPublicKey`, `senderPublicKeys`, `recipientPublicKey`, `recipientPublicKeys`, `inId`, `type`, `types`, `returnAsset`
-* [`/api/chats/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-chat-transactions): `fromHeight`, `toHeight`, `senderId`, `recipientId`, `inId`, `type`
-* [`/api/chatrooms`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-list-of-chats): `type`
-* [`/api/states/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-States): `fromHeight`, `toHeight`, `senderId`, `senderIds`,`key`, `keyIds`,`type`
+- [`/api/transactions`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Transactions-1): `blockId`, `fromHeight`, `toHeight`, `minAmount`, `maxAmount`, `senderId`, `senderIds`, `recipientId`, `recipientIds`, `senderPublicKey`, `senderPublicKeys`, `recipientPublicKey`, `recipientPublicKeys`, `inId`, `type`, `types`, `returnAsset`
+- [`/api/chats/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-chat-transactions): `fromHeight`, `toHeight`, `senderId`, `recipientId`, `inId`, `type`
+- [`/api/chatrooms`](https://github.com/Adamant-im/adamant/wiki/API-Specification#get-list-of-chats): `type`
+- [`/api/states/get`](https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-States): `fromHeight`, `toHeight`, `senderId`, `senderIds`,`key`, `keyIds`,`type`
 
 You can use `limit`, `offset`, `orderBy`, `returnAsset` and `withoutDirectTransfers` [options](#Available-options).
 
@@ -134,9 +134,9 @@ Example: `http://endless.adamant.im/api/transactions?inId=U100739400829575109`
 
 Parameter meaning depends on endpoint:
 
-* `/api/transactions`: Get transactions of specified type. See [[Transaction Types]]. If type is not set, all types of transactions will be returned.
-* `/api/chats/get` and `/api/chatrooms`: Get messages of specified type. See [ADAMANT Message Types](https://github.com/Adamant-im/adamant/wiki/Message-Types). If type is not set, all types of messages will be returned.
-* `/api/states/get`: Get KVS records of incremental or full re-write of previous values. Default is 0. See [AIP 11: Behavior for KVS data](https://aips.adamant.im/AIPS/aip-11).
+- `/api/transactions`: Get transactions of specified type. See [[Transaction Types]]. If type is not set, all types of transactions will be returned.
+- `/api/chats/get` and `/api/chatrooms`: Get messages of specified type. See [ADAMANT Message Types](https://github.com/Adamant-im/adamant/wiki/Message-Types). If type is not set, all types of messages will be returned.
+- `/api/states/get`: Get KVS records of incremental or full re-write of previous values. Default is 0. See [AIP 11: Behavior for KVS data](https://aips.adamant.im/AIPS/aip-11).
 
 Example: `https://endless.adamant.im/api/transactions?type=8`
 
@@ -200,20 +200,28 @@ Example: `https://endless.adamant.im/api/transactions/get?id=1392047129901233925
 
 ## `withoutDirectTransfers`
 
-When set to `true`, excludes type `0` transactions (direct token transfers) from results. Default is `false`.
+When set to `1`, excludes type `0` transactions (direct token transfers) from results. Default is `0` for `/api/chatrooms` and `1` for `/api/chats/get`.
 
-**NOTE**: Available for `/api/chatrooms` endpoint only.
+**NOTE**: Available for `/api/chatrooms` and `/api/chats/get` endpoints only.
 
-Example: `https://endless.adamant.im/api/chatrooms/U2707535059340134112?withoutDirectTransfers=true`
+Examples:
+
+```
+`https://endless.adamant.im/api/chatrooms/U2707535059340134112?withoutDirectTransfers=true`
+```
+
+```
+https://endless.adamant.im/api/chats/get?senderId=U2707535059340134112?withoutDirectTransfers=0`
+```
 
 # Combine filters and options
 
 You can filter by single parameter, or by multiple parameters. Default condition `and` or `or` differs for endpoint:
 
-* `/api/transactions`: default is `or`; to set `and` use `and:`
-* `/api/chats/get`: default is `and`
-* `/api/chatrooms`: default is `and`
-* `/api/states/get`: default is `and`
+- `/api/transactions`: default is `or`; to set `and` use `and:`
+- `/api/chats/get`: default is `and`
+- `/api/chatrooms`: default is `and`
+- `/api/states/get`: default is `and`
 
 Options always joined with `and` condition.
 
