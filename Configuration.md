@@ -150,6 +150,9 @@ Redis is used for caching. Required.
 > [!Note]
 > Even when a node's Public API is disabled (including `api.enabled` = `false`, `api.access.public` = `false`), other nodes can still connect to it for block exchange—such nodes still participate in blockchain synchronization.
 
+> [!Warning]
+> Nodes with a Public API, used by applications, require more CPU since they execute many SQL queries.
+
 - **API Settings**
 
   Control Public API behavior with the `api` object:
