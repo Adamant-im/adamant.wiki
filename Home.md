@@ -1,5 +1,5 @@
 > [!WARNING]
-> GitHub Wiki is deprecated. Please use [docs.adamant.im](docs.adamant.im) instead.
+> The GitHub Wiki is deprecated. Please use [docs.adamant.im](docs.adamant.im) instead.
 
 Welcome to ADAMANT node direct API specification.
 See [general description and installation instructions](https://github.com/Adamant-im/adamant) of ADAMANT node.
